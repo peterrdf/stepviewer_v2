@@ -186,7 +186,7 @@ namespace RDF
 
         protected:
             std::string m_cardinality;
-            std::string m_minOccurs;
+            std::string m_minOccurs{ "1" };
             std::string m_maxOccurs;
             std::string m_dataType;
             std::string& m_datatype;
@@ -430,7 +430,7 @@ namespace RDF
             Cardinality GetCardinality(Context& ctx);
 
         private:
-            std::string m_minOccurs;
+            std::string m_minOccurs{ "1" };
             std::string m_maxOccurs;
 
             MultiTypeValueCache m_minOccursVal;
