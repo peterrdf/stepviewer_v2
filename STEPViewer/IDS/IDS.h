@@ -12,6 +12,8 @@
 #ifndef __RDF_LTD__IDS_H
 #define __RDF_LTD__IDS_H
 
+#include <list>
+
 // Implements buildingSMART Information Delivery Specification
 // https://github.com/buildingSMART/IDS/tree/master/Documentation
 

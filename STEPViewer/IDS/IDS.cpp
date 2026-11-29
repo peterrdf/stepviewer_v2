@@ -22,6 +22,8 @@ using namespace RDF::IDS;
 #include <cmath>
 #include <cstdlib>
 
+#include <stdarg.h>
+
 /// <summary>
 /// 
 /// </summary>

@@ -369,7 +369,7 @@ namespace _xml
 
 		string strName;
 		bool bValueStart = false;
-		char chValueEnd = DOULE_QUOT_MARK;
+		char chValueEnd = DOUBLE_QUOT_MARK;
 
 		string strBuffer;
 		while (ch != EOF)
@@ -397,7 +397,7 @@ namespace _xml
 					continue;
 				}
 			}
-			else if ((ch == SINGLE_QUOT_MARK) || (ch == DOULE_QUOT_MARK))
+			else if ((ch == SINGLE_QUOT_MARK) || (ch == DOUBLE_QUOT_MARK))
 			{
 				if (strName.empty())
 				{
@@ -425,7 +425,7 @@ namespace _xml
 						strBuffer = "";
 						strName = "";
 						bValueStart = false;
-						chValueEnd = DOULE_QUOT_MARK;
+						chValueEnd = DOUBLE_QUOT_MARK;
 
 						ch = readerAttributes.getNextChar(false);
 
@@ -619,7 +619,7 @@ namespace _xml
 	{
 		if (m_pRoot == nullptr)
 		{
-			assert(FALSE);
+			assert(false);
 
 			return;
 		}
@@ -787,7 +787,7 @@ namespace _xml
 
 		if (document.m_pRoot == nullptr)
 		{
-			assert(FALSE);
+			assert(false);
 
 			return "";
 		}
@@ -806,7 +806,7 @@ namespace _xml
 
 		if (document.m_pRoot == nullptr)
 		{
-			assert(FALSE);
+			assert(false);
 
 			return "";
 		}
@@ -938,7 +938,7 @@ namespace _xml
 	{
 		if (m_pRoot == nullptr)
 		{
-			assert(FALSE);
+			assert(false);
 
 			return;
 		}
@@ -1274,7 +1274,7 @@ namespace _xml
 
 		if (!pXSDElement->hasAttribute(name_attr))
 		{
-			assert(FALSE);
+			assert(false);
 
 			return;
 		}
@@ -1317,7 +1317,7 @@ namespace _xml
 
 		if (!pXSDElement->hasAttribute(name_attr))
 		{
-			assert(FALSE);
+			assert(false);
 
 			return;
 		}
@@ -1355,7 +1355,7 @@ namespace _xml
 
 		if (!pXSDElement->hasAttribute(name_attr))
 		{
-			assert(FALSE);
+			assert(false);
 
 			return;
 		}
