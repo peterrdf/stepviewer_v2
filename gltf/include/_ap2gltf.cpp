@@ -392,14 +392,14 @@ namespace _ap2gltf
 
 		string strProperty;
 
-		strProperty += DOULE_QUOT_MARK;
+		strProperty += DOUBLE_QUOT_MARK;
 		strProperty += strName.c_str();
-		strProperty += DOULE_QUOT_MARK;
+		strProperty += DOUBLE_QUOT_MARK;
 		strProperty += COLON;
 		strProperty += SPACE;
-		strProperty += DOULE_QUOT_MARK;
+		strProperty += DOUBLE_QUOT_MARK;
 		strProperty += strValue.c_str();
-		strProperty += DOULE_QUOT_MARK;
+		strProperty += DOUBLE_QUOT_MARK;
 
 		return strProperty;
 	}
@@ -411,9 +411,9 @@ namespace _ap2gltf
 
 		string strProperty;
 
-		strProperty += DOULE_QUOT_MARK;
+		strProperty += DOUBLE_QUOT_MARK;
 		strProperty += strName.c_str();
-		strProperty += DOULE_QUOT_MARK;
+		strProperty += DOUBLE_QUOT_MARK;
 		strProperty += COLON;
 		strProperty += SPACE;
 		strProperty += strValue.c_str();
@@ -428,9 +428,9 @@ namespace _ap2gltf
 
 		string strProperty;
 
-		strProperty += DOULE_QUOT_MARK;
+		strProperty += DOUBLE_QUOT_MARK;
 		strProperty += strName.c_str();
-		strProperty += DOULE_QUOT_MARK;
+		strProperty += DOUBLE_QUOT_MARK;
 		strProperty += COLON;
 		strProperty += SPACE;
 
@@ -455,9 +455,9 @@ namespace _ap2gltf
 
 		string strProperty;
 
-		strProperty += DOULE_QUOT_MARK;
+		strProperty += DOUBLE_QUOT_MARK;
 		strProperty += strName.c_str();
-		strProperty += DOULE_QUOT_MARK;
+		strProperty += DOUBLE_QUOT_MARK;
 		strProperty += COLON;
 		strProperty += SPACE;
 
@@ -482,14 +482,14 @@ namespace _ap2gltf
 		*getOutputStream() << getNewLine();
 		writeIndent();
 
-		*getOutputStream() << DOULE_QUOT_MARK;
+		*getOutputStream() << DOUBLE_QUOT_MARK;
 		*getOutputStream() << escapeJsonString(strName).c_str();
-		*getOutputStream() << DOULE_QUOT_MARK;
+		*getOutputStream() << DOUBLE_QUOT_MARK;
 		*getOutputStream() << COLON;
 		*getOutputStream() << SPACE;
-		*getOutputStream() << DOULE_QUOT_MARK;
+		*getOutputStream() << DOUBLE_QUOT_MARK;
 		*getOutputStream() << escapeJsonString(strValue).c_str();
-		*getOutputStream() << DOULE_QUOT_MARK;
+		*getOutputStream() << DOUBLE_QUOT_MARK;
 	}
 
 	void _exporter::writeNullableStringProperty(const string& strName, const string& strValue)
@@ -499,15 +499,15 @@ namespace _ap2gltf
 		*getOutputStream() << getNewLine();
 		writeIndent();
 
-		*getOutputStream() << DOULE_QUOT_MARK;
+		*getOutputStream() << DOUBLE_QUOT_MARK;
 		*getOutputStream() << escapeJsonString(strName).c_str();
-		*getOutputStream() << DOULE_QUOT_MARK;
+		*getOutputStream() << DOUBLE_QUOT_MARK;
 		*getOutputStream() << COLON;
 		*getOutputStream() << SPACE;
 		if (strValue != "null") {
-			*getOutputStream() << DOULE_QUOT_MARK;
+			*getOutputStream() << DOUBLE_QUOT_MARK;
 			*getOutputStream() << escapeJsonString(strValue).c_str();
-			*getOutputStream() << DOULE_QUOT_MARK;
+			*getOutputStream() << DOUBLE_QUOT_MARK;
 		}
 		else {
 			*getOutputStream() << strValue.c_str();
@@ -521,9 +521,9 @@ namespace _ap2gltf
 		*getOutputStream() << getNewLine();
 		writeIndent();
 
-		*getOutputStream() << DOULE_QUOT_MARK;
+		*getOutputStream() << DOUBLE_QUOT_MARK;
 		*getOutputStream() << strName.c_str();
-		*getOutputStream() << DOULE_QUOT_MARK;
+		*getOutputStream() << DOUBLE_QUOT_MARK;
 		*getOutputStream() << COLON;
 		*getOutputStream() << SPACE;
 		*getOutputStream() << iValue;
@@ -536,9 +536,9 @@ namespace _ap2gltf
 		*getOutputStream() << getNewLine();
 		writeIndent();
 
-		*getOutputStream() << DOULE_QUOT_MARK;
+		*getOutputStream() << DOUBLE_QUOT_MARK;
 		*getOutputStream() << strName.c_str();
-		*getOutputStream() << DOULE_QUOT_MARK;
+		*getOutputStream() << DOUBLE_QUOT_MARK;
 		*getOutputStream() << COLON;
 		*getOutputStream() << SPACE;
 		*getOutputStream() << iValue;
@@ -551,9 +551,9 @@ namespace _ap2gltf
 		*getOutputStream() << getNewLine();
 		writeIndent();
 
-		*getOutputStream() << DOULE_QUOT_MARK;
+		*getOutputStream() << DOUBLE_QUOT_MARK;
 		*getOutputStream() << strName.c_str();
-		*getOutputStream() << DOULE_QUOT_MARK;
+		*getOutputStream() << DOUBLE_QUOT_MARK;
 		*getOutputStream() << COLON;
 		*getOutputStream() << SPACE;
 		*getOutputStream() << fValue;
@@ -566,9 +566,9 @@ namespace _ap2gltf
 		*getOutputStream() << getNewLine();
 		writeIndent();
 
-		*getOutputStream() << DOULE_QUOT_MARK;
+		*getOutputStream() << DOUBLE_QUOT_MARK;
 		*getOutputStream() << strName.c_str();
-		*getOutputStream() << DOULE_QUOT_MARK;
+		*getOutputStream() << DOUBLE_QUOT_MARK;
 		*getOutputStream() << COLON;
 		*getOutputStream() << SPACE;
 		*getOutputStream() << dValue;
@@ -581,9 +581,9 @@ namespace _ap2gltf
 		*getOutputStream() << getNewLine();
 		writeIndent();
 
-		*getOutputStream() << DOULE_QUOT_MARK;
+		*getOutputStream() << DOUBLE_QUOT_MARK;
 		*getOutputStream() << strName.c_str();
-		*getOutputStream() << DOULE_QUOT_MARK;
+		*getOutputStream() << DOUBLE_QUOT_MARK;
 		*getOutputStream() << COLON;
 		*getOutputStream() << SPACE;
 		*getOutputStream() << (bValue ? "true" : "false");
@@ -597,9 +597,9 @@ namespace _ap2gltf
 		*getOutputStream() << getNewLine();
 		writeIndent();
 
-		*getOutputStream() << DOULE_QUOT_MARK;
+		*getOutputStream() << DOUBLE_QUOT_MARK;
 		*getOutputStream() << strName.c_str();
-		*getOutputStream() << DOULE_QUOT_MARK;
+		*getOutputStream() << DOUBLE_QUOT_MARK;
 		*getOutputStream() << COLON;
 		*getOutputStream() << SPACE;
 
@@ -646,9 +646,9 @@ namespace _ap2gltf
 		*getOutputStream() << getNewLine();
 		writeIndent();
 
-		*getOutputStream() << DOULE_QUOT_MARK;
+		*getOutputStream() << DOUBLE_QUOT_MARK;
 		*getOutputStream() << BUFFERS_PROP;
-		*getOutputStream() << DOULE_QUOT_MARK;
+		*getOutputStream() << DOUBLE_QUOT_MARK;
 		*getOutputStream() << COLON;
 		*getOutputStream() << SPACE;
 
@@ -811,9 +811,9 @@ namespace _ap2gltf
 		*getOutputStream() << getNewLine();
 		writeIndent();
 
-		*getOutputStream() << DOULE_QUOT_MARK;
+		*getOutputStream() << DOUBLE_QUOT_MARK;
 		*getOutputStream() << BUFFER_VIEWS_PROP;
-		*getOutputStream() << DOULE_QUOT_MARK;
+		*getOutputStream() << DOUBLE_QUOT_MARK;
 		*getOutputStream() << COLON;
 		*getOutputStream() << SPACE;
 
@@ -934,9 +934,9 @@ namespace _ap2gltf
 		*getOutputStream() << getNewLine();
 		writeIndent();
 
-		*getOutputStream() << DOULE_QUOT_MARK;
+		*getOutputStream() << DOUBLE_QUOT_MARK;
 		*getOutputStream() << ACCESSORS_PROP;
-		*getOutputStream() << DOULE_QUOT_MARK;
+		*getOutputStream() << DOUBLE_QUOT_MARK;
 		*getOutputStream() << COLON;
 		*getOutputStream() << SPACE;
 
@@ -1185,9 +1185,9 @@ namespace _ap2gltf
 
 		// meshes
 		{
-			*getOutputStream() << DOULE_QUOT_MARK;
+			*getOutputStream() << DOUBLE_QUOT_MARK;
 			*getOutputStream() << MESHES_PROP;
-			*getOutputStream() << DOULE_QUOT_MARK;
+			*getOutputStream() << DOUBLE_QUOT_MARK;
 			*getOutputStream() << COLON;
 			*getOutputStream() << SPACE;
 
@@ -1223,9 +1223,9 @@ namespace _ap2gltf
 						indent()++;
 						*getOutputStream() << getNewLine();
 						writeIndent();
-						*getOutputStream() << DOULE_QUOT_MARK;
+						*getOutputStream() << DOUBLE_QUOT_MARK;
 						*getOutputStream() << "primitives";
-						*getOutputStream() << DOULE_QUOT_MARK;
+						*getOutputStream() << DOUBLE_QUOT_MARK;
 						*getOutputStream() << COLON;
 						*getOutputStream() << SPACE;
 
@@ -1296,9 +1296,9 @@ namespace _ap2gltf
 						indent()++;
 						*getOutputStream() << getNewLine();
 						writeIndent();
-						*getOutputStream() << DOULE_QUOT_MARK;
+						*getOutputStream() << DOUBLE_QUOT_MARK;
 						*getOutputStream() << "primitives";
-						*getOutputStream() << DOULE_QUOT_MARK;
+						*getOutputStream() << DOUBLE_QUOT_MARK;
 						*getOutputStream() << COLON;
 						*getOutputStream() << SPACE;
 
@@ -1363,9 +1363,9 @@ namespace _ap2gltf
 						indent()++;
 						*getOutputStream() << getNewLine();
 						writeIndent();
-						*getOutputStream() << DOULE_QUOT_MARK;
+						*getOutputStream() << DOUBLE_QUOT_MARK;
 						*getOutputStream() << "primitives";
-						*getOutputStream() << DOULE_QUOT_MARK;
+						*getOutputStream() << DOUBLE_QUOT_MARK;
 						*getOutputStream() << COLON;
 						*getOutputStream() << SPACE;
 
@@ -1434,9 +1434,9 @@ namespace _ap2gltf
 						indent()++;
 						*getOutputStream() << getNewLine();
 						writeIndent();
-						*getOutputStream() << DOULE_QUOT_MARK;
+						*getOutputStream() << DOUBLE_QUOT_MARK;
 						*getOutputStream() << "primitives";
-						*getOutputStream() << DOULE_QUOT_MARK;
+						*getOutputStream() << DOUBLE_QUOT_MARK;
 						*getOutputStream() << COLON;
 						*getOutputStream() << SPACE;
 
@@ -1523,9 +1523,9 @@ namespace _ap2gltf
 
 		// nodes
 		{
-			*getOutputStream() << DOULE_QUOT_MARK;
+			*getOutputStream() << DOUBLE_QUOT_MARK;
 			*getOutputStream() << NODES_PROP;
-			*getOutputStream() << DOULE_QUOT_MARK;
+			*getOutputStream() << DOUBLE_QUOT_MARK;
 			*getOutputStream() << COLON;
 			*getOutputStream() << SPACE;
 
@@ -2177,9 +2177,9 @@ namespace _ap2gltf
 
 		// scenes
 		{
-			*getOutputStream() << DOULE_QUOT_MARK;
+			*getOutputStream() << DOUBLE_QUOT_MARK;
 			*getOutputStream() << SCENES_PROP;
-			*getOutputStream() << DOULE_QUOT_MARK;
+			*getOutputStream() << DOUBLE_QUOT_MARK;
 			*getOutputStream() << COLON;
 			*getOutputStream() << SPACE;
 
@@ -2212,9 +2212,9 @@ namespace _ap2gltf
 
 		// materials
 		{
-			*getOutputStream() << DOULE_QUOT_MARK;
+			*getOutputStream() << DOUBLE_QUOT_MARK;
 			*getOutputStream() << MATERIALS_PROP;
-			*getOutputStream() << DOULE_QUOT_MARK;
+			*getOutputStream() << DOUBLE_QUOT_MARK;
 			*getOutputStream() << COLON;
 			*getOutputStream() << SPACE;
 
@@ -2264,9 +2264,9 @@ namespace _ap2gltf
 							indent()++;
 							*getOutputStream() << getNewLine();
 							writeIndent();
-							*getOutputStream() << DOULE_QUOT_MARK;
+							*getOutputStream() << DOUBLE_QUOT_MARK;
 							*getOutputStream() << "pbrMetallicRoughness";
-							*getOutputStream() << DOULE_QUOT_MARK;
+							*getOutputStream() << DOUBLE_QUOT_MARK;
 							*getOutputStream() << COLON;
 							*getOutputStream() << SPACE;
 
@@ -2309,9 +2309,9 @@ namespace _ap2gltf
 						indent()++;
 						*getOutputStream() << getNewLine();
 						writeIndent();
-						*getOutputStream() << DOULE_QUOT_MARK;
+						*getOutputStream() << DOUBLE_QUOT_MARK;
 						*getOutputStream() << "pbrMetallicRoughness";
-						*getOutputStream() << DOULE_QUOT_MARK;
+						*getOutputStream() << DOUBLE_QUOT_MARK;
 						*getOutputStream() << COLON;
 						*getOutputStream() << SPACE;
 
@@ -2390,9 +2390,9 @@ namespace _ap2gltf
 
 		// images
 		{
-			*getOutputStream() << DOULE_QUOT_MARK;
+			*getOutputStream() << DOUBLE_QUOT_MARK;
 			*getOutputStream() << IMAGES_PROP;
-			*getOutputStream() << DOULE_QUOT_MARK;
+			*getOutputStream() << DOUBLE_QUOT_MARK;
 			*getOutputStream() << COLON;
 			*getOutputStream() << SPACE;
 
@@ -2443,9 +2443,9 @@ namespace _ap2gltf
 
 		// samplers
 		{
-			*getOutputStream() << DOULE_QUOT_MARK;
+			*getOutputStream() << DOUBLE_QUOT_MARK;
 			*getOutputStream() << SAMPLERS_PROP;
-			*getOutputStream() << DOULE_QUOT_MARK;
+			*getOutputStream() << DOUBLE_QUOT_MARK;
 			*getOutputStream() << COLON;
 			*getOutputStream() << SPACE;
 
@@ -2471,9 +2471,9 @@ namespace _ap2gltf
 
 		// images
 		{
-			*getOutputStream() << DOULE_QUOT_MARK;
+			*getOutputStream() << DOUBLE_QUOT_MARK;
 			*getOutputStream() << TEXTURES_PROP;
-			*getOutputStream() << DOULE_QUOT_MARK;
+			*getOutputStream() << DOUBLE_QUOT_MARK;
 			*getOutputStream() << COLON;
 			*getOutputStream() << SPACE;
 
@@ -2713,9 +2713,9 @@ namespace _ap2gltf
 
 		// properties
 		{
-			*getOutputStream() << DOULE_QUOT_MARK;
+			*getOutputStream() << DOUBLE_QUOT_MARK;
 			*getOutputStream() << "properties";
-			*getOutputStream() << DOULE_QUOT_MARK;
+			*getOutputStream() << DOUBLE_QUOT_MARK;
 			*getOutputStream() << COLON;
 			*getOutputStream() << SPACE;
 
@@ -2756,9 +2756,9 @@ namespace _ap2gltf
 
 		// propertySets
 		{
-			*getOutputStream() << DOULE_QUOT_MARK;
+			*getOutputStream() << DOUBLE_QUOT_MARK;
 			*getOutputStream() << "propertySets";
-			*getOutputStream() << DOULE_QUOT_MARK;
+			*getOutputStream() << DOUBLE_QUOT_MARK;
 			*getOutputStream() << COLON;
 			*getOutputStream() << SPACE;
 
@@ -2790,9 +2790,9 @@ namespace _ap2gltf
 				{
 					*getOutputStream() << getNewLine();
 					writeIndent();
-					*getOutputStream() << DOULE_QUOT_MARK;
+					*getOutputStream() << DOUBLE_QUOT_MARK;
 					*getOutputStream() << "properties";
-					*getOutputStream() << DOULE_QUOT_MARK;
+					*getOutputStream() << DOUBLE_QUOT_MARK;
 					*getOutputStream() << COLON;
 					*getOutputStream() << SPACE;
 
@@ -2937,9 +2937,9 @@ namespace _ap2gltf
 
 		// properties
 		{
-			*getOutputStream() << DOULE_QUOT_MARK;
+			*getOutputStream() << DOUBLE_QUOT_MARK;
 			*getOutputStream() << "properties";
-			*getOutputStream() << DOULE_QUOT_MARK;
+			*getOutputStream() << DOUBLE_QUOT_MARK;
 			*getOutputStream() << COLON;
 			*getOutputStream() << SPACE;
 
@@ -2980,9 +2980,9 @@ namespace _ap2gltf
 
 		// propertySets
 		{
-			*getOutputStream() << DOULE_QUOT_MARK;
+			*getOutputStream() << DOUBLE_QUOT_MARK;
 			*getOutputStream() << "propertySets";
-			*getOutputStream() << DOULE_QUOT_MARK;
+			*getOutputStream() << DOUBLE_QUOT_MARK;
 			*getOutputStream() << COLON;
 			*getOutputStream() << SPACE;
 
@@ -3014,9 +3014,9 @@ namespace _ap2gltf
 				{
 					*getOutputStream() << getNewLine();
 					writeIndent();
-					*getOutputStream() << DOULE_QUOT_MARK;
+					*getOutputStream() << DOUBLE_QUOT_MARK;
 					*getOutputStream() << "properties";
-					*getOutputStream() << DOULE_QUOT_MARK;
+					*getOutputStream() << DOUBLE_QUOT_MARK;
 					*getOutputStream() << COLON;
 					*getOutputStream() << SPACE;
 
@@ -3071,9 +3071,9 @@ namespace _ap2gltf
 			*getOutputStream() << getNewLine();
 			writeIndent();
 
-			*getOutputStream() << DOULE_QUOT_MARK;
+			*getOutputStream() << DOUBLE_QUOT_MARK;
 			*getOutputStream() << "units";
-			*getOutputStream() << DOULE_QUOT_MARK;
+			*getOutputStream() << DOUBLE_QUOT_MARK;
 			*getOutputStream() << COLON;
 			*getOutputStream() << SPACE;
 
@@ -3117,9 +3117,9 @@ namespace _ap2gltf
 			*getOutputStream() << getNewLine();
 			writeIndent();
 
-			*getOutputStream() << DOULE_QUOT_MARK;
+			*getOutputStream() << DOUBLE_QUOT_MARK;
 			*getOutputStream() << "projectUnits";
-			*getOutputStream() << DOULE_QUOT_MARK;
+			*getOutputStream() << DOUBLE_QUOT_MARK;
 			*getOutputStream() << COLON;
 			*getOutputStream() << SPACE;
 
@@ -3156,9 +3156,9 @@ namespace _ap2gltf
 		*getOutputStream() << getNewLine();
 		writeIndent();
 
-		*getOutputStream() << DOULE_QUOT_MARK;
+		*getOutputStream() << DOUBLE_QUOT_MARK;
 		*getOutputStream() << "groups";
-		*getOutputStream() << DOULE_QUOT_MARK;
+		*getOutputStream() << DOUBLE_QUOT_MARK;
 		*getOutputStream() << COLON;
 		*getOutputStream() << SPACE;
 
@@ -3287,9 +3287,9 @@ namespace _ap2gltf
 
 		// metaObjects
 		{
-			*getOutputStream() << DOULE_QUOT_MARK;
+			*getOutputStream() << DOUBLE_QUOT_MARK;
 			*getOutputStream() << "metaObjects";
-			*getOutputStream() << DOULE_QUOT_MARK;
+			*getOutputStream() << DOUBLE_QUOT_MARK;
 			*getOutputStream() << COLON;
 			*getOutputStream() << SPACE;
 
@@ -3319,9 +3319,9 @@ namespace _ap2gltf
 				*getOutputStream() << getNewLine();
 				writeIndent();
 
-				*getOutputStream() << DOULE_QUOT_MARK;
+				*getOutputStream() << DOUBLE_QUOT_MARK;
 				*getOutputStream() << "propertySetIds";
-				*getOutputStream() << DOULE_QUOT_MARK;
+				*getOutputStream() << DOUBLE_QUOT_MARK;
 				*getOutputStream() << COLON;
 				*getOutputStream() << SPACE;
 
@@ -3340,9 +3340,9 @@ namespace _ap2gltf
 
 						*getOutputStream() << getNewLine();
 						writeIndent();
-						*getOutputStream() << DOULE_QUOT_MARK;
+						*getOutputStream() << DOUBLE_QUOT_MARK;
 						*getOutputStream() << (szGlobalId != nullptr ? wstring_to_utf8(szGlobalId) : "$");
-						*getOutputStream() << DOULE_QUOT_MARK;
+						*getOutputStream() << DOUBLE_QUOT_MARK;
 					}
 				}
 
@@ -3429,9 +3429,9 @@ namespace _ap2gltf
 					*getOutputStream() << getNewLine();
 					writeIndent();
 
-					*getOutputStream() << DOULE_QUOT_MARK;
+					*getOutputStream() << DOUBLE_QUOT_MARK;
 					*getOutputStream() << "groups";
-					*getOutputStream() << DOULE_QUOT_MARK;
+					*getOutputStream() << DOUBLE_QUOT_MARK;
 					*getOutputStream() << COLON;
 					*getOutputStream() << SPACE;
 
@@ -3448,9 +3448,9 @@ namespace _ap2gltf
 
 						*getOutputStream() << getNewLine();
 						writeIndent();
-						*getOutputStream() << DOULE_QUOT_MARK;
+						*getOutputStream() << DOUBLE_QUOT_MARK;
 						*getOutputStream() << (szGlobalId != nullptr ? wstring_to_utf8(szGlobalId) : "$");
-						*getOutputStream() << DOULE_QUOT_MARK;
+						*getOutputStream() << DOUBLE_QUOT_MARK;
 					}
 
 					indent()--;
@@ -3465,9 +3465,9 @@ namespace _ap2gltf
 				*getOutputStream() << getNewLine();
 				writeIndent();
 
-				*getOutputStream() << DOULE_QUOT_MARK;
+				*getOutputStream() << DOUBLE_QUOT_MARK;
 				*getOutputStream() << "propertySetIds";
-				*getOutputStream() << DOULE_QUOT_MARK;
+				*getOutputStream() << DOUBLE_QUOT_MARK;
 				*getOutputStream() << COLON;
 				*getOutputStream() << SPACE;
 
@@ -3487,9 +3487,9 @@ namespace _ap2gltf
 
 						*getOutputStream() << getNewLine();
 						writeIndent();
-						*getOutputStream() << DOULE_QUOT_MARK;
+						*getOutputStream() << DOUBLE_QUOT_MARK;
 						*getOutputStream() << (szGlobalId != nullptr ? wstring_to_utf8(szGlobalId) : "$");
-						*getOutputStream() << DOULE_QUOT_MARK;
+						*getOutputStream() << DOUBLE_QUOT_MARK;
 					}
 				}
 
@@ -3528,9 +3528,9 @@ namespace _ap2gltf
 
 		// metaObjects
 		{
-			*getOutputStream() << DOULE_QUOT_MARK;
+			*getOutputStream() << DOUBLE_QUOT_MARK;
 			*getOutputStream() << "metaObjects";
-			*getOutputStream() << DOULE_QUOT_MARK;
+			*getOutputStream() << DOUBLE_QUOT_MARK;
 			*getOutputStream() << COLON;
 			*getOutputStream() << SPACE;
 
@@ -3598,9 +3598,9 @@ namespace _ap2gltf
 					*getOutputStream() << getNewLine();
 					writeIndent();
 
-					*getOutputStream() << DOULE_QUOT_MARK;
+					*getOutputStream() << DOUBLE_QUOT_MARK;
 					*getOutputStream() << "propertySetIds";
-					*getOutputStream() << DOULE_QUOT_MARK;
+					*getOutputStream() << DOUBLE_QUOT_MARK;
 					*getOutputStream() << COLON;
 					*getOutputStream() << SPACE;
 
@@ -3611,9 +3611,9 @@ namespace _ap2gltf
 						*getOutputStream() << getNewLine();
 						indent()++;
 						writeIndent();
-						*getOutputStream() << DOULE_QUOT_MARK;
+						*getOutputStream() << DOUBLE_QUOT_MARK;
 						*getOutputStream() << _string::format("#%lld", internalGetP21Line(pPropertyCollection->getSdaiInstance()));
-						*getOutputStream() << DOULE_QUOT_MARK;
+						*getOutputStream() << DOUBLE_QUOT_MARK;
 						indent()--;
 					}
 
@@ -3672,9 +3672,9 @@ namespace _ap2gltf
 				*getOutputStream() << getNewLine();
 				writeIndent();
 
-				*getOutputStream() << DOULE_QUOT_MARK;
+				*getOutputStream() << DOUBLE_QUOT_MARK;
 				*getOutputStream() << "propertySetIds";
-				*getOutputStream() << DOULE_QUOT_MARK;
+				*getOutputStream() << DOUBLE_QUOT_MARK;
 				*getOutputStream() << COLON;
 				*getOutputStream() << SPACE;
 
@@ -3685,9 +3685,9 @@ namespace _ap2gltf
 					*getOutputStream() << getNewLine();
 					indent()++;
 					writeIndent();
-					*getOutputStream() << DOULE_QUOT_MARK;
+					*getOutputStream() << DOUBLE_QUOT_MARK;
 					*getOutputStream() << _string::format("#%lld", internalGetP21Line(pPropertyCollection->getSdaiInstance()));
-					*getOutputStream() << DOULE_QUOT_MARK;
+					*getOutputStream() << DOUBLE_QUOT_MARK;
 					indent()--;
 				}
 
@@ -3731,9 +3731,9 @@ namespace _ap2gltf
 				*getOutputStream() << getNewLine();
 				writeIndent();
 
-				*getOutputStream() << DOULE_QUOT_MARK;
+				*getOutputStream() << DOUBLE_QUOT_MARK;
 				*getOutputStream() << "propertySetIds";
-				*getOutputStream() << DOULE_QUOT_MARK;
+				*getOutputStream() << DOUBLE_QUOT_MARK;
 				*getOutputStream() << COLON;
 				*getOutputStream() << SPACE;
 
@@ -3744,9 +3744,9 @@ namespace _ap2gltf
 					*getOutputStream() << getNewLine();
 					indent()++;
 					writeIndent();
-					*getOutputStream() << DOULE_QUOT_MARK;
+					*getOutputStream() << DOUBLE_QUOT_MARK;
 					*getOutputStream() << _string::format("#%lld", internalGetP21Line(pPropertyCollection->getSdaiInstance()));
-					*getOutputStream() << DOULE_QUOT_MARK;
+					*getOutputStream() << DOUBLE_QUOT_MARK;
 					indent()--;
 				}
 
@@ -3790,9 +3790,9 @@ namespace _ap2gltf
 				*getOutputStream() << getNewLine();
 				writeIndent();
 
-				*getOutputStream() << DOULE_QUOT_MARK;
+				*getOutputStream() << DOUBLE_QUOT_MARK;
 				*getOutputStream() << "propertySetIds";
-				*getOutputStream() << DOULE_QUOT_MARK;
+				*getOutputStream() << DOUBLE_QUOT_MARK;
 				*getOutputStream() << COLON;
 				*getOutputStream() << SPACE;
 
@@ -3803,9 +3803,9 @@ namespace _ap2gltf
 					*getOutputStream() << getNewLine();
 					indent()++;
 					writeIndent();
-					*getOutputStream() << DOULE_QUOT_MARK;
+					*getOutputStream() << DOUBLE_QUOT_MARK;
 					*getOutputStream() << _string::format("#%lld", internalGetP21Line(pPropertyCollection->getSdaiInstance()));
-					*getOutputStream() << DOULE_QUOT_MARK;
+					*getOutputStream() << DOUBLE_QUOT_MARK;
 					indent()--;
 				}
 
@@ -3847,9 +3847,9 @@ namespace _ap2gltf
 				*getOutputStream() << getNewLine();
 				writeIndent();
 
-				*getOutputStream() << DOULE_QUOT_MARK;
+				*getOutputStream() << DOUBLE_QUOT_MARK;
 				*getOutputStream() << "propertySetIds";
-				*getOutputStream() << DOULE_QUOT_MARK;
+				*getOutputStream() << DOUBLE_QUOT_MARK;
 				*getOutputStream() << COLON;
 				*getOutputStream() << SPACE;
 
@@ -3860,9 +3860,9 @@ namespace _ap2gltf
 					*getOutputStream() << getNewLine();
 					indent()++;
 					writeIndent();
-					*getOutputStream() << DOULE_QUOT_MARK;
+					*getOutputStream() << DOUBLE_QUOT_MARK;
 					*getOutputStream() << _string::format("#%lld", internalGetP21Line(pPropertyCollection->getSdaiInstance()));
-					*getOutputStream() << DOULE_QUOT_MARK;
+					*getOutputStream() << DOUBLE_QUOT_MARK;
 					indent()--;
 				}
 
@@ -3939,9 +3939,9 @@ namespace _ap2gltf
 				*getOutputStream() << getNewLine();
 				writeIndent();
 
-				*getOutputStream() << DOULE_QUOT_MARK;
+				*getOutputStream() << DOUBLE_QUOT_MARK;
 				*getOutputStream() << "propertySetIds";
-				*getOutputStream() << DOULE_QUOT_MARK;
+				*getOutputStream() << DOUBLE_QUOT_MARK;
 				*getOutputStream() << COLON;
 				*getOutputStream() << SPACE;
 
@@ -3952,9 +3952,9 @@ namespace _ap2gltf
 					*getOutputStream() << getNewLine();
 					indent()++;
 					writeIndent();
-					*getOutputStream() << DOULE_QUOT_MARK;
+					*getOutputStream() << DOUBLE_QUOT_MARK;
 					*getOutputStream() << _string::format("#%lld", internalGetP21Line(pPropertyCollection->getSdaiInstance()));
-					*getOutputStream() << DOULE_QUOT_MARK;
+					*getOutputStream() << DOUBLE_QUOT_MARK;
 					indent()--;
 				}
 
@@ -3998,9 +3998,9 @@ namespace _ap2gltf
 				*getOutputStream() << getNewLine();
 				writeIndent();
 
-				*getOutputStream() << DOULE_QUOT_MARK;
+				*getOutputStream() << DOUBLE_QUOT_MARK;
 				*getOutputStream() << "propertySetIds";
-				*getOutputStream() << DOULE_QUOT_MARK;
+				*getOutputStream() << DOUBLE_QUOT_MARK;
 				*getOutputStream() << COLON;
 				*getOutputStream() << SPACE;
 
@@ -4011,9 +4011,9 @@ namespace _ap2gltf
 					*getOutputStream() << getNewLine();
 					indent()++;
 					writeIndent();
-					*getOutputStream() << DOULE_QUOT_MARK;
+					*getOutputStream() << DOUBLE_QUOT_MARK;
 					*getOutputStream() << _string::format("#%lld", internalGetP21Line(pPropertyCollection->getSdaiInstance()));
-					*getOutputStream() << DOULE_QUOT_MARK;
+					*getOutputStream() << DOUBLE_QUOT_MARK;
 					indent()--;
 				}
 
