@@ -236,7 +236,7 @@ enum class enum_validation_status : unsigned char
 #endif
 
 //
-//		SetSPFFHeader                                           (https://rdf.bg/stepdoc/CP64/SetSPFFHeader.html)
+//		SetSPFFHeader                                           (https://rdf.bg/stepdoc/index.html?topic=SetSPFFHeader&lang=CP64)
 //				SdaiModel				model								IN
 //				const char				* description						IN
 //				const char				* implementationLevel				IN
@@ -307,7 +307,7 @@ static	inline	void	SetSPFFHeader(
 #endif
 
 //
-//		SetSPFFHeaderItem                                       (https://rdf.bg/stepdoc/CP64/SetSPFFHeaderItem.html)
+//		SetSPFFHeaderItem                                       (https://rdf.bg/stepdoc/index.html?topic=SetSPFFHeaderItem&lang=CP64)
 //				SdaiModel				model								IN
 //				int_t					itemIndex							IN
 //				int_t					itemSubIndex						IN
@@ -411,7 +411,7 @@ static	inline	int_t	SetSPFFHeaderItem(
 #endif
 
 //
-//		GetSPFFHeaderItem                                       (https://rdf.bg/stepdoc/CP64/GetSPFFHeaderItem.html)
+//		GetSPFFHeaderItem                                       (https://rdf.bg/stepdoc/index.html?topic=GetSPFFHeaderItem&lang=CP64)
 //				SdaiModel				model								IN
 //				int_t					itemIndex							IN
 //				int_t					itemSubIndex						IN
@@ -515,7 +515,7 @@ static	inline	int_t	GetSPFFHeaderItem(
 #endif
 
 //
-//		GetDateTime                                             (https://rdf.bg/stepdoc/CP64/GetDateTime.html)
+//		GetDateTime                                             (https://rdf.bg/stepdoc/index.html?topic=GetDateTime&lang=CP64)
 //				SdaiModel				model								IN
 //				const char				** dateTimeStamp					IN / OUT
 //
@@ -562,7 +562,42 @@ static	inline	const char	* GetDateTime(
 #endif
 
 //
-//		GetLibraryIdentifier                                    (https://rdf.bg/stepdoc/CP64/GetLibraryIdentifier.html)
+//		GetDateTimeW                                            (https://rdf.bg/stepdoc/index.html?topic=GetDateTimeW&lang=CP64)
+//				SdaiModel				model								IN
+//				const wchar_t			** dateTimeStamp					IN / OUT
+//
+//				const wchar_t			* returns							OUT
+//
+//	Returns an current date and time according to ISO 8601 without time zone, i.e. formatted as '2099-12-31T23:59:59'.
+//
+const wchar_t				DECL * STDC	GetDateTimeW(
+												SdaiModel				model,
+												const wchar_t			** dateTimeStamp
+											);
+
+#ifdef __cplusplus
+	}
+//{{ Begin C++ polymorphic versions
+
+//
+//
+static	inline	const wchar_t	* GetDateTimeW(
+										SdaiModel				model,
+										wchar_t					** dateTimeStamp
+									)
+{
+	return	GetDateTimeW(
+					model,
+					(const wchar_t**) dateTimeStamp
+				);
+}
+
+//}} End C++ polymorphic versions
+	extern "C" {
+#endif
+
+//
+//		GetLibraryIdentifier                                    (https://rdf.bg/stepdoc/index.html?topic=GetLibraryIdentifier&lang=CP64)
 //				const char				** libraryIdentifier				IN / OUT
 //
 //				const char				* returns							OUT
@@ -603,7 +638,38 @@ static	inline	const char	* GetLibraryIdentifier(
 #endif
 
 //
-//		GetSchemaName                                           (https://rdf.bg/stepdoc/CP64/GetSchemaName.html)
+//		GetLibraryIdentifierW                                   (https://rdf.bg/stepdoc/index.html?topic=GetLibraryIdentifierW&lang=CP64)
+//				const wchar_t			** libraryIdentifier				IN / OUT
+//
+//				const wchar_t			* returns							OUT
+//
+//	Returns an identifier for the current instance of this library including date stamp and revision number.
+//
+const wchar_t				DECL * STDC	GetLibraryIdentifierW(
+												const wchar_t			** libraryIdentifier
+											);
+
+#ifdef __cplusplus
+	}
+//{{ Begin C++ polymorphic versions
+
+//
+//
+static	inline	const wchar_t	* GetLibraryIdentifierW(
+										wchar_t					** libraryIdentifier
+									)
+{
+	return	GetLibraryIdentifierW(
+					(const wchar_t**) libraryIdentifier
+				);
+}
+
+//}} End C++ polymorphic versions
+	extern "C" {
+#endif
+
+//
+//		GetSchemaName                                           (https://rdf.bg/stepdoc/index.html?topic=GetSchemaName&lang=CP64)
 //				SdaiModel				model								IN
 //				SdaiString				* schemaName						IN / OUT
 //
@@ -650,7 +716,42 @@ static	inline	SdaiString	GetSchemaName(
 #endif
 
 //
-//		engiSetMappingSupport                                   (https://rdf.bg/stepdoc/CP64/engiSetMappingSupport.html)
+//		GetSchemaNameW                                          (https://rdf.bg/stepdoc/index.html?topic=GetSchemaNameW&lang=CP64)
+//				SdaiModel				model								IN
+//				const wchar_t			** schemaName						IN / OUT
+//
+//				const wchar_t			* returns							OUT
+//
+//	Returns the value as defined by SCHEMA in the loaded EXPRESS schema.
+//
+const wchar_t				DECL * STDC	GetSchemaNameW(
+												SdaiModel				model,
+												const wchar_t			** schemaName
+											);
+
+#ifdef __cplusplus
+	}
+//{{ Begin C++ polymorphic versions
+
+//
+//
+static	inline	const wchar_t	* GetSchemaNameW(
+										SdaiModel				model,
+										wchar_t					** schemaName
+									)
+{
+	return	GetSchemaNameW(
+					model,
+					(const wchar_t**) schemaName
+				);
+}
+
+//}} End C++ polymorphic versions
+	extern "C" {
+#endif
+
+//
+//		engiSetMappingSupport                                   (https://rdf.bg/stepdoc/index.html?topic=engiSetMappingSupport&lang=CP64)
 //				SdaiEntity				entity								IN
 //				bool					enable								IN
 //
@@ -664,7 +765,7 @@ bool						DECL STDC	engiSetMappingSupport(
 											);
 
 //
-//		engiGetMappingSupport                                   (https://rdf.bg/stepdoc/CP64/engiGetMappingSupport.html)
+//		engiGetMappingSupport                                   (https://rdf.bg/stepdoc/index.html?topic=engiGetMappingSupport&lang=CP64)
 //				SdaiEntity				entity								IN
 //
 //				bool					returns								OUT
@@ -680,7 +781,7 @@ bool						DECL STDC	engiGetMappingSupport(
 //
 
 //
-//		sdaiCreateModelBN                                       (https://rdf.bg/stepdoc/CP64/sdaiCreateModelBN.html)
+//		sdaiCreateModelBN                                       (https://rdf.bg/stepdoc/index.html?topic=sdaiCreateModelBN&lang=CP64)
 //				SdaiRep					repository							IN
 //				SdaiString				fileName							IN
 //				SdaiString				schemaName							IN
@@ -732,7 +833,7 @@ static	inline	SdaiModel	sdaiCreateModelBN(
 	//	HEADER;
 	//	FILE_DESCRIPTION(('ViewDefinition [ReferenceView]'), '2;1');
 	//	FILE_NAME('Header example.stp', '2099-12-31T23:59:59', ('Peter Bonsma'), ('RDF Ltd.'), 'STEP Engine Library, revision 9999, 2099-12-31T23:59:59', 'Company - Application - 1.0.0.0', 'none');
-	//	FILE_SCHEMA(('Ap242_managed_model_based_3d_engineering_mim_lf'));
+	//	FILE_SCHEMA(('AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF  {1 0 10303 442 1 1 4}'));
 	//	ENDSEC;
 
 	//  set Description
@@ -763,7 +864,7 @@ static	inline	SdaiModel	sdaiCreateModelBN(
 	SetSPFFHeaderItem(model, 8, 0, sdaiSTRING, "none");
 
 	//	set File Schema
-	SetSPFFHeaderItem(model, 9, 0, sdaiSTRING, GetSchemaName(model));		//	'Ap242_managed_model_based_3d_engineering_mim_lf'
+	SetSPFFHeaderItem(model, 9, 0, sdaiSTRING, GetSchemaName(model));		//	'AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF  {1 0 10303 442 1 1 4}'
 
 	return	model;
 }
@@ -784,7 +885,7 @@ static	inline	SdaiModel	sdaiCreateModelBN(
 #endif
 
 //
-//		sdaiCreateModelBNUnicode                                (https://rdf.bg/stepdoc/CP64/sdaiCreateModelBNUnicode.html)
+//		sdaiCreateModelBNUnicode                                (https://rdf.bg/stepdoc/index.html?topic=sdaiCreateModelBNUnicode&lang=CP64)
 //				SdaiRep					repository							IN
 //				const wchar_t			* fileName							IN
 //				const wchar_t			* schemaName						IN
@@ -836,7 +937,7 @@ static	inline	SdaiModel	sdaiCreateModelBNUnicode(
 	//	HEADER;
 	//	FILE_DESCRIPTION(('ViewDefinition [ReferenceView]'), '2;1');
 	//	FILE_NAME('Header example.stp', '2099-12-31T23:59:59', ('Peter Bonsma'), ('RDF Ltd.'), 'STEP Engine Library, revision 9999, 2099-12-31T23:59:59', 'Company - Application - 1.0.0.0', 'none');
-	//	FILE_SCHEMA(('Ap242_managed_model_based_3d_engineering_mim_lf'));
+	//	FILE_SCHEMA(('AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF  {1 0 10303 442 1 1 4}'));
 	//	ENDSEC;
 
 	//  set Description
@@ -867,7 +968,7 @@ static	inline	SdaiModel	sdaiCreateModelBNUnicode(
 	SetSPFFHeaderItem(model, 8, 0, sdaiUNICODE, L"none");
 
 	//	set File Schema
-	SetSPFFHeaderItem(model, 9, 0, sdaiSTRING, GetSchemaName(model));		//	'Ap242_managed_model_based_3d_engineering_mim_lf'
+	SetSPFFHeaderItem(model, 9, 0, sdaiSTRING, GetSchemaName(model));		//	'AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF  {1 0 10303 442 1 1 4}'
 
 	return	model;
 }
@@ -888,7 +989,7 @@ static	inline	SdaiModel	sdaiCreateModelBNUnicode(
 #endif
 
 //
-//		sdaiOpenModelBN                                         (https://rdf.bg/stepdoc/CP64/sdaiOpenModelBN.html)
+//		sdaiOpenModelBN                                         (https://rdf.bg/stepdoc/index.html?topic=sdaiOpenModelBN&lang=CP64)
 //				SdaiRep					repository							IN
 //				SdaiString				fileName							IN
 //				SdaiString				schemaName							IN
@@ -929,7 +1030,7 @@ static	inline	SdaiModel	sdaiOpenModelBN(
 #endif
 
 //
-//		sdaiOpenModelBNUnicode                                  (https://rdf.bg/stepdoc/CP64/sdaiOpenModelBNUnicode.html)
+//		sdaiOpenModelBNUnicode                                  (https://rdf.bg/stepdoc/index.html?topic=sdaiOpenModelBNUnicode&lang=CP64)
 //				SdaiRep					repository							IN
 //				const wchar_t			* fileName							IN
 //				const wchar_t			* schemaName						IN
@@ -970,7 +1071,7 @@ static	inline	SdaiModel	sdaiOpenModelBNUnicode(
 #endif
 
 //
-//		engiOpenModelByStream                                   (https://rdf.bg/stepdoc/CP64/engiOpenModelByStream.html)
+//		engiOpenModelByStream                                   (https://rdf.bg/stepdoc/index.html?topic=engiOpenModelByStream&lang=CP64)
 //				SdaiRep					repository							IN
 //				const void				* callback							IN
 //				SdaiString				schemaName							IN
@@ -1011,7 +1112,7 @@ static	inline	SdaiModel	engiOpenModelByStream(
 #endif
 
 //
-//		engiOpenModelByArray                                    (https://rdf.bg/stepdoc/CP64/engiOpenModelByArray.html)
+//		engiOpenModelByArray                                    (https://rdf.bg/stepdoc/index.html?topic=engiOpenModelByArray&lang=CP64)
 //				SdaiRep					repository							IN
 //				const unsigned char		* content							IN
 //				int_t					size								IN
@@ -1072,7 +1173,7 @@ static	inline	SdaiModel	engiOpenModelByArray(
 #endif
 
 //
-//		sdaiSaveModelBN                                         (https://rdf.bg/stepdoc/CP64/sdaiSaveModelBN.html)
+//		sdaiSaveModelBN                                         (https://rdf.bg/stepdoc/index.html?topic=sdaiSaveModelBN&lang=CP64)
 //				SdaiModel				model								IN
 //				SdaiString				fileName							IN
 //
@@ -1111,7 +1212,7 @@ static	inline	int_t	sdaiSaveModelBN(
 #endif
 
 //
-//		sdaiSaveModelBNUnicode                                  (https://rdf.bg/stepdoc/CP64/sdaiSaveModelBNUnicode.html)
+//		sdaiSaveModelBNUnicode                                  (https://rdf.bg/stepdoc/index.html?topic=sdaiSaveModelBNUnicode&lang=CP64)
 //				SdaiModel				model								IN
 //				const wchar_t			* fileName							IN
 //
@@ -1150,7 +1251,7 @@ static	inline	int_t	sdaiSaveModelBNUnicode(
 #endif
 
 //
-//		engiSaveModelByStream                                   (https://rdf.bg/stepdoc/CP64/engiSaveModelByStream.html)
+//		engiSaveModelByStream                                   (https://rdf.bg/stepdoc/index.html?topic=engiSaveModelByStream&lang=CP64)
 //				SdaiModel				model								IN
 //				const void				* callback							IN
 //				int_t					size								IN
@@ -1170,7 +1271,7 @@ int_t						DECL STDC	engiSaveModelByStream(
 											);
 
 //
-//		engiSaveModelByArray                                    (https://rdf.bg/stepdoc/CP64/engiSaveModelByArray.html)
+//		engiSaveModelByArray                                    (https://rdf.bg/stepdoc/index.html?topic=engiSaveModelByArray&lang=CP64)
 //				SdaiModel				model								IN
 //				unsigned char			* content							IN / OUT
 //				int_t					* size								IN / OUT
@@ -1190,7 +1291,7 @@ int_t						DECL STDC	engiSaveModelByArray(
 											);
 
 //
-//		sdaiSaveModelAsXmlBN                                    (https://rdf.bg/stepdoc/CP64/sdaiSaveModelAsXmlBN.html)
+//		sdaiSaveModelAsXmlBN                                    (https://rdf.bg/stepdoc/index.html?topic=sdaiSaveModelAsXmlBN&lang=CP64)
 //				SdaiModel				model								IN
 //				SdaiString				fileName							IN
 //
@@ -1229,7 +1330,7 @@ static	inline	int_t	sdaiSaveModelAsXmlBN(
 #endif
 
 //
-//		sdaiSaveModelAsXmlBNUnicode                             (https://rdf.bg/stepdoc/CP64/sdaiSaveModelAsXmlBNUnicode.html)
+//		sdaiSaveModelAsXmlBNUnicode                             (https://rdf.bg/stepdoc/index.html?topic=sdaiSaveModelAsXmlBNUnicode&lang=CP64)
 //				SdaiModel				model								IN
 //				const wchar_t			* fileName							IN
 //
@@ -1268,7 +1369,7 @@ static	inline	int_t	sdaiSaveModelAsXmlBNUnicode(
 #endif
 
 //
-//		sdaiSaveModelAsSimpleXmlBN                              (https://rdf.bg/stepdoc/CP64/sdaiSaveModelAsSimpleXmlBN.html)
+//		sdaiSaveModelAsSimpleXmlBN                              (https://rdf.bg/stepdoc/index.html?topic=sdaiSaveModelAsSimpleXmlBN&lang=CP64)
 //				SdaiModel				model								IN
 //				SdaiString				fileName							IN
 //
@@ -1307,7 +1408,7 @@ static	inline	int_t	sdaiSaveModelAsSimpleXmlBN(
 #endif
 
 //
-//		sdaiSaveModelAsSimpleXmlBNUnicode                       (https://rdf.bg/stepdoc/CP64/sdaiSaveModelAsSimpleXmlBNUnicode.html)
+//		sdaiSaveModelAsSimpleXmlBNUnicode                       (https://rdf.bg/stepdoc/index.html?topic=sdaiSaveModelAsSimpleXmlBNUnicode&lang=CP64)
 //				SdaiModel				model								IN
 //				const wchar_t			* fileName							IN
 //
@@ -1346,7 +1447,7 @@ static	inline	int_t	sdaiSaveModelAsSimpleXmlBNUnicode(
 #endif
 
 //
-//		sdaiSaveModelAsJsonBN                                   (https://rdf.bg/stepdoc/CP64/sdaiSaveModelAsJsonBN.html)
+//		sdaiSaveModelAsJsonBN                                   (https://rdf.bg/stepdoc/index.html?topic=sdaiSaveModelAsJsonBN&lang=CP64)
 //				SdaiModel				model								IN
 //				SdaiString				fileName							IN
 //
@@ -1385,7 +1486,7 @@ static	inline	int_t	sdaiSaveModelAsJsonBN(
 #endif
 
 //
-//		sdaiSaveModelAsJsonBNUnicode                            (https://rdf.bg/stepdoc/CP64/sdaiSaveModelAsJsonBNUnicode.html)
+//		sdaiSaveModelAsJsonBNUnicode                            (https://rdf.bg/stepdoc/index.html?topic=sdaiSaveModelAsJsonBNUnicode&lang=CP64)
 //				SdaiModel				model								IN
 //				const wchar_t			* fileName							IN
 //
@@ -1424,7 +1525,7 @@ static	inline	int_t	sdaiSaveModelAsJsonBNUnicode(
 #endif
 
 //
-//		engiSaveSchemaBN                                        (https://rdf.bg/stepdoc/CP64/engiSaveSchemaBN.html)
+//		engiSaveSchemaBN                                        (https://rdf.bg/stepdoc/index.html?topic=engiSaveSchemaBN&lang=CP64)
 //				SdaiModel				model								IN
 //				SdaiString				filePath							IN
 //
@@ -1463,7 +1564,7 @@ static	inline	int_t	engiSaveSchemaBN(
 #endif
 
 //
-//		engiSaveSchemaBNUnicode                                 (https://rdf.bg/stepdoc/CP64/engiSaveSchemaBNUnicode.html)
+//		engiSaveSchemaBNUnicode                                 (https://rdf.bg/stepdoc/index.html?topic=engiSaveSchemaBNUnicode&lang=CP64)
 //				SdaiModel				model								IN
 //				const wchar_t			* filePath							IN
 //
@@ -1502,7 +1603,7 @@ static	inline	int_t	engiSaveSchemaBNUnicode(
 #endif
 
 //
-//		sdaiCloseModel                                          (https://rdf.bg/stepdoc/CP64/sdaiCloseModel.html)
+//		sdaiCloseModel                                          (https://rdf.bg/stepdoc/index.html?topic=sdaiCloseModel&lang=CP64)
 //				SdaiModel				model								IN
 //
 //				int_t					returns								OUT
@@ -1520,7 +1621,7 @@ int_t						DECL STDC	sdaiCloseModel(
 											);
 
 //
-//		setPrecisionDoubleExport                                (https://rdf.bg/stepdoc/CP64/setPrecisionDoubleExport.html)
+//		setPrecisionDoubleExport                                (https://rdf.bg/stepdoc/index.html?topic=setPrecisionDoubleExport&lang=CP64)
 //				SdaiModel				model								IN
 //				int_t					precisionCap						IN
 //				int_t					precisionRound						IN
@@ -1542,7 +1643,7 @@ void						DECL STDC	setPrecisionDoubleExport(
 //
 
 //
-//		engiGetNextTypeDeclarationIterator                      (https://rdf.bg/stepdoc/CP64/engiGetNextTypeDeclarationIterator.html)
+//		engiGetNextTypeDeclarationIterator                      (https://rdf.bg/stepdoc/index.html?topic=engiGetNextTypeDeclarationIterator&lang=CP64)
 //				SdaiModel				model								IN
 //				SchemaTypeIterator		iterator							IN
 //
@@ -1560,7 +1661,7 @@ SchemaTypeIterator			DECL STDC	engiGetNextTypeDeclarationIterator(
 											);
 
 //
-//		engiGetTypeDeclarationFromIterator                      (https://rdf.bg/stepdoc/CP64/engiGetTypeDeclarationFromIterator.html)
+//		engiGetTypeDeclarationFromIterator                      (https://rdf.bg/stepdoc/index.html?topic=engiGetTypeDeclarationFromIterator&lang=CP64)
 //				SdaiModel				model								IN
 //				SchemaTypeIterator		iterator							IN
 //
@@ -1577,7 +1678,7 @@ SchemaTypeDecl				DECL STDC	engiGetTypeDeclarationFromIterator(
 											);
 
 //
-//		engiGetSchemaScriptDeclarationByIterator                (https://rdf.bg/stepdoc/CP64/engiGetSchemaScriptDeclarationByIterator.html)
+//		engiGetSchemaScriptDeclarationByIterator                (https://rdf.bg/stepdoc/index.html?topic=engiGetSchemaScriptDeclarationByIterator&lang=CP64)
 //				SdaiModel				model								IN
 //				ExpressScript			prev								IN
 //
@@ -1594,7 +1695,7 @@ ExpressScript				DECL STDC	engiGetSchemaScriptDeclarationByIterator(
 											);
 
 //
-//		engiGetDeclarationType                                  (https://rdf.bg/stepdoc/CP64/engiGetDeclarationType.html)
+//		engiGetDeclarationType                                  (https://rdf.bg/stepdoc/index.html?topic=engiGetDeclarationType&lang=CP64)
 //				SchemaDecl				declaration							IN
 //
 //				enum_express_declaration	returns								OUT
@@ -1615,7 +1716,7 @@ enum_express_declaration	DECL STDC	engiGetDeclarationType(
 											);
 
 //
-//		engiGetEnumerationElement                               (https://rdf.bg/stepdoc/CP64/engiGetEnumerationElement.html)
+//		engiGetEnumerationElement                               (https://rdf.bg/stepdoc/index.html?topic=engiGetEnumerationElement&lang=CP64)
 //				SchemaDecl				enumeration							IN
 //				SdaiInteger				index								IN
 //
@@ -1630,7 +1731,7 @@ SdaiString					DECL STDC	engiGetEnumerationElement(
 											);
 
 //
-//		engiGetSelectElement                                    (https://rdf.bg/stepdoc/CP64/engiGetSelectElement.html)
+//		engiGetSelectElement                                    (https://rdf.bg/stepdoc/index.html?topic=engiGetSelectElement&lang=CP64)
 //				SchemaDecl				select								IN
 //				SdaiInteger				index								IN
 //
@@ -1645,7 +1746,7 @@ SchemaDecl					DECL STDC	engiGetSelectElement(
 											);
 
 //
-//		engiGetDefinedType                                      (https://rdf.bg/stepdoc/CP64/engiGetDefinedType.html)
+//		engiGetDefinedType                                      (https://rdf.bg/stepdoc/index.html?topic=engiGetDefinedType&lang=CP64)
 //				SchemaDecl				definedType							IN
 //				SchemaDecl				* referencedDeclaration				IN / OUT
 //				SchemaAggr				* aggregationDefinition				IN / OUT
@@ -1661,7 +1762,7 @@ enum_express_data_type		DECL STDC	engiGetDefinedType(
 											);
 
 //
-//		engiGetScriptText                                       (https://rdf.bg/stepdoc/CP64/engiGetScriptText.html)
+//		engiGetScriptText                                       (https://rdf.bg/stepdoc/index.html?topic=engiGetScriptText&lang=CP64)
 //				ExpressScript			declaration							IN
 //				SdaiString				* label								IN / OUT
 //				SdaiString				* text								IN / OUT
@@ -1700,7 +1801,7 @@ static	inline	void	engiGetScriptText(
 #endif
 
 //
-//		engiEvaluateScriptExpression                            (https://rdf.bg/stepdoc/CP64/engiEvaluateScriptExpression.html)
+//		engiEvaluateScriptExpression                            (https://rdf.bg/stepdoc/index.html?topic=engiEvaluateScriptExpression&lang=CP64)
 //				SdaiModel				model								IN
 //				SdaiInstance			instance							IN
 //				ExpressScript			expression							IN
@@ -1721,7 +1822,7 @@ void						DECL * STDC	engiEvaluateScriptExpression(
 											);
 
 //
-//		sdaiGetEntity                                           (https://rdf.bg/stepdoc/CP64/sdaiGetEntity.html)
+//		sdaiGetEntity                                           (https://rdf.bg/stepdoc/index.html?topic=sdaiGetEntity&lang=CP64)
 //				SdaiModel				model								IN
 //				SdaiString				entityName							IN
 //
@@ -1756,7 +1857,7 @@ static	inline	SdaiEntity	sdaiGetEntity(
 #endif
 
 //
-//		sdaiGetComplexEntity                                    (https://rdf.bg/stepdoc/CP64/sdaiGetComplexEntity.html)
+//		sdaiGetComplexEntity                                    (https://rdf.bg/stepdoc/index.html?topic=sdaiGetComplexEntity&lang=CP64)
 //				SdaiModel				model								IN
 //				SdaiNPL					entityList							IN
 //
@@ -1770,7 +1871,7 @@ SdaiEntity					DECL STDC	sdaiGetComplexEntity(
 											);
 
 //
-//		sdaiGetComplexEntityBN                                  (https://rdf.bg/stepdoc/CP64/sdaiGetComplexEntityBN.html)
+//		sdaiGetComplexEntityBN                                  (https://rdf.bg/stepdoc/index.html?topic=sdaiGetComplexEntityBN&lang=CP64)
 //				SdaiModel				model								IN
 //				SdaiInteger				nameNumber							IN
 //				SdaiString				* nameVector						IN
@@ -1809,7 +1910,7 @@ static	inline	SdaiEntity	sdaiGetComplexEntityBN(
 #endif
 
 //
-//		engiGetEntityModel                                      (https://rdf.bg/stepdoc/CP64/engiGetEntityModel.html)
+//		engiGetEntityModel                                      (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityModel&lang=CP64)
 //				SdaiEntity				entity								IN
 //
 //				SdaiModel				returns								OUT
@@ -1821,7 +1922,7 @@ SdaiModel					DECL STDC	engiGetEntityModel(
 											);
 
 //
-//		engiGetEntityAttributePosition                          (https://rdf.bg/stepdoc/CP64/engiGetEntityAttributePosition.html)
+//		engiGetEntityAttributePosition                          (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityAttributePosition&lang=CP64)
 //				SdaiEntity				entity								IN
 //				SdaiAttr				attribute							IN
 //				bool					forSimpleInstance					IN
@@ -1840,7 +1941,7 @@ int_t						DECL STDC	engiGetEntityAttributePosition(
 											);
 
 //
-//		engiGetEntityCount                                      (https://rdf.bg/stepdoc/CP64/engiGetEntityCount.html)
+//		engiGetEntityCount                                      (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityCount&lang=CP64)
 //				SdaiModel				model								IN
 //
 //				SdaiInteger				returns								OUT
@@ -1852,7 +1953,7 @@ SdaiInteger					DECL STDC	engiGetEntityCount(
 											);
 
 //
-//		engiGetEntityElement                                    (https://rdf.bg/stepdoc/CP64/engiGetEntityElement.html)
+//		engiGetEntityElement                                    (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityElement&lang=CP64)
 //				SdaiModel				model								IN
 //				SdaiInteger				index								IN
 //
@@ -1866,7 +1967,7 @@ SdaiEntity					DECL STDC	engiGetEntityElement(
 											);
 
 //
-//		sdaiGetEntityExtent                                     (https://rdf.bg/stepdoc/CP64/sdaiGetEntityExtent.html)
+//		sdaiGetEntityExtent                                     (https://rdf.bg/stepdoc/index.html?topic=sdaiGetEntityExtent&lang=CP64)
 //				SdaiModel				model								IN
 //				SdaiEntity				entity								IN
 //
@@ -1880,7 +1981,7 @@ SdaiAggr					DECL STDC	sdaiGetEntityExtent(
 											);
 
 //
-//		sdaiGetEntityExtentBN                                   (https://rdf.bg/stepdoc/CP64/sdaiGetEntityExtentBN.html)
+//		sdaiGetEntityExtentBN                                   (https://rdf.bg/stepdoc/index.html?topic=sdaiGetEntityExtentBN&lang=CP64)
 //				SdaiModel				model								IN
 //				SdaiString				entityName							IN
 //
@@ -1924,7 +2025,7 @@ static	inline	SdaiAggr	sdaiGetEntityExtentBN(
 #endif
 
 //
-//		engiGetEntityNameEx                                     (https://rdf.bg/stepdoc/CP64/engiGetEntityNameEx.html)
+//		engiGetEntityNameEx                                     (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityNameEx&lang=CP64)
 //				SdaiEntity				entity								IN
 //				SdaiPrimitiveType		valueType							IN
 //				SdaiString				* entityName						IN / OUT
@@ -1967,7 +2068,7 @@ static	inline	SdaiString	engiGetEntityNameEx(
 #endif
 
 //
-//		engiGetEntityName                                       (https://rdf.bg/stepdoc/CP64/engiGetEntityName.html)
+//		engiGetEntityName                                       (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityName&lang=CP64)
 //				SdaiEntity				entity								IN
 //				SdaiPrimitiveType		valueType							IN
 //				SdaiString				* entityName						IN / OUT
@@ -2015,12 +2116,24 @@ static	inline	SdaiString	engiGetEntityName(
 				);
 }
 
+//
+//
+static	inline	SdaiString	engiGetEntityName(
+									SdaiEntity				entity
+								)
+{
+	return	engiGetEntityName(
+					entity,
+					sdaiSTRING							//	valueType
+				);
+}
+
 //}} End C++ polymorphic versions
 	extern "C" {
 #endif
 
 //
-//		engiGetEntityNoAttributes                               (https://rdf.bg/stepdoc/CP64/engiGetEntityNoAttributes.html)
+//		engiGetEntityNoAttributes                               (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityNoAttributes&lang=CP64)
 //				SdaiEntity				entity								IN
 //
 //				int_t					returns								OUT
@@ -2032,7 +2145,7 @@ int_t						DECL STDC	engiGetEntityNoAttributes(
 											);
 
 //
-//		engiGetEntityNoAttributesEx                             (https://rdf.bg/stepdoc/CP64/engiGetEntityNoAttributesEx.html)
+//		engiGetEntityNoAttributesEx                             (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityNoAttributesEx&lang=CP64)
 //				SdaiEntity				entity								IN
 //				bool					includeParent						IN
 //				bool					includeInverse						IN
@@ -2048,7 +2161,7 @@ int_t						DECL STDC	engiGetEntityNoAttributesEx(
 											);
 
 //
-//		engiGetEntityParent                                     (https://rdf.bg/stepdoc/CP64/engiGetEntityParent.html)
+//		engiGetEntityParent                                     (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityParent&lang=CP64)
 //				SdaiEntity				entity								IN
 //
 //				SdaiEntity				returns								OUT
@@ -2060,7 +2173,7 @@ SdaiEntity					DECL STDC	engiGetEntityParent(
 											);
 
 //
-//		engiGetEntityNoParents                                  (https://rdf.bg/stepdoc/CP64/engiGetEntityNoParents.html)
+//		engiGetEntityNoParents                                  (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityNoParents&lang=CP64)
 //				SdaiEntity				entity								IN
 //
 //				int_t					returns								OUT
@@ -2072,7 +2185,7 @@ int_t						DECL STDC	engiGetEntityNoParents(
 											);
 
 //
-//		engiGetEntityParentEx                                   (https://rdf.bg/stepdoc/CP64/engiGetEntityParentEx.html)
+//		engiGetEntityParentEx                                   (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityParentEx&lang=CP64)
 //				SdaiEntity				entity								IN
 //				SdaiInteger				index								IN
 //
@@ -2086,7 +2199,7 @@ SdaiEntity					DECL STDC	engiGetEntityParentEx(
 											);
 
 //
-//		engiIsParentOf                                          (https://rdf.bg/stepdoc/CP64/engiIsParentOf.html)
+//		engiIsParentOf                                          (https://rdf.bg/stepdoc/index.html?topic=engiIsParentOf&lang=CP64)
 //				SdaiEntity				superType							IN
 //				SdaiEntity				subType								IN
 //
@@ -2101,7 +2214,7 @@ SdaiBoolean					DECL STDC	engiIsParentOf(
 											);
 
 //
-//		engiGetAttrDerived                                      (https://rdf.bg/stepdoc/CP64/engiGetAttrDerived.html)
+//		engiGetAttrDerived                                      (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrDerived&lang=CP64)
 //				SdaiEntity				entity								IN
 //				const SdaiAttr			attribute							IN
 //
@@ -2117,7 +2230,7 @@ ExpressScript				DECL STDC	engiGetAttrDerived(
 											);
 
 //
-//		engiGetAttrDerivedBN                                    (https://rdf.bg/stepdoc/CP64/engiGetAttrDerivedBN.html)
+//		engiGetAttrDerivedBN                                    (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrDerivedBN&lang=CP64)
 //				SdaiEntity				entity								IN
 //				SdaiString				attributeName						IN
 //
@@ -2161,7 +2274,7 @@ static	inline	ExpressScript	engiGetAttrDerivedBN(
 #endif
 
 //
-//		engiIsAttrInverse                                       (https://rdf.bg/stepdoc/CP64/engiIsAttrInverse.html)
+//		engiIsAttrInverse                                       (https://rdf.bg/stepdoc/index.html?topic=engiIsAttrInverse&lang=CP64)
 //				const SdaiAttr			attribute							IN
 //
 //				SdaiBoolean				returns								OUT
@@ -2173,7 +2286,7 @@ SdaiBoolean					DECL STDC	engiIsAttrInverse(
 											);
 
 //
-//		engiIsAttrInverseBN                                     (https://rdf.bg/stepdoc/CP64/engiIsAttrInverseBN.html)
+//		engiIsAttrInverseBN                                     (https://rdf.bg/stepdoc/index.html?topic=engiIsAttrInverseBN&lang=CP64)
 //				SdaiEntity				entity								IN
 //				SdaiString				attributeName						IN
 //
@@ -2216,7 +2329,7 @@ static	inline	SdaiBoolean	engiIsAttrInverseBN(
 #endif
 
 //
-//		engiIsAttrOptional                                      (https://rdf.bg/stepdoc/CP64/engiIsAttrOptional.html)
+//		engiIsAttrOptional                                      (https://rdf.bg/stepdoc/index.html?topic=engiIsAttrOptional&lang=CP64)
 //				const SdaiAttr			attribute							IN
 //
 //				SdaiBoolean				returns								OUT
@@ -2228,7 +2341,7 @@ SdaiBoolean					DECL STDC	engiIsAttrOptional(
 											);
 
 //
-//		engiIsAttrOptionalBN                                    (https://rdf.bg/stepdoc/CP64/engiIsAttrOptionalBN.html)
+//		engiIsAttrOptionalBN                                    (https://rdf.bg/stepdoc/index.html?topic=engiIsAttrOptionalBN&lang=CP64)
 //				SdaiEntity				entity								IN
 //				SdaiString				attributeName						IN
 //
@@ -2271,7 +2384,7 @@ static	inline	SdaiBoolean	engiIsAttrOptionalBN(
 #endif
 
 //
-//		engiGetAttrRedeclarationByIterator                      (https://rdf.bg/stepdoc/CP64/engiGetAttrRedeclarationByIterator.html)
+//		engiGetAttrRedeclarationByIterator                      (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrRedeclarationByIterator&lang=CP64)
 //				SdaiEntity				entity								IN
 //				const SdaiAttr			attribute							IN
 //				const SdaiAttr			prevRedeclaration					IN
@@ -2288,7 +2401,7 @@ const SdaiAttr				DECL STDC	engiGetAttrRedeclarationByIterator(
 											);
 
 //
-//		engiGetAttrDomainName                                   (https://rdf.bg/stepdoc/CP64/engiGetAttrDomainName.html)
+//		engiGetAttrDomainName                                   (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrDomainName&lang=CP64)
 //				const SdaiAttr			attribute							IN
 //				SdaiString				* domainName						IN / OUT
 //
@@ -2335,7 +2448,7 @@ static	inline	SdaiString	engiGetAttrDomainName(
 #endif
 
 //
-//		engiGetAttrDomainNameBN                                 (https://rdf.bg/stepdoc/CP64/engiGetAttrDomainNameBN.html)
+//		engiGetAttrDomainNameBN                                 (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrDomainNameBN&lang=CP64)
 //				SdaiEntity				entity								IN
 //				SdaiString				attributeName						IN
 //				SdaiString				* domainName						IN / OUT
@@ -2410,7 +2523,7 @@ static	inline	SdaiString	engiGetAttrDomainNameBN(
 #endif
 
 //
-//		engiIsEntityAbstract                                    (https://rdf.bg/stepdoc/CP64/engiIsEntityAbstract.html)
+//		engiIsEntityAbstract                                    (https://rdf.bg/stepdoc/index.html?topic=engiIsEntityAbstract&lang=CP64)
 //				SdaiEntity				entity								IN
 //
 //				int_t					returns								OUT
@@ -2422,7 +2535,7 @@ int_t						DECL STDC	engiIsEntityAbstract(
 											);
 
 //
-//		engiIsEntityAbstractBN                                  (https://rdf.bg/stepdoc/CP64/engiIsEntityAbstractBN.html)
+//		engiIsEntityAbstractBN                                  (https://rdf.bg/stepdoc/index.html?topic=engiIsEntityAbstractBN&lang=CP64)
 //				SdaiModel				model								IN
 //				SdaiString				entityName							IN
 //
@@ -2465,7 +2578,7 @@ static	inline	int_t	engiIsEntityAbstractBN(
 #endif
 
 //
-//		engiGetEnumerationValue                                 (https://rdf.bg/stepdoc/CP64/engiGetEnumerationValue.html)
+//		engiGetEnumerationValue                                 (https://rdf.bg/stepdoc/index.html?topic=engiGetEnumerationValue&lang=CP64)
 //				const SdaiAttr			attribute							IN
 //				SdaiInteger				index								IN
 //				SdaiPrimitiveType		valueType							IN
@@ -2519,12 +2632,26 @@ static	inline	SdaiString	engiGetEnumerationValue(
 				);
 }
 
+//
+//
+static	inline	SdaiString	engiGetEnumerationValue(
+									const SdaiAttr			attribute,
+									SdaiInteger				index
+								)
+{
+	return	engiGetEnumerationValue(
+					attribute,
+					index,
+					sdaiSTRING							//	valueType
+				);
+}
+
 //}} End C++ polymorphic versions
 	extern "C" {
 #endif
 
 //
-//		engiGetEntityAttributeByIterator                        (https://rdf.bg/stepdoc/CP64/engiGetEntityAttributeByIterator.html)
+//		engiGetEntityAttributeByIterator                        (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityAttributeByIterator&lang=CP64)
 //				SdaiEntity				entity								IN
 //				SdaiAttr				prev								IN
 //
@@ -2542,7 +2669,7 @@ SdaiAttr					DECL STDC	engiGetEntityAttributeByIterator(
 											);
 
 //
-//		engiGetAggregationDefinition                            (https://rdf.bg/stepdoc/CP64/engiGetAggregationDefinition.html)
+//		engiGetAggregationDefinition                            (https://rdf.bg/stepdoc/index.html?topic=engiGetAggregationDefinition&lang=CP64)
 //				SchemaAggr				aggregationDefinition				IN
 //				enum_express_aggr		* aggregationType					IN / OUT
 //				int_t					* cardinalityMin					IN / OUT
@@ -2566,7 +2693,7 @@ void						DECL STDC	engiGetAggregationDefinition(
 											);
 
 //
-//		engiGetEntityUniqueRuleByIterator                       (https://rdf.bg/stepdoc/CP64/engiGetEntityUniqueRuleByIterator.html)
+//		engiGetEntityUniqueRuleByIterator                       (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityUniqueRuleByIterator&lang=CP64)
 //				SdaiEntity				entity								IN
 //				UniqueRule				prev								IN
 //				SdaiString				* label								IN / OUT
@@ -2622,7 +2749,7 @@ static	inline	UniqueRule	engiGetEntityUniqueRuleByIterator(
 #endif
 
 //
-//		engiGetEntityUniqueRuleAttributeByIterator              (https://rdf.bg/stepdoc/CP64/engiGetEntityUniqueRuleAttributeByIterator.html)
+//		engiGetEntityUniqueRuleAttributeByIterator              (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityUniqueRuleAttributeByIterator&lang=CP64)
 //				UniqueRule				rule								IN
 //				SdaiString				prev								IN
 //				SdaiString				* domain							IN / OUT
@@ -2663,7 +2790,7 @@ static	inline	SdaiString	engiGetEntityUniqueRuleAttributeByIterator(
 #endif
 
 //
-//		engiGetEntityWhereRuleByIterator                        (https://rdf.bg/stepdoc/CP64/engiGetEntityWhereRuleByIterator.html)
+//		engiGetEntityWhereRuleByIterator                        (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityWhereRuleByIterator&lang=CP64)
 //				SchemaDecl				declaration							IN
 //				ExpressScript			prev								IN
 //				SdaiString				* label								IN / OUT
@@ -2725,7 +2852,7 @@ static	inline	ExpressScript	engiGetEntityWhereRuleByIterator(
 #endif
 
 //
-//		sdaiGetADBType                                          (https://rdf.bg/stepdoc/CP64/sdaiGetADBType.html)
+//		sdaiGetADBType                                          (https://rdf.bg/stepdoc/index.html?topic=sdaiGetADBType&lang=CP64)
 //				const SdaiADB			ADB									IN
 //
 //				SdaiPrimitiveType		returns								OUT
@@ -2737,7 +2864,7 @@ SdaiPrimitiveType			DECL STDC	sdaiGetADBType(
 											);
 
 //
-//		sdaiGetADBTypePath                                      (https://rdf.bg/stepdoc/CP64/sdaiGetADBTypePath.html)
+//		sdaiGetADBTypePath                                      (https://rdf.bg/stepdoc/index.html?topic=sdaiGetADBTypePath&lang=CP64)
 //				const SdaiADB			ADB									IN
 //				int_t					typeNameNumber						IN
 //
@@ -2751,7 +2878,7 @@ SdaiString					DECL STDC	sdaiGetADBTypePath(
 											);
 
 //
-//		sdaiGetADBValue                                         (https://rdf.bg/stepdoc/CP64/sdaiGetADBValue.html)
+//		sdaiGetADBValue                                         (https://rdf.bg/stepdoc/index.html?topic=sdaiGetADBValue&lang=CP64)
 //				const SdaiADB			ADB									IN
 //				SdaiPrimitiveType		valueType							IN
 //				void					* value								IN / OUT
@@ -2766,80 +2893,88 @@ SdaiString					DECL STDC	sdaiGetADBTypePath(
 //		  requested valueType is matching with the value argument, a mismatch will lead to unpredictable results.
 //
 //	The Table 2 shows what valueType can be fulfilled depending on actual model data.
-//	If a get-function cannot get a value it will return 0, it may happen when model item is unset ($) or incompatible with requested valueType.
-//	To separate these cases you can use engiGetInstanceAttrType(BN), sdaiGetADBType and engiGetAggrType.
 //	On success get-function will return non-zero. More precisely, according to ISO 10303-24-2001 on success they return content of
 //	value argument (*value) for sdaiADB, sdaiAGGR, or sdaiINSTANCE or value argument itself for other types (it has no useful meaning for C#).
+//	All get-functions return NULL and set value to 0 if model data are incompatible with requested valueType.
+//	Furthermore:
+//	- for unset ($) data all get-functions return NULL and set value to 0, except when valueType = sdaiEXPRESSSTRING
+//	- for derived (*), depending on engiEnableDerivedAttributes, and except valueType = sdaiEXPRESSSTRING:
+//	   -- either calculate and follow these rues for calculated value
+//	   -- or handles it as unset ($)
+//	- if valueType = sdaiEXPRESSSTRING and data is unset ($) or derived (*), get-function will return NULL but set value to "$" or "*" respectively for any engiEnableDerivedAttributes state
 //
 //
-//	Table 1 – Required value buffer depending on valueType (on the example of sdaiGetADBValue but valid for all get-functions)
+//	Table 1 ï¿½ Required value buffer depending on valueType (on the example of sdaiGetADBValue but valid for all get-functions)
 //
 //	valueType				C/C++												C#
 //
 //	sdaiINTEGER				int_t val;											int_t val;
-//							sdaiGetADBValue (ADB, sdaiINTEGER, &val);			stepengine.sdaiGetADBValue (ADB, stepengine.sdaiINTEGER, out val);
+//							sdaiGetADBValue (ADB, sdaiINTEGER, &val);			STEPEngine.sdaiGetADBValue (ADB, STEPEngine.sdaiINTEGER, out val);
 //
 //	sdaiREAL or sdaiNUMBER	double val;											double val;
-//							sdaiGetADBValue (ADB, sdaiREAL, &val);				stepengine.sdaiGetADBValue (ADB, stepengine.sdaiREAL, out val);
+//							sdaiGetADBValue (ADB, sdaiREAL, &val);				STEPEngine.sdaiGetADBValue (ADB, STEPEngine.sdaiREAL, out val);
 //
 //	sdaiBOOLEAN				SdaiBoolean val;									bool val;
-//							sdaiGetADBValue (ADB, sdaiBOOLEAN, &val);			stepengine.sdaiGetADBValue (ADB, stepengine.sdaiBOOLEAN, out val);
+//							sdaiGetADBValue (ADB, sdaiBOOLEAN, &val);			STEPEngine.sdaiGetADBValue (ADB, STEPEngine.sdaiBOOLEAN, out val);
 //
 //	sdaiLOGICAL				const TCHAR* val;									string val;
-//							sdaiGetADBValue (ADB, sdaiLOGICAL, &val);			stepengine.sdaiGetADBValue (ADB, stepengine.sdaiLOGICAL, out val);
+//							sdaiGetADBValue (ADB, sdaiLOGICAL, &val);			STEPEngine.sdaiGetADBValue (ADB, STEPEngine.sdaiLOGICAL, out val);
 //
 //	sdaiENUM				const TCHAR* val;									string val;
-//							sdaiGetADBValue (ADB, sdaiENUM, &val);				stepengine.sdaiGetADBValue (ADB, stepengine.sdaiENUM, out val);
+//							sdaiGetADBValue (ADB, sdaiENUM, &val);				STEPEngine.sdaiGetADBValue (ADB, STEPEngine.sdaiENUM, out val);
 //
 //	sdaiBINARY				const TCHAR* val;									string val;
-//							sdaiGetADBValue (ADB, sdaiBINARY, &val);			stepengine.sdaiGetADBValue (ADB, stepengine.sdaiBINARY, out val);
+//							sdaiGetADBValue (ADB, sdaiBINARY, &val);			STEPEngine.sdaiGetADBValue (ADB, STEPEngine.sdaiBINARY, out val);
 //
 //	sdaiSTRING				const char* val;									string val;
-//							sdaiGetADBValue (ADB, sdaiSTRING, &val);			stepengine.sdaiGetADBValue (ADB, stepengine.sdaiSTRING, out val);
+//							sdaiGetADBValue (ADB, sdaiSTRING, &val);			STEPEngine.sdaiGetADBValue (ADB, STEPEngine.sdaiSTRING, out val);
 //
 //	sdaiUNICODE				const wchar_t* val;									string val;
-//							sdaiGetADBValue (ADB, sdaiUNICODE, &val);			stepengine.sdaiGetADBValue (ADB, stepengine.sdaiUNICODE, out val);
+//							sdaiGetADBValue (ADB, sdaiUNICODE, &val);			STEPEngine.sdaiGetADBValue (ADB, STEPEngine.sdaiUNICODE, out val);
 //
 //	sdaiEXPRESSSTRING		const char* val;									string val;
-//							sdaiGetADBValue (ADB, sdaiEXPRESSSTRING, &val);		stepengine.sdaiGetADBValue (ADB, stepengine.sdaiEXPRESSSTRING, out val);
+//							sdaiGetADBValue (ADB, sdaiEXPRESSSTRING, &val);		STEPEngine.sdaiGetADBValue (ADB, STEPEngine.sdaiEXPRESSSTRING, out val);
 //
 //	sdaiINSTANCE			SdaiInstance val;									int_t val;
-//							sdaiGetADBValue (ADB, sdaiINSTANCE, &val);			stepengine.sdaiGetADBValue (ADB, stepengine.sdaiINSTANCE, out val);
+//							sdaiGetADBValue (ADB, sdaiINSTANCE, &val);			STEPEngine.sdaiGetADBValue (ADB, STEPEngine.sdaiINSTANCE, out val);
 //
 //	sdaiAGGR				SdaiAggr aggr;										int_t aggr;
-//							sdaiGetADBValue (ADB, sdaiAGGR, &aggr);				stepengine.sdaiGetADBValue (ADB, stepengine.sdaiAGGR, out aggr);
+//							sdaiGetADBValue (ADB, sdaiAGGR, &aggr);				STEPEngine.sdaiGetADBValue (ADB, STEPEngine.sdaiAGGR, out aggr);
 //
-//	sdaiADB					SdaiADB adb = sdaiCreateEmptyADB();					int_t adb = 0;	//	it is important to initialize
-//							sdaiGetADBValue (ADB, sdaiADB, adb);				stepengine.sdaiGetADBValue (ADB, stepengine.sdaiADB, out adb);		
-//							sdaiDeleteADB (adb);
+//	sdaiADB					SdaiADB adb = sdaiCreateEmptyADB();					int_t adb = STEPEngine.sdaiCreateEmptyADB();
+//							sdaiGetADBValue (ADB, sdaiADB, adb);				STEPEngine.sdaiGetADBValue (ADB, STEPEngine.sdaiADB, adb);
+//							...													...
+//							sdaiDeleteADB (adb);	//	optional				STEPEngine.sdaiDeleteADB (adb);	//	optional
 //
-//							SdaiADB adb = nullptr;	//	it is important to initialize
-//							sdaiGetADBValue (ADB, sdaiADB, &adb);
+//							SdaiADB adb = nullptr;								int_t adb = 0;	//	it is important to initialize
+//							sdaiGetADBValue (ADB, sdaiADB, &adb);				STEPEngine.sdaiGetADBValue (ADB, STEPEngine.sdaiADB, out adb);
+//							...													...
+//							sdaiDeleteADB (adb);	//	optional				STEPEngine.sdaiDeleteADB (adb);	//	optional
 //
-//	TCHAR is “char” or “wchar_t” depending on setStringUnicode.
+//	TCHAR is ï¿½charï¿½ or ï¿½wchar_tï¿½ depending on setStringUnicode.
 //	(Non-standard behavior) sdaiLOGICAL behaves differently from ISO 10303-24-2001: it expects char* while standard declares int_t.
-//	(Non-standard extension) sdiADB in C++ has an option to work without sdaiCreateEmptyADB and sdaiDeleteADB as shown in the table.
+//	(Non-standard extension) sdiADB has an option to work without sdaiCreateEmptyADB and sdaiDeleteADB as shown in the table (all open ADB's will be deleted on model close).
 //
 //
 //	Table 2 - valueType can be requested depending on actual model data.
 //
 //	valueType		Works for following values in the model
-//				 	  integer	   real		.T. or .F.	   .U.		other enum	  binary	  string	 instance	   list		 $ (empty)
-//	sdaiINTEGER			Yes			Yes *		 .			 .			 .			 .			 .			 .			 .			 .
-//	sdaiREAL			Yes			Yes			 .			 .			 .			 .			 .			 .			 .			 .
-//	sdaiNUMBER			Yes			Yes			 .			 .			 .			 .			 .			 .			 .			 .
-//	sdaiBOOLEAN			 .			 .			Yes			 .			 .			 .			 .			 .			 .			 .
-//	sdaiLOGICAL			 .			 .			Yes			Yes			 .			 .			 .			 .			 .			 .
-//	sdaiENUM			 .			 .			Yes			Yes			Yes			 .			 .			 .			 .			 .
-//	sdaiBINARY			 .			 .			 .			 .			 .			Yes			 .			 .			 .			 .
-//	sdaiSTRING			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .			 .			 .
-//	sdaiUNICODE			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .			 .			 .
-//	sdaiEXPRESSSTRING	Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .			 .			 .
-//	sdaiINSTANCE		 .			 .			 .			 .			 .			 .			 .			Yes			 .			 .
-//	sdaiAGGR			 .			 .			 .			 .			 .			 .			 .			 .			Yes			 .
-//	sdaiADB				Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .
-//	Note: sdaiGetAttr, stdaiGetAttrBN, engiGetElement will success with any model data, except non-set($)
-//		  (Non-standard extensions) sdaiGetADBValue: sdaiADB is allowed and will success when sdaiGetADBTypePath is not NULL, returning ABD value has type path element removed.
+//				 	  integer	   real		.T. or .F.	   .U.		other enum	  binary	  string	 instance	   list
+//	sdaiINTEGER			Yes			Yes *		 .			 .			 .			 .			 .			 .			 .
+//	sdaiREAL			Yes			Yes			 .			 .			 .			 .			 .			 .			 .
+//	sdaiNUMBER			Yes			Yes			 .			 .			 .			 .			 .			 .			 .
+//	sdaiBOOLEAN			 .			 .			Yes			 .			 .			 .			 .			 .			 .
+//	sdaiLOGICAL			 .			 .			Yes			Yes			 .			 .			 .			 .			 .
+//	sdaiENUM			 .			 .			Yes			Yes			Yes			 .			 .			 .			 .
+//	sdaiBINARY			 .			 .			 .			 .			 .			Yes			 .			 .			 .
+//	sdaiSTRING			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .			 .
+//	sdaiUNICODE			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .			 .
+//	sdaiEXPRESSSTRING	Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .			 .
+//	sdaiINSTANCE		 .			 .			 .			 .			 .			 .			 .			Yes			 .
+//	sdaiAGGR			 .			 .			 .			 .			 .			 .			 .			 .			Yes
+//	sdaiADB				Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes
+//
+//	(Non-standard extensions) sdaiGetADBValue: sdaiADB is allowed and will success when sdaiGetADBTypePath is not NULL, returning ABD value has type path element removed.
 //
 void						DECL * STDC	sdaiGetADBValue(
 												const SdaiADB			ADB,
@@ -2883,7 +3018,7 @@ static	inline	SdaiInstance	sdaiGetADBValue(
 #endif
 
 //
-//		sdaiPutADBValue                                         (https://rdf.bg/stepdoc/CP64/sdaiPutADBValue.html)
+//		sdaiPutADBValue                                         (https://rdf.bg/stepdoc/index.html?topic=sdaiPutADBValue&lang=CP64)
 //				const SdaiADB			ADB									IN
 //				SdaiPrimitiveType		valueType							IN
 //				const void				* value								IN
@@ -2896,53 +3031,54 @@ static	inline	SdaiInstance	sdaiGetADBValue(
 //		  requested valueType is matching with the value argument, a mismatch will lead to unpredictable results.
 //
 //
-//	Table 1 – Required value buffer depending on valueType (on the example of sdaiPutADBValue but valid for all put-functions)
+//	Table 1 ï¿½ Required value buffer depending on valueType (on the example of sdaiPutADBValue but valid for all put-functions)
 //
 //	valueType				C/C++														C#
 //
 //	sdaiINTEGER				int_t val = 123;											int_t val = 123;
-//							sdaiPutADBValue (ADB, sdaiINTEGER, &val);					stepengine.sdaiPutADBValue (ADB, stepengine.sdaiINTEGER, ref val);
+//							sdaiPutADBValue (ADB, sdaiINTEGER, &val);					STEPEngine.sdaiPutADBValue (ADB, STEPEngine.sdaiINTEGER, ref val);
 //
 //	sdaiREAL or sdaiNUMBER	double val = 123.456;										double val = 123.456;
-//							sdaiPutADBValue (ADB, sdaiREAL, &val);						stepengine.sdaiPutADBValue (ADB, stepengine.sdaiREAL, ref val);
+//							sdaiPutADBValue (ADB, sdaiREAL, &val);						STEPEngine.sdaiPutADBValue (ADB, STEPEngine.sdaiREAL, ref val);
 //
 //	sdaiBOOLEAN				SdaiBoolean val = sdaiTRUE;									bool val = true;
-//							sdaiPutADBValue (ADB, sdaiBOOLEAN, &val);					stepengine.sdaiPutADBValue (ADB, stepengine.sdaiBOOLEAN, ref val);
+//							sdaiPutADBValue (ADB, sdaiBOOLEAN, &val);					STEPEngine.sdaiPutADBValue (ADB, STEPEngine.sdaiBOOLEAN, ref val);
 //
 //	sdaiLOGICAL				const TCHAR* val = "U";										string val = "U";
-//							sdaiPutADBValue (ADB, sdaiLOGICAL, val);					stepengine.sdaiPutADBValue (ADB, stepengine.sdaiLOGICAL, val);
+//							sdaiPutADBValue (ADB, sdaiLOGICAL, val);					STEPEngine.sdaiPutADBValue (ADB, STEPEngine.sdaiLOGICAL, val);
 //
 //	sdaiENUM				const TCHAR* val = "NOTDEFINED";							string val = "NOTDEFINED";
-//							sdaiPutADBValue (ADB, sdaiENUM, val);						stepengine.sdaiPutADBValue (ADB, stepengine.sdaiENUM, val);
+//							sdaiPutADBValue (ADB, sdaiENUM, val);						STEPEngine.sdaiPutADBValue (ADB, STEPEngine.sdaiENUM, val);
 //
 //	sdaiBINARY				const TCHAR* val = "0123456ABC";							string val = "0123456ABC";
-//							sdaiPutADBValue (ADB, sdaiBINARY, val);						stepengine.sdaiPutADBValue (ADB, stepengine.sdaiBINARY, val);
+//							sdaiPutADBValue (ADB, sdaiBINARY, val);						STEPEngine.sdaiPutADBValue (ADB, STEPEngine.sdaiBINARY, val);
 //
 //	sdaiSTRING				const char* val = "My Simple String";						string val = "My Simple String";
-//							sdaiPutADBValue (ADB, sdaiSTRING, val);						stepengine.sdaiPutADBValue (ADB, stepengine.sdaiSTRING, val);
+//							sdaiPutADBValue (ADB, sdaiSTRING, val);						STEPEngine.sdaiPutADBValue (ADB, STEPEngine.sdaiSTRING, val);
 //
 //	sdaiUNICODE				const wchar_t* val = L"Any Unicode String";					string val = "Any Unicode String";
-//							sdaiPutADBValue (ADB, sdaiUNICODE, val);					stepengine.sdaiPutADBValue (ADB, stepengine.sdaiUNICODE, val);
+//							sdaiPutADBValue (ADB, sdaiUNICODE, val);					STEPEngine.sdaiPutADBValue (ADB, STEPEngine.sdaiUNICODE, val);
 //
 //	sdaiEXPRESSSTRING		const char* val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";	string val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";
-//							sdaiPutADBValue (ADB, sdaiEXPRESSSTRING, val);				stepengine.sdaiPutADBValue (ADB, stepengine.sdaiEXPRESSSTRING, val);
+//							sdaiPutADBValue (ADB, sdaiEXPRESSSTRING, val);				STEPEngine.sdaiPutADBValue (ADB, STEPEngine.sdaiEXPRESSSTRING, val);
 //
-//	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "PRODUCT");	int_t val = stepengine.sdaiCreateInstanceBN (model, "PRODUCT");
-//							sdaiPutADBValue (ADB, sdaiINSTANCE, val);					stepengine.sdaiPutADBValue (ADB, stepengine.sdaiINSTANCE, val);
+//	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "IFCSITE");	int_t val = STEPEngine.sdaiCreateInstanceBN (model, "IFCSITE");
+//							sdaiPutADBValue (ADB, sdaiINSTANCE, val);					STEPEngine.sdaiPutADBValue (ADB, STEPEngine.sdaiINSTANCE, val);
 //
 //	sdaiAGGR				SdaiAggr val = sdaiCreateAggr (inst, 0);					int_t val = sdaiCreateAggr (inst, 0);
-//							sdaiPutAttr (val, sdaiINSTANCE, inst);						stepengine.sdaiPutAttr (val, stepengine.sdaiINSTANCE, inst);
-//							sdaiPutADBValue (ADB, sdaiAGGR, val);						stepengine.sdaiPutADBValue (ADB, stepengine.sdaiAGGR, val);
+//							sdaiPutAttr (val, sdaiINSTANCE, inst);						STEPEngine.sdaiPutAttr (val, STEPEngine.sdaiINSTANCE, inst);
+//							sdaiPutADBValue (ADB, sdaiAGGR, val);						STEPEngine.sdaiPutADBValue (ADB, STEPEngine.sdaiAGGR, val);
 //
 //	sdaiADB					int_t integerValue = 123;									int_t integerValue = 123;	
-//							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);	int_t val = ifcengine.sdaiCreateADB (stepengine.sdaiINTEGER, ref integerValue);
-//							sdaiPutADBTypePath (val, 1, "INTEGER");						stepengine.sdaiPutADBTypePath (val, 1, "INTEGER");
-//							sdaiPutADBValue (ADB, sdaiADB, val);						stepengine.sdaiPutADBValue (ADB, stepengine.sdaiADB, val);	
-//							sdaiDeleteADB (val);										stepengine.sdaiDeleteADB (val);
+//							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);	int_t val = STEPEngine.sdaiCreateADB (STEPEngine.sdaiINTEGER, ref integerValue);
+//							sdaiPutADBTypePath (val, 1, "IFCINTEGER");					STEPEngine.sdaiPutADBTypePath (val, 1, "IFCINTEGER");
+//							sdaiPutADBValue (ADB, sdaiADB, val);						STEPEngine.sdaiPutADBValue (ADB, STEPEngine.sdaiADB, val);	
+//							...															...
+//							sdaiDeleteADB (val);	//	optional						STEPEngine.sdaiDeleteADB (val);	//	optional
 //
-//	TCHAR is “char” or “wchar_t” depending on setStringUnicode.
+//	TCHAR is ï¿½charï¿½ or ï¿½wchar_tï¿½ depending on setStringUnicode.
 //	(Non-standard behavior) sdaiLOGICAL behaves differently from ISO 10303-24-2001: it expects char* while standard declares int_t.
-//	(Non-standard extension) sdiADB in C++ has an option to work without sdaiCreateEmptyADB and sdaiDeleteADB as shown in the table.
+//	(Non-standard extension) sdiADB has an option to work without sdaiDeleteADB as shown in the table (all open ADB's will be deleted on model close).
 //
 //
 //	Table 2 - valueType can be requested depending on actual model data.
@@ -3008,7 +3144,7 @@ static	inline	void	sdaiPutADBValue(
 #endif
 
 //
-//		sdaiCreateEmptyADB                                      (https://rdf.bg/stepdoc/CP64/sdaiCreateEmptyADB.html)
+//		sdaiCreateEmptyADB                                      (https://rdf.bg/stepdoc/index.html?topic=sdaiCreateEmptyADB&lang=CP64)
 //				SdaiADB					returns								OUT
 //
 //	Creates an empty ADB (Attribute Data Block).
@@ -3017,7 +3153,7 @@ SdaiADB						DECL STDC	sdaiCreateEmptyADB(
 											);
 
 //
-//		sdaiDeleteADB                                           (https://rdf.bg/stepdoc/CP64/sdaiDeleteADB.html)
+//		sdaiDeleteADB                                           (https://rdf.bg/stepdoc/index.html?topic=sdaiDeleteADB&lang=CP64)
 //				const SdaiADB			ADB									IN
 //
 //				void					returns
@@ -3029,7 +3165,7 @@ void						DECL STDC	sdaiDeleteADB(
 											);
 
 //
-//		sdaiGetAggrByIndex                                      (https://rdf.bg/stepdoc/CP64/sdaiGetAggrByIndex.html)
+//		sdaiGetAggrByIndex                                      (https://rdf.bg/stepdoc/index.html?topic=sdaiGetAggrByIndex&lang=CP64)
 //				const SdaiAggr			aggregate							IN
 //				SdaiAggrIndex			index								IN
 //				SdaiPrimitiveType		valueType							IN
@@ -3045,80 +3181,88 @@ void						DECL STDC	sdaiDeleteADB(
 //		  requested valueType is matching with the value argument, a mismatch will lead to unpredictable results.
 //
 //	The Table 2 shows what valueType can be fulfilled depending on actual model data.
-//	If a get-function cannot get a value it will return 0, it may happen when model item is unset ($) or incompatible with requested valueType.
-//	To separate these cases you can use engiGetInstanceAttrType(BN), sdaiGetADBType and engiGetAggrType.
 //	On success get-function will return non-zero. More precisely, according to ISO 10303-24-2001 on success they return content of
 //	value argument (*value) for sdaiADB, sdaiAGGR, or sdaiINSTANCE or value argument itself for other types (it has no useful meaning for C#).
+//	All get-functions return NULL and set value to 0 if model data are incompatible with requested valueType.
+//	Furthermore:
+//	- for unset ($) data all get-functions return NULL and set value to 0, except when valueType = sdaiEXPRESSSTRING
+//	- for derived (*), depending on engiEnableDerivedAttributes, and except valueType = sdaiEXPRESSSTRING:
+//	   -- either calculate and follow these rues for calculated value
+//	   -- or handles it as unset ($)
+//	- if valueType = sdaiEXPRESSSTRING and data is unset ($) or derived (*), get-function will return NULL but set value to "$" or "*" respectively for any engiEnableDerivedAttributes state
 //
 //
-//	Table 1 – Required value buffer depending on valueType (on the example of sdaiGetAggrByIndex but valid for all get-functions)
+//	Table 1 ï¿½ Required value buffer depending on valueType (on the example of sdaiGetAggrByIndex but valid for all get-functions)
 //
 //	valueType				C/C++																C#
 //
 //	sdaiINTEGER				int_t val;															int_t val;
-//							sdaiGetAggrByIndex (aggregate, index, sdaiINTEGER, &val);			stepengine.sdaiGetAggrByIndex (aggregate, index, stepengine.sdaiINTEGER, out val);
+//							sdaiGetAggrByIndex (aggregate, index, sdaiINTEGER, &val);			STEPEngine.sdaiGetAggrByIndex (aggregate, index, STEPEngine.sdaiINTEGER, out val);
 //
 //	sdaiREAL or sdaiNUMBER	double val;															double val;
-//							sdaiGetAggrByIndex (aggregate, index, sdaiREAL, &val);				stepengine.sdaiGetAggrByIndex (aggregate, index, stepengine.sdaiREAL, out val);
+//							sdaiGetAggrByIndex (aggregate, index, sdaiREAL, &val);				STEPEngine.sdaiGetAggrByIndex (aggregate, index, STEPEngine.sdaiREAL, out val);
 //
 //	sdaiBOOLEAN				SdaiBoolean val;													bool val;
-//							sdaiGetAggrByIndex (aggregate, index, sdaiBOOLEAN, &val);			stepengine.sdaiGetAggrByIndex (aggregate, index, stepengine.sdaiBOOLEAN, out val);
+//							sdaiGetAggrByIndex (aggregate, index, sdaiBOOLEAN, &val);			STEPEngine.sdaiGetAggrByIndex (aggregate, index, STEPEngine.sdaiBOOLEAN, out val);
 //
 //	sdaiLOGICAL				const TCHAR* val;													string val;
-//							sdaiGetAggrByIndex (aggregate, index, sdaiLOGICAL, &val);			stepengine.sdaiGetAggrByIndex (aggregate, index, stepengine.sdaiLOGICAL, out val);
+//							sdaiGetAggrByIndex (aggregate, index, sdaiLOGICAL, &val);			STEPEngine.sdaiGetAggrByIndex (aggregate, index, STEPEngine.sdaiLOGICAL, out val);
 //
 //	sdaiENUM				const TCHAR* val;													string val;
-//							sdaiGetAggrByIndex (aggregate, index, sdaiENUM, &val);				stepengine.sdaiGetAggrByIndex (aggregate, index, stepengine.sdaiENUM, out val);
+//							sdaiGetAggrByIndex (aggregate, index, sdaiENUM, &val);				STEPEngine.sdaiGetAggrByIndex (aggregate, index, STEPEngine.sdaiENUM, out val);
 //
 //	sdaiBINARY				const TCHAR* val;													string val;
-//							sdaiGetAggrByIndex (aggregate, index, sdaiBINARY, &val);			stepengine.sdaiGetAggrByIndex (aggregate, index, stepengine.sdaiBINARY, out val);
+//							sdaiGetAggrByIndex (aggregate, index, sdaiBINARY, &val);			STEPEngine.sdaiGetAggrByIndex (aggregate, index, STEPEngine.sdaiBINARY, out val);
 //
 //	sdaiSTRING				const char* val;													string val;
-//							sdaiGetAggrByIndex (aggregate, index, sdaiSTRING, &val);			stepengine.sdaiGetAggrByIndex (aggregate, index, stepengine.sdaiSTRING, out val);
+//							sdaiGetAggrByIndex (aggregate, index, sdaiSTRING, &val);			STEPEngine.sdaiGetAggrByIndex (aggregate, index, STEPEngine.sdaiSTRING, out val);
 //
 //	sdaiUNICODE				const wchar_t* val;													string val;
-//							sdaiGetAggrByIndex (aggregate, index, sdaiUNICODE, &val);			stepengine.sdaiGetAggrByIndex (aggregate, index, stepengine.sdaiUNICODE, out val);
+//							sdaiGetAggrByIndex (aggregate, index, sdaiUNICODE, &val);			STEPEngine.sdaiGetAggrByIndex (aggregate, index, STEPEngine.sdaiUNICODE, out val);
 //
 //	sdaiEXPRESSSTRING		const char* val;													string val;
-//							sdaiGetAggrByIndex (aggregate, index, sdaiEXPRESSSTRING, &val);		stepengine.sdaiGetAggrByIndex (aggregate, index, stepengine.sdaiEXPRESSSTRING, out val);
+//							sdaiGetAggrByIndex (aggregate, index, sdaiEXPRESSSTRING, &val);		STEPEngine.sdaiGetAggrByIndex (aggregate, index, STEPEngine.sdaiEXPRESSSTRING, out val);
 //
 //	sdaiINSTANCE			SdaiInstance val;													int_t val;
-//							sdaiGetAggrByIndex (aggregate, index, sdaiINSTANCE, &val);			stepengine.sdaiGetAggrByIndex (aggregate, index, stepengine.sdaiINSTANCE, out val);
+//							sdaiGetAggrByIndex (aggregate, index, sdaiINSTANCE, &val);			STEPEngine.sdaiGetAggrByIndex (aggregate, index, STEPEngine.sdaiINSTANCE, out val);
 //
 //	sdaiAGGR				SdaiAggr aggr;														int_t aggr;
-//							sdaiGetAggrByIndex (aggregate, index, sdaiAGGR, &aggr);				stepengine.sdaiGetAggrByIndex (aggregate, index, stepengine.sdaiAGGR, out aggr);
+//							sdaiGetAggrByIndex (aggregate, index, sdaiAGGR, &aggr);				STEPEngine.sdaiGetAggrByIndex (aggregate, index, STEPEngine.sdaiAGGR, out aggr);
 //
-//	sdaiADB					SdaiADB adb = sdaiCreateEmptyADB();									int_t adb = 0;	//	it is important to initialize
-//							sdaiGetAggrByIndex (aggregate, index, sdaiADB, adb);				stepengine.sdaiGetAggrByIndex (aggregate, index, stepengine.sdaiADB, out adb);		
-//							sdaiDeleteADB (adb);
+//	sdaiADB					SdaiADB adb = sdaiCreateEmptyADB();									int_t adb = STEPEngine.sdaiCreateEmptyADB();
+//							sdaiGetAggrByIndex (aggregate, index, sdaiADB, adb);				STEPEngine.sdaiGetAggrByIndex (aggregate, index, STEPEngine.sdaiADB, adb);
+//							...																	...
+//							sdaiDeleteADB (adb);	//	optional								STEPEngine.sdaiDeleteADB (adb);	//	optional
 //
-//							SdaiADB adb = nullptr;	//	it is important to initialize
-//							sdaiGetAggrByIndex (aggregate, index, sdaiADB, &adb);
+//							SdaiADB adb = nullptr;												int_t adb = 0;	//	it is important to initialize
+//							sdaiGetAggrByIndex (aggregate, index, sdaiADB, &adb);				STEPEngine.sdaiGetAggrByIndex (aggregate, index, STEPEngine.sdaiADB, out adb);
+//							...																	...
+//							sdaiDeleteADB (adb);	//	optional								STEPEngine.sdaiDeleteADB (adb);	//	optional
 //
-//	TCHAR is “char” or “wchar_t” depending on setStringUnicode.
+//	TCHAR is ï¿½charï¿½ or ï¿½wchar_tï¿½ depending on setStringUnicode.
 //	(Non-standard behavior) sdaiLOGICAL behaves differently from ISO 10303-24-2001: it expects char* while standard declares int_t.
-//	(Non-standard extension) sdiADB in C++ has an option to work without sdaiCreateEmptyADB and sdaiDeleteADB as shown in the table.
+//	(Non-standard extension) sdiADB has an option to work without sdaiCreateEmptyADB and sdaiDeleteADB as shown in the table (all open ADB's will be deleted on model close).
 //
 //
 //	Table 2 - valueType can be requested depending on actual model data.
 //
 //	valueType		Works for following values in the model
-//				 	  integer	   real		.T. or .F.	   .U.		other enum	  binary	  string	 instance	   list		 $ (empty)
-//	sdaiINTEGER			Yes			Yes *		 .			 .			 .			 .			 .			 .			 .			 .
-//	sdaiREAL			Yes			Yes			 .			 .			 .			 .			 .			 .			 .			 .
-//	sdaiNUMBER			Yes			Yes			 .			 .			 .			 .			 .			 .			 .			 .
-//	sdaiBOOLEAN			 .			 .			Yes			 .			 .			 .			 .			 .			 .			 .
-//	sdaiLOGICAL			 .			 .			Yes			Yes			 .			 .			 .			 .			 .			 .
-//	sdaiENUM			 .			 .			Yes			Yes			Yes			 .			 .			 .			 .			 .
-//	sdaiBINARY			 .			 .			 .			 .			 .			Yes			 .			 .			 .			 .
-//	sdaiSTRING			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .			 .			 .
-//	sdaiUNICODE			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .			 .			 .
-//	sdaiEXPRESSSTRING	Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .			 .			 .
-//	sdaiINSTANCE		 .			 .			 .			 .			 .			 .			 .			Yes			 .			 .
-//	sdaiAGGR			 .			 .			 .			 .			 .			 .			 .			 .			Yes			 .
-//	sdaiADB				Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .
-//	Note: sdaiGetAttr, stdaiGetAttrBN, engiGetElement will success with any model data, except non-set($)
-//		  (Non-standard extensions) sdaiGetADBValue: sdaiADB is allowed and will success when sdaiGetADBTypePath is not NULL, returning ABD value has type path element removed.
+//				 	  integer	   real		.T. or .F.	   .U.		other enum	  binary	  string	 instance	   list
+//	sdaiINTEGER			Yes			Yes *		 .			 .			 .			 .			 .			 .			 .
+//	sdaiREAL			Yes			Yes			 .			 .			 .			 .			 .			 .			 .
+//	sdaiNUMBER			Yes			Yes			 .			 .			 .			 .			 .			 .			 .
+//	sdaiBOOLEAN			 .			 .			Yes			 .			 .			 .			 .			 .			 .
+//	sdaiLOGICAL			 .			 .			Yes			Yes			 .			 .			 .			 .			 .
+//	sdaiENUM			 .			 .			Yes			Yes			Yes			 .			 .			 .			 .
+//	sdaiBINARY			 .			 .			 .			 .			 .			Yes			 .			 .			 .
+//	sdaiSTRING			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .			 .
+//	sdaiUNICODE			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .			 .
+//	sdaiEXPRESSSTRING	Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .			 .
+//	sdaiINSTANCE		 .			 .			 .			 .			 .			 .			 .			Yes			 .
+//	sdaiAGGR			 .			 .			 .			 .			 .			 .			 .			 .			Yes
+//	sdaiADB				Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes
+//
+//	(Non-standard extensions) sdaiGetADBValue: sdaiADB is allowed and will success when sdaiGetADBTypePath is not NULL, returning ABD value has type path element removed.
 //
 void						DECL * STDC	sdaiGetAggrByIndex(
 												const SdaiAggr			aggregate,
@@ -3167,7 +3311,7 @@ static	inline	SdaiInstance	sdaiGetAggrByIndex(
 #endif
 
 //
-//		sdaiPutAggrByIndex                                      (https://rdf.bg/stepdoc/CP64/sdaiPutAggrByIndex.html)
+//		sdaiPutAggrByIndex                                      (https://rdf.bg/stepdoc/index.html?topic=sdaiPutAggrByIndex&lang=CP64)
 //				SdaiAggr				aggregate							IN
 //				SdaiAggrIndex			index								IN
 //				SdaiPrimitiveType		valueType							IN
@@ -3181,53 +3325,54 @@ static	inline	SdaiInstance	sdaiGetAggrByIndex(
 //		  requested valueType is matching with the value argument, a mismatch will lead to unpredictable results.
 //
 //
-//	Table 1 – Required value buffer depending on valueType (on the example of sdaiPutAggrByIndex but valid for all put-functions)
+//	Table 1 ï¿½ Required value buffer depending on valueType (on the example of sdaiPutAggrByIndex but valid for all put-functions)
 //
 //	valueType				C/C++															C#
 //
 //	sdaiINTEGER				int_t val = 123;												int_t val = 123;
-//							sdaiPutAggrByIndex (aggregate, index, sdaiINTEGER, &val);		stepengine.sdaiPutAggrByIndex (aggregate, index, stepengine.sdaiINTEGER, ref val);
+//							sdaiPutAggrByIndex (aggregate, index, sdaiINTEGER, &val);		STEPEngine.sdaiPutAggrByIndex (aggregate, index, STEPEngine.sdaiINTEGER, ref val);
 //
 //	sdaiREAL or sdaiNUMBER	double val = 123.456;											double val = 123.456;
-//							sdaiPutAggrByIndex (aggregate, index, sdaiREAL, &val);			stepengine.sdaiPutAggrByIndex (aggregate, index, stepengine.sdaiREAL, ref val);
+//							sdaiPutAggrByIndex (aggregate, index, sdaiREAL, &val);			STEPEngine.sdaiPutAggrByIndex (aggregate, index, STEPEngine.sdaiREAL, ref val);
 //
 //	sdaiBOOLEAN				SdaiBoolean val = sdaiTRUE;										bool val = true;
-//							sdaiPutAggrByIndex (aggregate, index, sdaiBOOLEAN, &val);		stepengine.sdaiPutAggrByIndex (aggregate, index, stepengine.sdaiBOOLEAN, ref val);
+//							sdaiPutAggrByIndex (aggregate, index, sdaiBOOLEAN, &val);		STEPEngine.sdaiPutAggrByIndex (aggregate, index, STEPEngine.sdaiBOOLEAN, ref val);
 //
 //	sdaiLOGICAL				const TCHAR* val = "U";											string val = "U";
-//							sdaiPutAggrByIndex (aggregate, index, sdaiLOGICAL, val);		stepengine.sdaiPutAggrByIndex (aggregate, index, stepengine.sdaiLOGICAL, val);
+//							sdaiPutAggrByIndex (aggregate, index, sdaiLOGICAL, val);		STEPEngine.sdaiPutAggrByIndex (aggregate, index, STEPEngine.sdaiLOGICAL, val);
 //
 //	sdaiENUM				const TCHAR* val = "NOTDEFINED";								string val = "NOTDEFINED";
-//							sdaiPutAggrByIndex (aggregate, index, sdaiENUM, val);			stepengine.sdaiPutAggrByIndex (aggregate, index, stepengine.sdaiENUM, val);
+//							sdaiPutAggrByIndex (aggregate, index, sdaiENUM, val);			STEPEngine.sdaiPutAggrByIndex (aggregate, index, STEPEngine.sdaiENUM, val);
 //
 //	sdaiBINARY				const TCHAR* val = "0123456ABC";								string val = "0123456ABC";
-//							sdaiPutAggrByIndex (aggregate, index, sdaiBINARY, val);			stepengine.sdaiPutAggrByIndex (aggregate, index, stepengine.sdaiBINARY, val);
+//							sdaiPutAggrByIndex (aggregate, index, sdaiBINARY, val);			STEPEngine.sdaiPutAggrByIndex (aggregate, index, STEPEngine.sdaiBINARY, val);
 //
 //	sdaiSTRING				const char* val = "My Simple String";							string val = "My Simple String";
-//							sdaiPutAggrByIndex (aggregate, index, sdaiSTRING, val);			stepengine.sdaiPutAggrByIndex (aggregate, index, stepengine.sdaiSTRING, val);
+//							sdaiPutAggrByIndex (aggregate, index, sdaiSTRING, val);			STEPEngine.sdaiPutAggrByIndex (aggregate, index, STEPEngine.sdaiSTRING, val);
 //
 //	sdaiUNICODE				const wchar_t* val = L"Any Unicode String";						string val = "Any Unicode String";
-//							sdaiPutAggrByIndex (aggregate, index, sdaiUNICODE, val);		stepengine.sdaiPutAggrByIndex (aggregate, index, stepengine.sdaiUNICODE, val);
+//							sdaiPutAggrByIndex (aggregate, index, sdaiUNICODE, val);		STEPEngine.sdaiPutAggrByIndex (aggregate, index, STEPEngine.sdaiUNICODE, val);
 //
 //	sdaiEXPRESSSTRING		const char* val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";		string val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";
-//							sdaiPutAggrByIndex (aggregate, index, sdaiEXPRESSSTRING, val);	stepengine.sdaiPutAggrByIndex (aggregate, index, stepengine.sdaiEXPRESSSTRING, val);
+//							sdaiPutAggrByIndex (aggregate, index, sdaiEXPRESSSTRING, val);	STEPEngine.sdaiPutAggrByIndex (aggregate, index, STEPEngine.sdaiEXPRESSSTRING, val);
 //
-//	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "PRODUCT");		int_t val = stepengine.sdaiCreateInstanceBN (model, "PRODUCT");
-//							sdaiPutAggrByIndex (aggregate, index, sdaiINSTANCE, val);		stepengine.sdaiPutAggrByIndex (aggregate, index, stepengine.sdaiINSTANCE, val);
+//	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "IFCSITE");		int_t val = STEPEngine.sdaiCreateInstanceBN (model, "IFCSITE");
+//							sdaiPutAggrByIndex (aggregate, index, sdaiINSTANCE, val);		STEPEngine.sdaiPutAggrByIndex (aggregate, index, STEPEngine.sdaiINSTANCE, val);
 //
 //	sdaiAGGR				SdaiAggr val = sdaiCreateAggr (inst, 0);						int_t val = sdaiCreateAggr (inst, 0);
-//							sdaiPutAttr (val, sdaiINSTANCE, inst);							stepengine.sdaiPutAttr (val, stepengine.sdaiINSTANCE, inst);
-//							sdaiPutAggrByIndex (aggregate, index, sdaiAGGR, val);			stepengine.sdaiPutAggrByIndex (aggregate, index, stepengine.sdaiAGGR, val);
+//							sdaiPutAttr (val, sdaiINSTANCE, inst);							STEPEngine.sdaiPutAttr (val, STEPEngine.sdaiINSTANCE, inst);
+//							sdaiPutAggrByIndex (aggregate, index, sdaiAGGR, val);			STEPEngine.sdaiPutAggrByIndex (aggregate, index, STEPEngine.sdaiAGGR, val);
 //
 //	sdaiADB					int_t integerValue = 123;										int_t integerValue = 123;	
-//							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);		int_t val = ifcengine.sdaiCreateADB (stepengine.sdaiINTEGER, ref integerValue);
-//							sdaiPutADBTypePath (val, 1, "INTEGER");							stepengine.sdaiPutADBTypePath (val, 1, "INTEGER");
-//							sdaiPutAggrByIndex (aggregate, index, sdaiADB, val);			stepengine.sdaiPutAggrByIndex (aggregate, index, stepengine.sdaiADB, val);	
-//							sdaiDeleteADB (val);											stepengine.sdaiDeleteADB (val);
+//							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);		int_t val = STEPEngine.sdaiCreateADB (STEPEngine.sdaiINTEGER, ref integerValue);
+//							sdaiPutADBTypePath (val, 1, "IFCINTEGER");						STEPEngine.sdaiPutADBTypePath (val, 1, "IFCINTEGER");
+//							sdaiPutAggrByIndex (aggregate, index, sdaiADB, val);			STEPEngine.sdaiPutAggrByIndex (aggregate, index, STEPEngine.sdaiADB, val);	
+//							...																...
+//							sdaiDeleteADB (val);	//	optional							STEPEngine.sdaiDeleteADB (val);	//	optional
 //
-//	TCHAR is “char” or “wchar_t” depending on setStringUnicode.
+//	TCHAR is ï¿½charï¿½ or ï¿½wchar_tï¿½ depending on setStringUnicode.
 //	(Non-standard behavior) sdaiLOGICAL behaves differently from ISO 10303-24-2001: it expects char* while standard declares int_t.
-//	(Non-standard extension) sdiADB in C++ has an option to work without sdaiCreateEmptyADB and sdaiDeleteADB as shown in the table.
+//	(Non-standard extension) sdiADB has an option to work without sdaiDeleteADB as shown in the table (all open ADB's will be deleted on model close).
 //
 //
 //	Table 2 - valueType can be requested depending on actual model data.
@@ -3298,13 +3443,13 @@ static	inline	void	sdaiPutAggrByIndex(
 #endif
 
 //
-//		engiGetAggrType                                         (https://rdf.bg/stepdoc/CP64/engiGetAggrType.html)
+//		engiGetAggrType                                         (https://rdf.bg/stepdoc/index.html?topic=engiGetAggrType&lang=CP64)
 //				const SdaiAggr			aggregate							IN
 //				SdaiPrimitiveType		* aggregateType						IN / OUT
 //
 //				void					returns
 //
-//	...
+//	This call returns the type used within an aggregation according to the instance (independent of the schema definition)
 //
 void						DECL STDC	engiGetAggrType(
 												const SdaiAggr			aggregate,
@@ -3312,13 +3457,13 @@ void						DECL STDC	engiGetAggrType(
 											);
 
 //
-//		engiGetAggrTypex                                        (https://rdf.bg/stepdoc/CP64/engiGetAggrTypex.html)
+//		engiGetAggrTypex                                        (https://rdf.bg/stepdoc/index.html?topic=engiGetAggrTypex&lang=CP64)
 //				const SdaiAggr			aggregate							IN
 //				SdaiPrimitiveType		* aggregateType						IN / OUT
 //
 //				void					returns
 //
-//	...
+//	This call returns the type used within an aggregation according to the instance (independent of the schema definition)
 //
 void						DECL STDC	engiGetAggrTypex(
 												const SdaiAggr			aggregate,
@@ -3326,7 +3471,7 @@ void						DECL STDC	engiGetAggrTypex(
 											);
 
 //
-//		sdaiGetAttr                                             (https://rdf.bg/stepdoc/CP64/sdaiGetAttr.html)
+//		sdaiGetAttr                                             (https://rdf.bg/stepdoc/index.html?topic=sdaiGetAttr&lang=CP64)
 //				SdaiInstance			instance							IN
 //				const SdaiAttr			attribute							IN
 //				SdaiPrimitiveType		valueType							IN
@@ -3342,80 +3487,88 @@ void						DECL STDC	engiGetAggrTypex(
 //		  requested valueType is matching with the value argument, a mismatch will lead to unpredictable results.
 //
 //	The Table 2 shows what valueType can be fulfilled depending on actual model data.
-//	If a get-function cannot get a value it will return 0, it may happen when model item is unset ($) or incompatible with requested valueType.
-//	To separate these cases you can use engiGetInstanceAttrType(BN), sdaiGetADBType and engiGetAggrType.
 //	On success get-function will return non-zero. More precisely, according to ISO 10303-24-2001 on success they return content of
 //	value argument (*value) for sdaiADB, sdaiAGGR, or sdaiINSTANCE or value argument itself for other types (it has no useful meaning for C#).
+//	All get-functions return NULL and set value to 0 if model data are incompatible with requested valueType.
+//	Furthermore:
+//	- for unset ($) data all get-functions return NULL and set value to 0, except when valueType = sdaiEXPRESSSTRING
+//	- for derived (*), depending on engiEnableDerivedAttributes, and except valueType = sdaiEXPRESSSTRING:
+//	   -- either calculate and follow these rues for calculated value
+//	   -- or handles it as unset ($)
+//	- if valueType = sdaiEXPRESSSTRING and data is unset ($) or derived (*), get-function will return NULL but set value to "$" or "*" respectively for any engiEnableDerivedAttributes state
 //
 //
-//	Table 1 – Required value buffer depending on valueType (on the example of sdaiGetAttr but valid for all get-functions)
+//	Table 1 ï¿½ Required value buffer depending on valueType (on the example of sdaiGetAttr but valid for all get-functions)
 //
 //	valueType				C/C++															C#
 //
 //	sdaiINTEGER				int_t val;														int_t val;
-//							sdaiGetAttr (instance, attribute, sdaiINTEGER, &val);			stepengine.sdaiGetAttr (instance, attribute, stepengine.sdaiINTEGER, out val);
+//							sdaiGetAttr (instance, attribute, sdaiINTEGER, &val);			STEPEngine.sdaiGetAttr (instance, attribute, STEPEngine.sdaiINTEGER, out val);
 //
 //	sdaiREAL or sdaiNUMBER	double val;														double val;
-//							sdaiGetAttr (instance, attribute, sdaiREAL, &val);				stepengine.sdaiGetAttr (instance, attribute, stepengine.sdaiREAL, out val);
+//							sdaiGetAttr (instance, attribute, sdaiREAL, &val);				STEPEngine.sdaiGetAttr (instance, attribute, STEPEngine.sdaiREAL, out val);
 //
 //	sdaiBOOLEAN				SdaiBoolean val;												bool val;
-//							sdaiGetAttr (instance, attribute, sdaiBOOLEAN, &val);			stepengine.sdaiGetAttr (instance, attribute, stepengine.sdaiBOOLEAN, out val);
+//							sdaiGetAttr (instance, attribute, sdaiBOOLEAN, &val);			STEPEngine.sdaiGetAttr (instance, attribute, STEPEngine.sdaiBOOLEAN, out val);
 //
 //	sdaiLOGICAL				const TCHAR* val;												string val;
-//							sdaiGetAttr (instance, attribute, sdaiLOGICAL, &val);			stepengine.sdaiGetAttr (instance, attribute, stepengine.sdaiLOGICAL, out val);
+//							sdaiGetAttr (instance, attribute, sdaiLOGICAL, &val);			STEPEngine.sdaiGetAttr (instance, attribute, STEPEngine.sdaiLOGICAL, out val);
 //
 //	sdaiENUM				const TCHAR* val;												string val;
-//							sdaiGetAttr (instance, attribute, sdaiENUM, &val);				stepengine.sdaiGetAttr (instance, attribute, stepengine.sdaiENUM, out val);
+//							sdaiGetAttr (instance, attribute, sdaiENUM, &val);				STEPEngine.sdaiGetAttr (instance, attribute, STEPEngine.sdaiENUM, out val);
 //
 //	sdaiBINARY				const TCHAR* val;												string val;
-//							sdaiGetAttr (instance, attribute, sdaiBINARY, &val);			stepengine.sdaiGetAttr (instance, attribute, stepengine.sdaiBINARY, out val);
+//							sdaiGetAttr (instance, attribute, sdaiBINARY, &val);			STEPEngine.sdaiGetAttr (instance, attribute, STEPEngine.sdaiBINARY, out val);
 //
 //	sdaiSTRING				const char* val;												string val;
-//							sdaiGetAttr (instance, attribute, sdaiSTRING, &val);			stepengine.sdaiGetAttr (instance, attribute, stepengine.sdaiSTRING, out val);
+//							sdaiGetAttr (instance, attribute, sdaiSTRING, &val);			STEPEngine.sdaiGetAttr (instance, attribute, STEPEngine.sdaiSTRING, out val);
 //
 //	sdaiUNICODE				const wchar_t* val;												string val;
-//							sdaiGetAttr (instance, attribute, sdaiUNICODE, &val);			stepengine.sdaiGetAttr (instance, attribute, stepengine.sdaiUNICODE, out val);
+//							sdaiGetAttr (instance, attribute, sdaiUNICODE, &val);			STEPEngine.sdaiGetAttr (instance, attribute, STEPEngine.sdaiUNICODE, out val);
 //
 //	sdaiEXPRESSSTRING		const char* val;												string val;
-//							sdaiGetAttr (instance, attribute, sdaiEXPRESSSTRING, &val);		stepengine.sdaiGetAttr (instance, attribute, stepengine.sdaiEXPRESSSTRING, out val);
+//							sdaiGetAttr (instance, attribute, sdaiEXPRESSSTRING, &val);		STEPEngine.sdaiGetAttr (instance, attribute, STEPEngine.sdaiEXPRESSSTRING, out val);
 //
 //	sdaiINSTANCE			SdaiInstance val;												int_t val;
-//							sdaiGetAttr (instance, attribute, sdaiINSTANCE, &val);			stepengine.sdaiGetAttr (instance, attribute, stepengine.sdaiINSTANCE, out val);
+//							sdaiGetAttr (instance, attribute, sdaiINSTANCE, &val);			STEPEngine.sdaiGetAttr (instance, attribute, STEPEngine.sdaiINSTANCE, out val);
 //
 //	sdaiAGGR				SdaiAggr aggr;													int_t aggr;
-//							sdaiGetAttr (instance, attribute, sdaiAGGR, &aggr);				stepengine.sdaiGetAttr (instance, attribute, stepengine.sdaiAGGR, out aggr);
+//							sdaiGetAttr (instance, attribute, sdaiAGGR, &aggr);				STEPEngine.sdaiGetAttr (instance, attribute, STEPEngine.sdaiAGGR, out aggr);
 //
-//	sdaiADB					SdaiADB adb = sdaiCreateEmptyADB();								int_t adb = 0;	//	it is important to initialize
-//							sdaiGetAttr (instance, attribute, sdaiADB, adb);				stepengine.sdaiGetAttr (instance, attribute, stepengine.sdaiADB, out adb);		
-//							sdaiDeleteADB (adb);
+//	sdaiADB					SdaiADB adb = sdaiCreateEmptyADB();								int_t adb = STEPEngine.sdaiCreateEmptyADB();
+//							sdaiGetAttr (instance, attribute, sdaiADB, adb);				STEPEngine.sdaiGetAttr (instance, attribute, STEPEngine.sdaiADB, adb);
+//							...																...
+//							sdaiDeleteADB (adb);	//	optional							STEPEngine.sdaiDeleteADB (adb);	//	optional
 //
-//							SdaiADB adb = nullptr;	//	it is important to initialize
-//							sdaiGetAttr (instance, attribute, sdaiADB, &adb);
+//							SdaiADB adb = nullptr;											int_t adb = 0;	//	it is important to initialize
+//							sdaiGetAttr (instance, attribute, sdaiADB, &adb);				STEPEngine.sdaiGetAttr (instance, attribute, STEPEngine.sdaiADB, out adb);
+//							...																...
+//							sdaiDeleteADB (adb);	//	optional							STEPEngine.sdaiDeleteADB (adb);	//	optional
 //
-//	TCHAR is “char” or “wchar_t” depending on setStringUnicode.
+//	TCHAR is ï¿½charï¿½ or ï¿½wchar_tï¿½ depending on setStringUnicode.
 //	(Non-standard behavior) sdaiLOGICAL behaves differently from ISO 10303-24-2001: it expects char* while standard declares int_t.
-//	(Non-standard extension) sdiADB in C++ has an option to work without sdaiCreateEmptyADB and sdaiDeleteADB as shown in the table.
+//	(Non-standard extension) sdiADB has an option to work without sdaiCreateEmptyADB and sdaiDeleteADB as shown in the table (all open ADB's will be deleted on model close).
 //
 //
 //	Table 2 - valueType can be requested depending on actual model data.
 //
 //	valueType		Works for following values in the model
-//				 	  integer	   real		.T. or .F.	   .U.		other enum	  binary	  string	 instance	   list		 $ (empty)
-//	sdaiINTEGER			Yes			Yes *		 .			 .			 .			 .			 .			 .			 .			 .
-//	sdaiREAL			Yes			Yes			 .			 .			 .			 .			 .			 .			 .			 .
-//	sdaiNUMBER			Yes			Yes			 .			 .			 .			 .			 .			 .			 .			 .
-//	sdaiBOOLEAN			 .			 .			Yes			 .			 .			 .			 .			 .			 .			 .
-//	sdaiLOGICAL			 .			 .			Yes			Yes			 .			 .			 .			 .			 .			 .
-//	sdaiENUM			 .			 .			Yes			Yes			Yes			 .			 .			 .			 .			 .
-//	sdaiBINARY			 .			 .			 .			 .			 .			Yes			 .			 .			 .			 .
-//	sdaiSTRING			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .			 .			 .
-//	sdaiUNICODE			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .			 .			 .
-//	sdaiEXPRESSSTRING	Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .			 .			 .
-//	sdaiINSTANCE		 .			 .			 .			 .			 .			 .			 .			Yes			 .			 .
-//	sdaiAGGR			 .			 .			 .			 .			 .			 .			 .			 .			Yes			 .
-//	sdaiADB				Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .
-//	Note: sdaiGetAttr, stdaiGetAttrBN, engiGetElement will success with any model data, except non-set($)
-//		  (Non-standard extensions) sdaiGetADBValue: sdaiADB is allowed and will success when sdaiGetADBTypePath is not NULL, returning ABD value has type path element removed.
+//				 	  integer	   real		.T. or .F.	   .U.		other enum	  binary	  string	 instance	   list
+//	sdaiINTEGER			Yes			Yes *		 .			 .			 .			 .			 .			 .			 .
+//	sdaiREAL			Yes			Yes			 .			 .			 .			 .			 .			 .			 .
+//	sdaiNUMBER			Yes			Yes			 .			 .			 .			 .			 .			 .			 .
+//	sdaiBOOLEAN			 .			 .			Yes			 .			 .			 .			 .			 .			 .
+//	sdaiLOGICAL			 .			 .			Yes			Yes			 .			 .			 .			 .			 .
+//	sdaiENUM			 .			 .			Yes			Yes			Yes			 .			 .			 .			 .
+//	sdaiBINARY			 .			 .			 .			 .			 .			Yes			 .			 .			 .
+//	sdaiSTRING			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .			 .
+//	sdaiUNICODE			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .			 .
+//	sdaiEXPRESSSTRING	Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .			 .
+//	sdaiINSTANCE		 .			 .			 .			 .			 .			 .			 .			Yes			 .
+//	sdaiAGGR			 .			 .			 .			 .			 .			 .			 .			 .			Yes
+//	sdaiADB				Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes
+//
+//	(Non-standard extensions) sdaiGetADBValue: sdaiADB is allowed and will success when sdaiGetADBTypePath is not NULL, returning ABD value has type path element removed.
 //
 void						DECL * STDC	sdaiGetAttr(
 												SdaiInstance			instance,
@@ -3464,7 +3617,7 @@ static	inline	SdaiInstance	sdaiGetAttr(
 #endif
 
 //
-//		sdaiGetAttrBN                                           (https://rdf.bg/stepdoc/CP64/sdaiGetAttrBN.html)
+//		sdaiGetAttrBN                                           (https://rdf.bg/stepdoc/index.html?topic=sdaiGetAttrBN&lang=CP64)
 //				SdaiInstance			instance							IN
 //				SdaiString				attributeName						IN
 //				SdaiPrimitiveType		valueType							IN
@@ -3480,80 +3633,88 @@ static	inline	SdaiInstance	sdaiGetAttr(
 //		  requested valueType is matching with the value argument, a mismatch will lead to unpredictable results.
 //
 //	The Table 2 shows what valueType can be fulfilled depending on actual model data.
-//	If a get-function cannot get a value it will return 0, it may happen when model item is unset ($) or incompatible with requested valueType.
-//	To separate these cases you can use engiGetInstanceAttrType(BN), sdaiGetADBType and engiGetAggrType.
 //	On success get-function will return non-zero. More precisely, according to ISO 10303-24-2001 on success they return content of
 //	value argument (*value) for sdaiADB, sdaiAGGR, or sdaiINSTANCE or value argument itself for other types (it has no useful meaning for C#).
+//	All get-functions return NULL and set value to 0 if model data are incompatible with requested valueType.
+//	Furthermore:
+//	- for unset ($) data all get-functions return NULL and set value to 0, except when valueType = sdaiEXPRESSSTRING
+//	- for derived (*), depending on engiEnableDerivedAttributes, and except valueType = sdaiEXPRESSSTRING:
+//	   -- either calculate and follow these rues for calculated value
+//	   -- or handles it as unset ($)
+//	- if valueType = sdaiEXPRESSSTRING and data is unset ($) or derived (*), get-function will return NULL but set value to "$" or "*" respectively for any engiEnableDerivedAttributes state
 //
 //
-//	Table 1 – Required value buffer depending on valueType (on the example of sdaiGetAttrBN but valid for all get-functions)
+//	Table 1 ï¿½ Required value buffer depending on valueType (on the example of sdaiGetAttrBN but valid for all get-functions)
 //
 //	valueType				C/C++																C#
 //
 //	sdaiINTEGER				int_t val;															int_t val;
-//							sdaiGetAttrBN (instance, "attrName", sdaiINTEGER, &val);			stepengine.sdaiGetAttrBN (instance, "attrName", stepengine.sdaiINTEGER, out val);
+//							sdaiGetAttrBN (instance, "attrName", sdaiINTEGER, &val);			STEPEngine.sdaiGetAttrBN (instance, "attrName", STEPEngine.sdaiINTEGER, out val);
 //
 //	sdaiREAL or sdaiNUMBER	double val;															double val;
-//							sdaiGetAttrBN (instance, "attrName", sdaiREAL, &val);				stepengine.sdaiGetAttrBN (instance, "attrName", stepengine.sdaiREAL, out val);
+//							sdaiGetAttrBN (instance, "attrName", sdaiREAL, &val);				STEPEngine.sdaiGetAttrBN (instance, "attrName", STEPEngine.sdaiREAL, out val);
 //
 //	sdaiBOOLEAN				SdaiBoolean val;													bool val;
-//							sdaiGetAttrBN (instance, "attrName", sdaiBOOLEAN, &val);			stepengine.sdaiGetAttrBN (instance, "attrName", stepengine.sdaiBOOLEAN, out val);
+//							sdaiGetAttrBN (instance, "attrName", sdaiBOOLEAN, &val);			STEPEngine.sdaiGetAttrBN (instance, "attrName", STEPEngine.sdaiBOOLEAN, out val);
 //
 //	sdaiLOGICAL				const TCHAR* val;													string val;
-//							sdaiGetAttrBN (instance, "attrName", sdaiLOGICAL, &val);			stepengine.sdaiGetAttrBN (instance, "attrName", stepengine.sdaiLOGICAL, out val);
+//							sdaiGetAttrBN (instance, "attrName", sdaiLOGICAL, &val);			STEPEngine.sdaiGetAttrBN (instance, "attrName", STEPEngine.sdaiLOGICAL, out val);
 //
 //	sdaiENUM				const TCHAR* val;													string val;
-//							sdaiGetAttrBN (instance, "attrName", sdaiENUM, &val);				stepengine.sdaiGetAttrBN (instance, "attrName", stepengine.sdaiENUM, out val);
+//							sdaiGetAttrBN (instance, "attrName", sdaiENUM, &val);				STEPEngine.sdaiGetAttrBN (instance, "attrName", STEPEngine.sdaiENUM, out val);
 //
 //	sdaiBINARY				const TCHAR* val;													string val;
-//							sdaiGetAttrBN (instance, "attrName", sdaiBINARY, &val);				stepengine.sdaiGetAttrBN (instance, "attrName", stepengine.sdaiBINARY, out val);
+//							sdaiGetAttrBN (instance, "attrName", sdaiBINARY, &val);				STEPEngine.sdaiGetAttrBN (instance, "attrName", STEPEngine.sdaiBINARY, out val);
 //
 //	sdaiSTRING				const char* val;													string val;
-//							sdaiGetAttrBN (instance, "attrName", sdaiSTRING, &val);				stepengine.sdaiGetAttrBN (instance, "attrName", stepengine.sdaiSTRING, out val);
+//							sdaiGetAttrBN (instance, "attrName", sdaiSTRING, &val);				STEPEngine.sdaiGetAttrBN (instance, "attrName", STEPEngine.sdaiSTRING, out val);
 //
 //	sdaiUNICODE				const wchar_t* val;													string val;
-//							sdaiGetAttrBN (instance, "attrName", sdaiUNICODE, &val);			stepengine.sdaiGetAttrBN (instance, "attrName", stepengine.sdaiUNICODE, out val);
+//							sdaiGetAttrBN (instance, "attrName", sdaiUNICODE, &val);			STEPEngine.sdaiGetAttrBN (instance, "attrName", STEPEngine.sdaiUNICODE, out val);
 //
 //	sdaiEXPRESSSTRING		const char* val;													string val;
-//							sdaiGetAttrBN (instance, "attrName", sdaiEXPRESSSTRING, &val);		stepengine.sdaiGetAttrBN (instance, "attrName", stepengine.sdaiEXPRESSSTRING, out val);
+//							sdaiGetAttrBN (instance, "attrName", sdaiEXPRESSSTRING, &val);		STEPEngine.sdaiGetAttrBN (instance, "attrName", STEPEngine.sdaiEXPRESSSTRING, out val);
 //
 //	sdaiINSTANCE			SdaiInstance val;													int_t val;
-//							sdaiGetAttrBN (instance, "attrName", sdaiINSTANCE, &val);			stepengine.sdaiGetAttrBN (instance, "attrName", stepengine.sdaiINSTANCE, out val);
+//							sdaiGetAttrBN (instance, "attrName", sdaiINSTANCE, &val);			STEPEngine.sdaiGetAttrBN (instance, "attrName", STEPEngine.sdaiINSTANCE, out val);
 //
 //	sdaiAGGR				SdaiAggr aggr;														int_t aggr;
-//							sdaiGetAttrBN (instance, "attrName", sdaiAGGR, &aggr);				stepengine.sdaiGetAttrBN (instance, "attrName", stepengine.sdaiAGGR, out aggr);
+//							sdaiGetAttrBN (instance, "attrName", sdaiAGGR, &aggr);				STEPEngine.sdaiGetAttrBN (instance, "attrName", STEPEngine.sdaiAGGR, out aggr);
 //
-//	sdaiADB					SdaiADB adb = sdaiCreateEmptyADB();									int_t adb = 0;	//	it is important to initialize
-//							sdaiGetAttrBN (instance, "attrName", sdaiADB, adb);					stepengine.sdaiGetAttrBN (instance, "attrName", stepengine.sdaiADB, out adb);		
-//							sdaiDeleteADB (adb);
+//	sdaiADB					SdaiADB adb = sdaiCreateEmptyADB();									int_t adb = STEPEngine.sdaiCreateEmptyADB();
+//							sdaiGetAttrBN (instance, "attrName", sdaiADB, adb);					STEPEngine.sdaiGetAttrBN (instance, "attrName", STEPEngine.sdaiADB, adb);
+//							...																	...
+//							sdaiDeleteADB (adb);	//	optional								STEPEngine.sdaiDeleteADB (adb);	//	optional
 //
-//							SdaiADB adb = nullptr;	//	it is important to initialize
-//							sdaiGetAttrBN (instance, "attrName", sdaiADB, &adb);
+//							SdaiADB adb = nullptr;												int_t adb = 0;	//	it is important to initialize
+//							sdaiGetAttrBN (instance, "attrName", sdaiADB, &adb);				STEPEngine.sdaiGetAttrBN (instance, "attrName", STEPEngine.sdaiADB, out adb);
+//							...																	...
+//							sdaiDeleteADB (adb);	//	optional								STEPEngine.sdaiDeleteADB (adb);	//	optional
 //
-//	TCHAR is “char” or “wchar_t” depending on setStringUnicode.
+//	TCHAR is ï¿½charï¿½ or ï¿½wchar_tï¿½ depending on setStringUnicode.
 //	(Non-standard behavior) sdaiLOGICAL behaves differently from ISO 10303-24-2001: it expects char* while standard declares int_t.
-//	(Non-standard extension) sdiADB in C++ has an option to work without sdaiCreateEmptyADB and sdaiDeleteADB as shown in the table.
+//	(Non-standard extension) sdiADB has an option to work without sdaiCreateEmptyADB and sdaiDeleteADB as shown in the table (all open ADB's will be deleted on model close).
 //
 //
 //	Table 2 - valueType can be requested depending on actual model data.
 //
 //	valueType		Works for following values in the model
-//				 	  integer	   real		.T. or .F.	   .U.		other enum	  binary	  string	 instance	   list		 $ (empty)
-//	sdaiINTEGER			Yes			Yes *		 .			 .			 .			 .			 .			 .			 .			 .
-//	sdaiREAL			Yes			Yes			 .			 .			 .			 .			 .			 .			 .			 .
-//	sdaiNUMBER			Yes			Yes			 .			 .			 .			 .			 .			 .			 .			 .
-//	sdaiBOOLEAN			 .			 .			Yes			 .			 .			 .			 .			 .			 .			 .
-//	sdaiLOGICAL			 .			 .			Yes			Yes			 .			 .			 .			 .			 .			 .
-//	sdaiENUM			 .			 .			Yes			Yes			Yes			 .			 .			 .			 .			 .
-//	sdaiBINARY			 .			 .			 .			 .			 .			Yes			 .			 .			 .			 .
-//	sdaiSTRING			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .			 .			 .
-//	sdaiUNICODE			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .			 .			 .
-//	sdaiEXPRESSSTRING	Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .			 .			 .
-//	sdaiINSTANCE		 .			 .			 .			 .			 .			 .			 .			Yes			 .			 .
-//	sdaiAGGR			 .			 .			 .			 .			 .			 .			 .			 .			Yes			 .
-//	sdaiADB				Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .
-//	Note: sdaiGetAttr, stdaiGetAttrBN, engiGetElement will success with any model data, except non-set($)
-//		  (Non-standard extensions) sdaiGetADBValue: sdaiADB is allowed and will success when sdaiGetADBTypePath is not NULL, returning ABD value has type path element removed.
+//				 	  integer	   real		.T. or .F.	   .U.		other enum	  binary	  string	 instance	   list
+//	sdaiINTEGER			Yes			Yes *		 .			 .			 .			 .			 .			 .			 .
+//	sdaiREAL			Yes			Yes			 .			 .			 .			 .			 .			 .			 .
+//	sdaiNUMBER			Yes			Yes			 .			 .			 .			 .			 .			 .			 .
+//	sdaiBOOLEAN			 .			 .			Yes			 .			 .			 .			 .			 .			 .
+//	sdaiLOGICAL			 .			 .			Yes			Yes			 .			 .			 .			 .			 .
+//	sdaiENUM			 .			 .			Yes			Yes			Yes			 .			 .			 .			 .
+//	sdaiBINARY			 .			 .			 .			 .			 .			Yes			 .			 .			 .
+//	sdaiSTRING			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .			 .
+//	sdaiUNICODE			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .			 .
+//	sdaiEXPRESSSTRING	Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .			 .
+//	sdaiINSTANCE		 .			 .			 .			 .			 .			 .			 .			Yes			 .
+//	sdaiAGGR			 .			 .			 .			 .			 .			 .			 .			 .			Yes
+//	sdaiADB				Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes
+//
+//	(Non-standard extensions) sdaiGetADBValue: sdaiADB is allowed and will success when sdaiGetADBTypePath is not NULL, returning ABD value has type path element removed.
 //
 //	Technically sdaiGetAttrBN will transform into the following call
 //		sdaiGetAttr(
@@ -3660,7 +3821,7 @@ static	inline	SdaiInstance	sdaiGetAttrBN(
 #endif
 
 //
-//		sdaiGetAttrBNUnicode                                    (https://rdf.bg/stepdoc/CP64/sdaiGetAttrBNUnicode.html)
+//		sdaiGetAttrBNUnicode                                    (https://rdf.bg/stepdoc/index.html?topic=sdaiGetAttrBNUnicode&lang=CP64)
 //				SdaiInstance			instance							IN
 //				SdaiString				attributeName						IN
 //				unsigned char			* buffer							IN / OUT
@@ -3703,7 +3864,7 @@ static	inline	int_t	sdaiGetAttrBNUnicode(
 #endif
 
 //
-//		sdaiGetStringAttrBN                                     (https://rdf.bg/stepdoc/CP64/sdaiGetStringAttrBN.html)
+//		sdaiGetStringAttrBN                                     (https://rdf.bg/stepdoc/index.html?topic=sdaiGetStringAttrBN&lang=CP64)
 //				SdaiInstance			instance							IN
 //				SdaiString				attributeName						IN
 //
@@ -3755,7 +3916,7 @@ static	inline	char	* sdaiGetStringAttrBN(
 #endif
 
 //
-//		sdaiGetInstanceAttrBN                                   (https://rdf.bg/stepdoc/CP64/sdaiGetInstanceAttrBN.html)
+//		sdaiGetInstanceAttrBN                                   (https://rdf.bg/stepdoc/index.html?topic=sdaiGetInstanceAttrBN&lang=CP64)
 //				SdaiInstance			instance							IN
 //				SdaiString				attributeName						IN
 //
@@ -3807,7 +3968,7 @@ static	inline	SdaiInstance	sdaiGetInstanceAttrBN(
 #endif
 
 //
-//		sdaiGetAggregationAttrBN                                (https://rdf.bg/stepdoc/CP64/sdaiGetAggregationAttrBN.html)
+//		sdaiGetAggregationAttrBN                                (https://rdf.bg/stepdoc/index.html?topic=sdaiGetAggregationAttrBN&lang=CP64)
 //				SdaiInstance			instance							IN
 //				SdaiString				attributeName						IN
 //
@@ -3859,7 +4020,7 @@ static	inline	SdaiAggr	sdaiGetAggregationAttrBN(
 #endif
 
 //
-//		sdaiGetAttrDefinition                                   (https://rdf.bg/stepdoc/CP64/sdaiGetAttrDefinition.html)
+//		sdaiGetAttrDefinition                                   (https://rdf.bg/stepdoc/index.html?topic=sdaiGetAttrDefinition&lang=CP64)
 //				SdaiEntity				entity								IN
 //				SdaiString				attributeName						IN
 //
@@ -3894,7 +4055,7 @@ static	inline	SdaiAttr	sdaiGetAttrDefinition(
 #endif
 
 //
-//		engiGetAttrTraits                                       (https://rdf.bg/stepdoc/CP64/engiGetAttrTraits.html)
+//		engiGetAttrTraits                                       (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrTraits&lang=CP64)
 //				const SdaiAttr			attribute							IN
 //				SdaiString				* name								IN / OUT
 //				SdaiEntity				* definingEntity					IN / OUT
@@ -3959,19 +4120,72 @@ static	inline	void	engiGetAttrTraits(
 #endif
 
 //
-//		engiGetAttrName                                         (https://rdf.bg/stepdoc/CP64/engiGetAttrName.html)
+//		engiGetAttrName                                         (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrName&lang=CP64)
 //				const SdaiAttr			attribute							IN
+//				SdaiPrimitiveType		valueType							IN
+//				SdaiString				* attributeName						IN / OUT
 //
 //				SdaiString				returns								OUT
 //
-//	...
+//	This call can be used to get the name of the given attribute.
 //
 SdaiString					DECL STDC	engiGetAttrName(
-												const SdaiAttr			attribute
+												const SdaiAttr			attribute,
+												SdaiPrimitiveType		valueType,
+												SdaiString				* attributeName
 											);
 
+#ifdef __cplusplus
+	}
+//{{ Begin C++ polymorphic versions
+
 //
-//		engiGetAttrDefiningEntity                               (https://rdf.bg/stepdoc/CP64/engiGetAttrDefiningEntity.html)
+//
+static	inline	SdaiString	engiGetAttrName(
+									const SdaiAttr			attribute,
+									SdaiPrimitiveType		valueType,
+									char					** attributeName
+								)
+{
+	return	engiGetAttrName(
+					attribute,
+					valueType,
+					(SdaiString*) attributeName
+				);
+}
+
+//
+//
+static	inline	SdaiString	engiGetAttrName(
+									const SdaiAttr			attribute,
+									SdaiPrimitiveType		valueType
+								)
+{
+	return	engiGetAttrName(
+					attribute,
+					valueType,
+					(SdaiString*) nullptr				//	attributeName
+				);
+}
+
+//
+//
+static	inline	SdaiString	engiGetAttrName(
+									const SdaiAttr			attribute
+								)
+{
+	return	engiGetAttrName(
+					attribute,
+					sdaiSTRING							//	valueType
+				);
+}
+
+//}} End C++ polymorphic versions
+	extern "C" {
+#endif
+
+//
+//		engiGetAttrDefiningEntity                               (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrDefiningEntity&lang=CP64)
 //				const SdaiAttr			attribute							IN
 //
 //				SdaiEntity				returns								OUT
@@ -3983,7 +4197,7 @@ SdaiEntity					DECL STDC	engiGetAttrDefiningEntity(
 											);
 
 //
-//		engiIsAttrExplicit                                      (https://rdf.bg/stepdoc/CP64/engiIsAttrExplicit.html)
+//		engiIsAttrExplicit                                      (https://rdf.bg/stepdoc/index.html?topic=engiIsAttrExplicit&lang=CP64)
 //				const SdaiAttr			attribute							IN
 //
 //				SdaiBoolean				returns								OUT
@@ -3995,7 +4209,7 @@ SdaiBoolean					DECL STDC	engiIsAttrExplicit(
 											);
 
 //
-//		engiIsAttrExplicitBN                                    (https://rdf.bg/stepdoc/CP64/engiIsAttrExplicitBN.html)
+//		engiIsAttrExplicitBN                                    (https://rdf.bg/stepdoc/index.html?topic=engiIsAttrExplicitBN&lang=CP64)
 //				SdaiEntity				entity								IN
 //				SdaiString				attributeName						IN
 //
@@ -4030,7 +4244,7 @@ static	inline	SdaiBoolean	engiIsAttrExplicitBN(
 #endif
 
 //
-//		sdaiGetInstanceModel                                    (https://rdf.bg/stepdoc/CP64/sdaiGetInstanceModel.html)
+//		sdaiGetInstanceModel                                    (https://rdf.bg/stepdoc/index.html?topic=sdaiGetInstanceModel&lang=CP64)
 //				SdaiInstance			instance							IN
 //
 //				SdaiModel				returns								OUT
@@ -4042,7 +4256,7 @@ SdaiModel					DECL STDC	sdaiGetInstanceModel(
 											);
 
 //
-//		sdaiGetInstanceType                                     (https://rdf.bg/stepdoc/CP64/sdaiGetInstanceType.html)
+//		sdaiGetInstanceType                                     (https://rdf.bg/stepdoc/index.html?topic=sdaiGetInstanceType&lang=CP64)
 //				SdaiInstance			instance							IN
 //
 //				SdaiEntity				returns								OUT
@@ -4054,7 +4268,7 @@ SdaiEntity					DECL STDC	sdaiGetInstanceType(
 											);
 
 //
-//		sdaiGetMemberCount                                      (https://rdf.bg/stepdoc/CP64/sdaiGetMemberCount.html)
+//		sdaiGetMemberCount                                      (https://rdf.bg/stepdoc/index.html?topic=sdaiGetMemberCount&lang=CP64)
 //				SdaiAggr				aggregate							IN
 //
 //				SdaiInteger				returns								OUT
@@ -4066,7 +4280,7 @@ SdaiInteger					DECL STDC	sdaiGetMemberCount(
 											);
 
 //
-//		sdaiIsKindOf                                            (https://rdf.bg/stepdoc/CP64/sdaiIsKindOf.html)
+//		sdaiIsKindOf                                            (https://rdf.bg/stepdoc/index.html?topic=sdaiIsKindOf&lang=CP64)
 //				SdaiInstance			instance							IN
 //				SdaiEntity				entity								IN
 //
@@ -4080,7 +4294,7 @@ int_t						DECL STDC	sdaiIsKindOf(
 											);
 
 //
-//		sdaiIsKindOfBN                                          (https://rdf.bg/stepdoc/CP64/sdaiIsKindOfBN.html)
+//		sdaiIsKindOfBN                                          (https://rdf.bg/stepdoc/index.html?topic=sdaiIsKindOfBN&lang=CP64)
 //				SdaiInstance			instance							IN
 //				SdaiString				entityName							IN
 //
@@ -4127,7 +4341,7 @@ static	inline	int_t	sdaiIsKindOfBN(
 #endif
 
 //
-//		engiGetAttrType                                         (https://rdf.bg/stepdoc/CP64/engiGetAttrType.html)
+//		engiGetAttrType                                         (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrType&lang=CP64)
 //				const SdaiAttr			attribute							IN
 //
 //				SdaiPrimitiveType		returns								OUT
@@ -4149,7 +4363,7 @@ SdaiPrimitiveType			DECL STDC	engiGetAttrType(
 											);
 
 //
-//		engiGetAttrTypeBN                                       (https://rdf.bg/stepdoc/CP64/engiGetAttrTypeBN.html)
+//		engiGetAttrTypeBN                                       (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrTypeBN&lang=CP64)
 //				SdaiEntity				entity								IN
 //				SdaiString				attributeName						IN
 //
@@ -4192,7 +4406,7 @@ static	inline	SdaiPrimitiveType	engiGetAttrTypeBN(
 #endif
 
 //
-//		engiGetExpressAttrType                                  (https://rdf.bg/stepdoc/CP64/engiGetExpressAttrType.html)
+//		engiGetExpressAttrType                                  (https://rdf.bg/stepdoc/index.html?topic=engiGetExpressAttrType&lang=CP64)
 //				const SdaiAttr			attribute							IN
 //
 //				enum_express_data_type	returns								OUT
@@ -4204,7 +4418,7 @@ enum_express_data_type		DECL STDC	engiGetExpressAttrType(
 											);
 
 //
-//		engiGetAttrAggregation                                  (https://rdf.bg/stepdoc/CP64/engiGetAttrAggregation.html)
+//		engiGetAttrAggregation                                  (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrAggregation&lang=CP64)
 //				const SdaiAttr			attribute							IN
 //
 //				SchemaAggr				returns								OUT
@@ -4216,7 +4430,7 @@ SchemaAggr					DECL STDC	engiGetAttrAggregation(
 											);
 
 //
-//		engiGetInstanceAttrType                                 (https://rdf.bg/stepdoc/CP64/engiGetInstanceAttrType.html)
+//		engiGetInstanceAttrType                                 (https://rdf.bg/stepdoc/index.html?topic=engiGetInstanceAttrType&lang=CP64)
 //				SdaiInstance			instance							IN
 //				const SdaiAttr			attribute							IN
 //
@@ -4233,7 +4447,7 @@ SdaiPrimitiveType			DECL STDC	engiGetInstanceAttrType(
 											);
 
 //
-//		engiGetInstanceAttrTypeBN                               (https://rdf.bg/stepdoc/CP64/engiGetInstanceAttrTypeBN.html)
+//		engiGetInstanceAttrTypeBN                               (https://rdf.bg/stepdoc/index.html?topic=engiGetInstanceAttrTypeBN&lang=CP64)
 //				SdaiInstance			instance							IN
 //				SdaiString				attributeName						IN
 //
@@ -4279,7 +4493,7 @@ static	inline	SdaiPrimitiveType	engiGetInstanceAttrTypeBN(
 #endif
 
 //
-//		sdaiIsInstanceOf                                        (https://rdf.bg/stepdoc/CP64/sdaiIsInstanceOf.html)
+//		sdaiIsInstanceOf                                        (https://rdf.bg/stepdoc/index.html?topic=sdaiIsInstanceOf&lang=CP64)
 //				SdaiInstance			instance							IN
 //				SdaiEntity				entity								IN
 //
@@ -4293,7 +4507,7 @@ int_t						DECL STDC	sdaiIsInstanceOf(
 											);
 
 //
-//		sdaiIsInstanceOfBN                                      (https://rdf.bg/stepdoc/CP64/sdaiIsInstanceOfBN.html)
+//		sdaiIsInstanceOfBN                                      (https://rdf.bg/stepdoc/index.html?topic=sdaiIsInstanceOfBN&lang=CP64)
 //				SdaiInstance			instance							IN
 //				SdaiString				entityName							IN
 //
@@ -4341,7 +4555,7 @@ static	inline	int_t	sdaiIsInstanceOfBN(
 #endif
 
 //
-//		sdaiIsEqual                                             (https://rdf.bg/stepdoc/CP64/sdaiIsEqual.html)
+//		sdaiIsEqual                                             (https://rdf.bg/stepdoc/index.html?topic=sdaiIsEqual&lang=CP64)
 //				SdaiInstance			instanceI							IN
 //				SdaiInstance			instanceII							IN
 //
@@ -4355,7 +4569,7 @@ bool						DECL STDC	sdaiIsEqual(
 											);
 
 //
-//		sdaiValidateAttribute                                   (https://rdf.bg/stepdoc/CP64/sdaiValidateAttribute.html)
+//		sdaiValidateAttribute                                   (https://rdf.bg/stepdoc/index.html?topic=sdaiValidateAttribute&lang=CP64)
 //				SdaiInstance			instance							IN
 //				const SdaiAttr			attribute							IN
 //
@@ -4369,7 +4583,7 @@ int_t						DECL STDC	sdaiValidateAttribute(
 											);
 
 //
-//		sdaiValidateAttributeBN                                 (https://rdf.bg/stepdoc/CP64/sdaiValidateAttributeBN.html)
+//		sdaiValidateAttributeBN                                 (https://rdf.bg/stepdoc/index.html?topic=sdaiValidateAttributeBN&lang=CP64)
 //				SdaiInstance			instance							IN
 //				SdaiString				attributeName						IN
 //
@@ -4413,7 +4627,7 @@ static	inline	int_t	sdaiValidateAttributeBN(
 #endif
 
 //
-//		engiGetInstanceClassInfo                                (https://rdf.bg/stepdoc/CP64/engiGetInstanceClassInfo.html)
+//		engiGetInstanceClassInfo                                (https://rdf.bg/stepdoc/index.html?topic=engiGetInstanceClassInfo&lang=CP64)
 //				SdaiInstance			instance							IN
 //
 //				char					* returns							OUT
@@ -4425,7 +4639,7 @@ char						DECL * STDC	engiGetInstanceClassInfo(
 											);
 
 //
-//		engiGetInstanceClassInfoUC                              (https://rdf.bg/stepdoc/CP64/engiGetInstanceClassInfoUC.html)
+//		engiGetInstanceClassInfoUC                              (https://rdf.bg/stepdoc/index.html?topic=engiGetInstanceClassInfoUC&lang=CP64)
 //				SdaiInstance			instance							IN
 //
 //				char					* returns							OUT
@@ -4437,7 +4651,7 @@ char						DECL * STDC	engiGetInstanceClassInfoUC(
 											);
 
 //
-//		engiGetInstanceMetaInfo                                 (https://rdf.bg/stepdoc/CP64/engiGetInstanceMetaInfo.html)
+//		engiGetInstanceMetaInfo                                 (https://rdf.bg/stepdoc/index.html?topic=engiGetInstanceMetaInfo&lang=CP64)
 //				SdaiInstance			instance							IN
 //				int_t					* localId							IN / OUT
 //				SdaiString				* entityName						IN / OUT
@@ -4480,7 +4694,7 @@ static	inline	int_t	engiGetInstanceMetaInfo(
 #endif
 
 //
-//		sdaiFindInstanceUsers                                   (https://rdf.bg/stepdoc/CP64/sdaiFindInstanceUsers.html)
+//		sdaiFindInstanceUsers                                   (https://rdf.bg/stepdoc/index.html?topic=sdaiFindInstanceUsers&lang=CP64)
 //				SdaiInstance			instance							IN
 //				SdaiNPL					domain								IN
 //				SdaiNPL					resultList							IN
@@ -4497,7 +4711,7 @@ SdaiNPL						DECL STDC	sdaiFindInstanceUsers(
 											);
 
 //
-//		sdaiFindInstanceUsedIn                                  (https://rdf.bg/stepdoc/CP64/sdaiFindInstanceUsedIn.html)
+//		sdaiFindInstanceUsedIn                                  (https://rdf.bg/stepdoc/index.html?topic=sdaiFindInstanceUsedIn&lang=CP64)
 //				SdaiInstance			instance							IN
 //				SdaiAttr				role								IN
 //				SdaiNPL					domain								IN
@@ -4516,7 +4730,7 @@ SdaiNPL						DECL STDC	sdaiFindInstanceUsedIn(
 											);
 
 //
-//		sdaiFindInstanceUsedInBN                                (https://rdf.bg/stepdoc/CP64/sdaiFindInstanceUsedInBN.html)
+//		sdaiFindInstanceUsedInBN                                (https://rdf.bg/stepdoc/index.html?topic=sdaiFindInstanceUsedInBN&lang=CP64)
 //				SdaiInstance			instance							IN
 //				SdaiString				roleName							IN
 //				SdaiNPL					domain								IN
@@ -4577,7 +4791,7 @@ static	inline	SdaiNPL	sdaiFindInstanceUsedInBN(
 #endif
 
 //
-//		sdaiPrepend                                             (https://rdf.bg/stepdoc/CP64/sdaiPrepend.html)
+//		sdaiPrepend                                             (https://rdf.bg/stepdoc/index.html?topic=sdaiPrepend&lang=CP64)
 //				const SdaiAggr			aggregate							IN
 //				SdaiPrimitiveType		valueType							IN
 //				const void				* value								IN
@@ -4590,53 +4804,54 @@ static	inline	SdaiNPL	sdaiFindInstanceUsedInBN(
 //		  requested valueType is matching with the value argument, a mismatch will lead to unpredictable results.
 //
 //
-//	Table 1 – Required value buffer depending on valueType (on the example of sdaiPrepend but valid for all put-functions)
+//	Table 1 ï¿½ Required value buffer depending on valueType (on the example of sdaiPrepend but valid for all put-functions)
 //
 //	valueType				C/C++														C#
 //
 //	sdaiINTEGER				int_t val = 123;											int_t val = 123;
-//							sdaiPrepend (aggregate, sdaiINTEGER, &val);					stepengine.sdaiPrepend (aggregate, stepengine.sdaiINTEGER, ref val);
+//							sdaiPrepend (aggregate, sdaiINTEGER, &val);					STEPEngine.sdaiPrepend (aggregate, STEPEngine.sdaiINTEGER, ref val);
 //
 //	sdaiREAL or sdaiNUMBER	double val = 123.456;										double val = 123.456;
-//							sdaiPrepend (aggregate, sdaiREAL, &val);					stepengine.sdaiPrepend (aggregate, stepengine.sdaiREAL, ref val);
+//							sdaiPrepend (aggregate, sdaiREAL, &val);					STEPEngine.sdaiPrepend (aggregate, STEPEngine.sdaiREAL, ref val);
 //
 //	sdaiBOOLEAN				SdaiBoolean val = sdaiTRUE;									bool val = true;
-//							sdaiPrepend (aggregate, sdaiBOOLEAN, &val);					stepengine.sdaiPrepend (aggregate, stepengine.sdaiBOOLEAN, ref val);
+//							sdaiPrepend (aggregate, sdaiBOOLEAN, &val);					STEPEngine.sdaiPrepend (aggregate, STEPEngine.sdaiBOOLEAN, ref val);
 //
 //	sdaiLOGICAL				const TCHAR* val = "U";										string val = "U";
-//							sdaiPrepend (aggregate, sdaiLOGICAL, val);					stepengine.sdaiPrepend (aggregate, stepengine.sdaiLOGICAL, val);
+//							sdaiPrepend (aggregate, sdaiLOGICAL, val);					STEPEngine.sdaiPrepend (aggregate, STEPEngine.sdaiLOGICAL, val);
 //
 //	sdaiENUM				const TCHAR* val = "NOTDEFINED";							string val = "NOTDEFINED";
-//							sdaiPrepend (aggregate, sdaiENUM, val);						stepengine.sdaiPrepend (aggregate, stepengine.sdaiENUM, val);
+//							sdaiPrepend (aggregate, sdaiENUM, val);						STEPEngine.sdaiPrepend (aggregate, STEPEngine.sdaiENUM, val);
 //
 //	sdaiBINARY				const TCHAR* val = "0123456ABC";							string val = "0123456ABC";
-//							sdaiPrepend (aggregate, sdaiBINARY, val);					stepengine.sdaiPrepend (aggregate, stepengine.sdaiBINARY, val);
+//							sdaiPrepend (aggregate, sdaiBINARY, val);					STEPEngine.sdaiPrepend (aggregate, STEPEngine.sdaiBINARY, val);
 //
 //	sdaiSTRING				const char* val = "My Simple String";						string val = "My Simple String";
-//							sdaiPrepend (aggregate, sdaiSTRING, val);					stepengine.sdaiPrepend (aggregate, stepengine.sdaiSTRING, val);
+//							sdaiPrepend (aggregate, sdaiSTRING, val);					STEPEngine.sdaiPrepend (aggregate, STEPEngine.sdaiSTRING, val);
 //
 //	sdaiUNICODE				const wchar_t* val = L"Any Unicode String";					string val = "Any Unicode String";
-//							sdaiPrepend (aggregate, sdaiUNICODE, val);					stepengine.sdaiPrepend (aggregate, stepengine.sdaiUNICODE, val);
+//							sdaiPrepend (aggregate, sdaiUNICODE, val);					STEPEngine.sdaiPrepend (aggregate, STEPEngine.sdaiUNICODE, val);
 //
 //	sdaiEXPRESSSTRING		const char* val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";	string val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";
-//							sdaiPrepend (aggregate, sdaiEXPRESSSTRING, val);			stepengine.sdaiPrepend (aggregate, stepengine.sdaiEXPRESSSTRING, val);
+//							sdaiPrepend (aggregate, sdaiEXPRESSSTRING, val);			STEPEngine.sdaiPrepend (aggregate, STEPEngine.sdaiEXPRESSSTRING, val);
 //
-//	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "PRODUCT");	int_t val = stepengine.sdaiCreateInstanceBN (model, "PRODUCT");
-//							sdaiPrepend (aggregate, sdaiINSTANCE, val);					stepengine.sdaiPrepend (aggregate, stepengine.sdaiINSTANCE, val);
+//	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "IFCSITE");	int_t val = STEPEngine.sdaiCreateInstanceBN (model, "IFCSITE");
+//							sdaiPrepend (aggregate, sdaiINSTANCE, val);					STEPEngine.sdaiPrepend (aggregate, STEPEngine.sdaiINSTANCE, val);
 //
 //	sdaiAGGR				SdaiAggr val = sdaiCreateAggr (inst, 0);					int_t val = sdaiCreateAggr (inst, 0);
-//							sdaiPutAttr (val, sdaiINSTANCE, inst);						stepengine.sdaiPutAttr (val, stepengine.sdaiINSTANCE, inst);
-//							sdaiPrepend (aggregate, sdaiAGGR, val);						stepengine.sdaiPrepend (aggregate, stepengine.sdaiAGGR, val);
+//							sdaiPutAttr (val, sdaiINSTANCE, inst);						STEPEngine.sdaiPutAttr (val, STEPEngine.sdaiINSTANCE, inst);
+//							sdaiPrepend (aggregate, sdaiAGGR, val);						STEPEngine.sdaiPrepend (aggregate, STEPEngine.sdaiAGGR, val);
 //
 //	sdaiADB					int_t integerValue = 123;									int_t integerValue = 123;	
-//							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);	int_t val = ifcengine.sdaiCreateADB (stepengine.sdaiINTEGER, ref integerValue);
-//							sdaiPutADBTypePath (val, 1, "INTEGER");						stepengine.sdaiPutADBTypePath (val, 1, "INTEGER");
-//							sdaiPrepend (aggregate, sdaiADB, val);						stepengine.sdaiPrepend (aggregate, stepengine.sdaiADB, val);	
-//							sdaiDeleteADB (val);										stepengine.sdaiDeleteADB (val);
+//							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);	int_t val = STEPEngine.sdaiCreateADB (STEPEngine.sdaiINTEGER, ref integerValue);
+//							sdaiPutADBTypePath (val, 1, "IFCINTEGER");					STEPEngine.sdaiPutADBTypePath (val, 1, "IFCINTEGER");
+//							sdaiPrepend (aggregate, sdaiADB, val);						STEPEngine.sdaiPrepend (aggregate, STEPEngine.sdaiADB, val);	
+//							...															...
+//							sdaiDeleteADB (val);	//	optional						STEPEngine.sdaiDeleteADB (val);	//	optional
 //
-//	TCHAR is “char” or “wchar_t” depending on setStringUnicode.
+//	TCHAR is ï¿½charï¿½ or ï¿½wchar_tï¿½ depending on setStringUnicode.
 //	(Non-standard behavior) sdaiLOGICAL behaves differently from ISO 10303-24-2001: it expects char* while standard declares int_t.
-//	(Non-standard extension) sdiADB in C++ has an option to work without sdaiCreateEmptyADB and sdaiDeleteADB as shown in the table.
+//	(Non-standard extension) sdiADB has an option to work without sdaiDeleteADB as shown in the table (all open ADB's will be deleted on model close).
 //
 //
 //	Table 2 - valueType can be requested depending on actual model data.
@@ -4702,7 +4917,7 @@ static	inline	void	sdaiPrepend(
 #endif
 
 //
-//		sdaiAppend                                              (https://rdf.bg/stepdoc/CP64/sdaiAppend.html)
+//		sdaiAppend                                              (https://rdf.bg/stepdoc/index.html?topic=sdaiAppend&lang=CP64)
 //				const SdaiAggr			aggregate							IN
 //				SdaiPrimitiveType		valueType							IN
 //				const void				* value								IN
@@ -4715,53 +4930,54 @@ static	inline	void	sdaiPrepend(
 //		  requested valueType is matching with the value argument, a mismatch will lead to unpredictable results.
 //
 //
-//	Table 1 – Required value buffer depending on valueType (on the example of sdaiAppend but valid for all put-functions)
+//	Table 1 ï¿½ Required value buffer depending on valueType (on the example of sdaiAppend but valid for all put-functions)
 //
 //	valueType				C/C++														C#
 //
 //	sdaiINTEGER				int_t val = 123;											int_t val = 123;
-//							sdaiAppend (aggregate, sdaiINTEGER, &val);					stepengine.sdaiAppend (aggregate, stepengine.sdaiINTEGER, ref val);
+//							sdaiAppend (aggregate, sdaiINTEGER, &val);					STEPEngine.sdaiAppend (aggregate, STEPEngine.sdaiINTEGER, ref val);
 //
 //	sdaiREAL or sdaiNUMBER	double val = 123.456;										double val = 123.456;
-//							sdaiAppend (aggregate, sdaiREAL, &val);						stepengine.sdaiAppend (aggregate, stepengine.sdaiREAL, ref val);
+//							sdaiAppend (aggregate, sdaiREAL, &val);						STEPEngine.sdaiAppend (aggregate, STEPEngine.sdaiREAL, ref val);
 //
 //	sdaiBOOLEAN				SdaiBoolean val = sdaiTRUE;									bool val = true;
-//							sdaiAppend (aggregate, sdaiBOOLEAN, &val);					stepengine.sdaiAppend (aggregate, stepengine.sdaiBOOLEAN, ref val);
+//							sdaiAppend (aggregate, sdaiBOOLEAN, &val);					STEPEngine.sdaiAppend (aggregate, STEPEngine.sdaiBOOLEAN, ref val);
 //
 //	sdaiLOGICAL				const TCHAR* val = "U";										string val = "U";
-//							sdaiAppend (aggregate, sdaiLOGICAL, val);					stepengine.sdaiAppend (aggregate, stepengine.sdaiLOGICAL, val);
+//							sdaiAppend (aggregate, sdaiLOGICAL, val);					STEPEngine.sdaiAppend (aggregate, STEPEngine.sdaiLOGICAL, val);
 //
 //	sdaiENUM				const TCHAR* val = "NOTDEFINED";							string val = "NOTDEFINED";
-//							sdaiAppend (aggregate, sdaiENUM, val);						stepengine.sdaiAppend (aggregate, stepengine.sdaiENUM, val);
+//							sdaiAppend (aggregate, sdaiENUM, val);						STEPEngine.sdaiAppend (aggregate, STEPEngine.sdaiENUM, val);
 //
 //	sdaiBINARY				const TCHAR* val = "0123456ABC";							string val = "0123456ABC";
-//							sdaiAppend (aggregate, sdaiBINARY, val);					stepengine.sdaiAppend (aggregate, stepengine.sdaiBINARY, val);
+//							sdaiAppend (aggregate, sdaiBINARY, val);					STEPEngine.sdaiAppend (aggregate, STEPEngine.sdaiBINARY, val);
 //
 //	sdaiSTRING				const char* val = "My Simple String";						string val = "My Simple String";
-//							sdaiAppend (aggregate, sdaiSTRING, val);					stepengine.sdaiAppend (aggregate, stepengine.sdaiSTRING, val);
+//							sdaiAppend (aggregate, sdaiSTRING, val);					STEPEngine.sdaiAppend (aggregate, STEPEngine.sdaiSTRING, val);
 //
 //	sdaiUNICODE				const wchar_t* val = L"Any Unicode String";					string val = "Any Unicode String";
-//							sdaiAppend (aggregate, sdaiUNICODE, val);					stepengine.sdaiAppend (aggregate, stepengine.sdaiUNICODE, val);
+//							sdaiAppend (aggregate, sdaiUNICODE, val);					STEPEngine.sdaiAppend (aggregate, STEPEngine.sdaiUNICODE, val);
 //
 //	sdaiEXPRESSSTRING		const char* val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";	string val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";
-//							sdaiAppend (aggregate, sdaiEXPRESSSTRING, val);				stepengine.sdaiAppend (aggregate, stepengine.sdaiEXPRESSSTRING, val);
+//							sdaiAppend (aggregate, sdaiEXPRESSSTRING, val);				STEPEngine.sdaiAppend (aggregate, STEPEngine.sdaiEXPRESSSTRING, val);
 //
-//	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "PRODUCT");	int_t val = stepengine.sdaiCreateInstanceBN (model, "PRODUCT");
-//							sdaiAppend (aggregate, sdaiINSTANCE, val);					stepengine.sdaiAppend (aggregate, stepengine.sdaiINSTANCE, val);
+//	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "IFCSITE");	int_t val = STEPEngine.sdaiCreateInstanceBN (model, "IFCSITE");
+//							sdaiAppend (aggregate, sdaiINSTANCE, val);					STEPEngine.sdaiAppend (aggregate, STEPEngine.sdaiINSTANCE, val);
 //
 //	sdaiAGGR				SdaiAggr val = sdaiCreateAggr (inst, 0);					int_t val = sdaiCreateAggr (inst, 0);
-//							sdaiPutAttr (val, sdaiINSTANCE, inst);						stepengine.sdaiPutAttr (val, stepengine.sdaiINSTANCE, inst);
-//							sdaiAppend (aggregate, sdaiAGGR, val);						stepengine.sdaiAppend (aggregate, stepengine.sdaiAGGR, val);
+//							sdaiPutAttr (val, sdaiINSTANCE, inst);						STEPEngine.sdaiPutAttr (val, STEPEngine.sdaiINSTANCE, inst);
+//							sdaiAppend (aggregate, sdaiAGGR, val);						STEPEngine.sdaiAppend (aggregate, STEPEngine.sdaiAGGR, val);
 //
 //	sdaiADB					int_t integerValue = 123;									int_t integerValue = 123;	
-//							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);	int_t val = ifcengine.sdaiCreateADB (stepengine.sdaiINTEGER, ref integerValue);
-//							sdaiPutADBTypePath (val, 1, "INTEGER");						stepengine.sdaiPutADBTypePath (val, 1, "INTEGER");
-//							sdaiAppend (aggregate, sdaiADB, val);						stepengine.sdaiAppend (aggregate, stepengine.sdaiADB, val);	
-//							sdaiDeleteADB (val);										stepengine.sdaiDeleteADB (val);
+//							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);	int_t val = STEPEngine.sdaiCreateADB (STEPEngine.sdaiINTEGER, ref integerValue);
+//							sdaiPutADBTypePath (val, 1, "IFCINTEGER");					STEPEngine.sdaiPutADBTypePath (val, 1, "IFCINTEGER");
+//							sdaiAppend (aggregate, sdaiADB, val);						STEPEngine.sdaiAppend (aggregate, STEPEngine.sdaiADB, val);	
+//							...															...
+//							sdaiDeleteADB (val);	//	optional						STEPEngine.sdaiDeleteADB (val);	//	optional
 //
-//	TCHAR is “char” or “wchar_t” depending on setStringUnicode.
+//	TCHAR is ï¿½charï¿½ or ï¿½wchar_tï¿½ depending on setStringUnicode.
 //	(Non-standard behavior) sdaiLOGICAL behaves differently from ISO 10303-24-2001: it expects char* while standard declares int_t.
-//	(Non-standard extension) sdiADB in C++ has an option to work without sdaiCreateEmptyADB and sdaiDeleteADB as shown in the table.
+//	(Non-standard extension) sdiADB has an option to work without sdaiDeleteADB as shown in the table (all open ADB's will be deleted on model close).
 //
 //
 //	Table 2 - valueType can be requested depending on actual model data.
@@ -4827,7 +5043,7 @@ static	inline	void	sdaiAppend(
 #endif
 
 //
-//		sdaiAdd                                                 (https://rdf.bg/stepdoc/CP64/sdaiAdd.html)
+//		sdaiAdd                                                 (https://rdf.bg/stepdoc/index.html?topic=sdaiAdd&lang=CP64)
 //				const SdaiAggr			aggregate							IN
 //				SdaiPrimitiveType		valueType							IN
 //				const void				* value								IN
@@ -4840,53 +5056,54 @@ static	inline	void	sdaiAppend(
 //		  requested valueType is matching with the value argument, a mismatch will lead to unpredictable results.
 //
 //
-//	Table 1 – Required value buffer depending on valueType (on the example of sdaiAdd but valid for all put-functions)
+//	Table 1 ï¿½ Required value buffer depending on valueType (on the example of sdaiAdd but valid for all put-functions)
 //
 //	valueType				C/C++														C#
 //
 //	sdaiINTEGER				int_t val = 123;											int_t val = 123;
-//							sdaiAdd (aggregate, sdaiINTEGER, &val);						stepengine.sdaiAdd (aggregate, stepengine.sdaiINTEGER, ref val);
+//							sdaiAdd (aggregate, sdaiINTEGER, &val);						STEPEngine.sdaiAdd (aggregate, STEPEngine.sdaiINTEGER, ref val);
 //
 //	sdaiREAL or sdaiNUMBER	double val = 123.456;										double val = 123.456;
-//							sdaiAdd (aggregate, sdaiREAL, &val);						stepengine.sdaiAdd (aggregate, stepengine.sdaiREAL, ref val);
+//							sdaiAdd (aggregate, sdaiREAL, &val);						STEPEngine.sdaiAdd (aggregate, STEPEngine.sdaiREAL, ref val);
 //
 //	sdaiBOOLEAN				SdaiBoolean val = sdaiTRUE;									bool val = true;
-//							sdaiAdd (aggregate, sdaiBOOLEAN, &val);						stepengine.sdaiAdd (aggregate, stepengine.sdaiBOOLEAN, ref val);
+//							sdaiAdd (aggregate, sdaiBOOLEAN, &val);						STEPEngine.sdaiAdd (aggregate, STEPEngine.sdaiBOOLEAN, ref val);
 //
 //	sdaiLOGICAL				const TCHAR* val = "U";										string val = "U";
-//							sdaiAdd (aggregate, sdaiLOGICAL, val);						stepengine.sdaiAdd (aggregate, stepengine.sdaiLOGICAL, val);
+//							sdaiAdd (aggregate, sdaiLOGICAL, val);						STEPEngine.sdaiAdd (aggregate, STEPEngine.sdaiLOGICAL, val);
 //
 //	sdaiENUM				const TCHAR* val = "NOTDEFINED";							string val = "NOTDEFINED";
-//							sdaiAdd (aggregate, sdaiENUM, val);							stepengine.sdaiAdd (aggregate, stepengine.sdaiENUM, val);
+//							sdaiAdd (aggregate, sdaiENUM, val);							STEPEngine.sdaiAdd (aggregate, STEPEngine.sdaiENUM, val);
 //
 //	sdaiBINARY				const TCHAR* val = "0123456ABC";							string val = "0123456ABC";
-//							sdaiAdd (aggregate, sdaiBINARY, val);						stepengine.sdaiAdd (aggregate, stepengine.sdaiBINARY, val);
+//							sdaiAdd (aggregate, sdaiBINARY, val);						STEPEngine.sdaiAdd (aggregate, STEPEngine.sdaiBINARY, val);
 //
 //	sdaiSTRING				const char* val = "My Simple String";						string val = "My Simple String";
-//							sdaiAdd (aggregate, sdaiSTRING, val);						stepengine.sdaiAdd (aggregate, stepengine.sdaiSTRING, val);
+//							sdaiAdd (aggregate, sdaiSTRING, val);						STEPEngine.sdaiAdd (aggregate, STEPEngine.sdaiSTRING, val);
 //
 //	sdaiUNICODE				const wchar_t* val = L"Any Unicode String";					string val = "Any Unicode String";
-//							sdaiAdd (aggregate, sdaiUNICODE, val);						stepengine.sdaiAdd (aggregate, stepengine.sdaiUNICODE, val);
+//							sdaiAdd (aggregate, sdaiUNICODE, val);						STEPEngine.sdaiAdd (aggregate, STEPEngine.sdaiUNICODE, val);
 //
 //	sdaiEXPRESSSTRING		const char* val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";	string val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";
-//							sdaiAdd (aggregate, sdaiEXPRESSSTRING, val);				stepengine.sdaiAdd (aggregate, stepengine.sdaiEXPRESSSTRING, val);
+//							sdaiAdd (aggregate, sdaiEXPRESSSTRING, val);				STEPEngine.sdaiAdd (aggregate, STEPEngine.sdaiEXPRESSSTRING, val);
 //
-//	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "PRODUCT");	int_t val = stepengine.sdaiCreateInstanceBN (model, "PRODUCT");
-//							sdaiAdd (aggregate, sdaiINSTANCE, val);						stepengine.sdaiAdd (aggregate, stepengine.sdaiINSTANCE, val);
+//	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "IFCSITE");	int_t val = STEPEngine.sdaiCreateInstanceBN (model, "IFCSITE");
+//							sdaiAdd (aggregate, sdaiINSTANCE, val);						STEPEngine.sdaiAdd (aggregate, STEPEngine.sdaiINSTANCE, val);
 //
 //	sdaiAGGR				SdaiAggr val = sdaiCreateAggr (inst, 0);					int_t val = sdaiCreateAggr (inst, 0);
-//							sdaiPutAttr (val, sdaiINSTANCE, inst);						stepengine.sdaiPutAttr (val, stepengine.sdaiINSTANCE, inst);
-//							sdaiAdd (aggregate, sdaiAGGR, val);							stepengine.sdaiAdd (aggregate, stepengine.sdaiAGGR, val);
+//							sdaiPutAttr (val, sdaiINSTANCE, inst);						STEPEngine.sdaiPutAttr (val, STEPEngine.sdaiINSTANCE, inst);
+//							sdaiAdd (aggregate, sdaiAGGR, val);							STEPEngine.sdaiAdd (aggregate, STEPEngine.sdaiAGGR, val);
 //
 //	sdaiADB					int_t integerValue = 123;									int_t integerValue = 123;	
-//							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);	int_t val = ifcengine.sdaiCreateADB (stepengine.sdaiINTEGER, ref integerValue);
-//							sdaiPutADBTypePath (val, 1, "INTEGER");						stepengine.sdaiPutADBTypePath (val, 1, "INTEGER");
-//							sdaiAdd (aggregate, sdaiADB, val);							stepengine.sdaiAdd (aggregate, stepengine.sdaiADB, val);	
-//							sdaiDeleteADB (val);										stepengine.sdaiDeleteADB (val);
+//							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);	int_t val = STEPEngine.sdaiCreateADB (STEPEngine.sdaiINTEGER, ref integerValue);
+//							sdaiPutADBTypePath (val, 1, "IFCINTEGER");					STEPEngine.sdaiPutADBTypePath (val, 1, "IFCINTEGER");
+//							sdaiAdd (aggregate, sdaiADB, val);							STEPEngine.sdaiAdd (aggregate, STEPEngine.sdaiADB, val);	
+//							...															...
+//							sdaiDeleteADB (val);	//	optional						STEPEngine.sdaiDeleteADB (val);	//	optional
 //
-//	TCHAR is “char” or “wchar_t” depending on setStringUnicode.
+//	TCHAR is ï¿½charï¿½ or ï¿½wchar_tï¿½ depending on setStringUnicode.
 //	(Non-standard behavior) sdaiLOGICAL behaves differently from ISO 10303-24-2001: it expects char* while standard declares int_t.
-//	(Non-standard extension) sdiADB in C++ has an option to work without sdaiCreateEmptyADB and sdaiDeleteADB as shown in the table.
+//	(Non-standard extension) sdiADB has an option to work without sdaiDeleteADB as shown in the table (all open ADB's will be deleted on model close).
 //
 //
 //	Table 2 - valueType can be requested depending on actual model data.
@@ -4952,7 +5169,7 @@ static	inline	void	sdaiAdd(
 #endif
 
 //
-//		sdaiInsertByIndex                                       (https://rdf.bg/stepdoc/CP64/sdaiInsertByIndex.html)
+//		sdaiInsertByIndex                                       (https://rdf.bg/stepdoc/index.html?topic=sdaiInsertByIndex&lang=CP64)
 //				const SdaiAggr			aggregate							IN
 //				SdaiAggrIndex			index								IN
 //				SdaiPrimitiveType		valueType							IN
@@ -4966,53 +5183,54 @@ static	inline	void	sdaiAdd(
 //		  requested valueType is matching with the value argument, a mismatch will lead to unpredictable results.
 //
 //
-//	Table 1 – Required value buffer depending on valueType (on the example of sdaiInsertByIndex but valid for all put-functions)
+//	Table 1 ï¿½ Required value buffer depending on valueType (on the example of sdaiInsertByIndex but valid for all put-functions)
 //
 //	valueType				C/C++															C#
 //
 //	sdaiINTEGER				int_t val = 123;												int_t val = 123;
-//							sdaiInsertByIndex (aggregate, index, sdaiINTEGER, &val);		stepengine.sdaiInsertByIndex (aggregate, index, stepengine.sdaiINTEGER, ref val);
+//							sdaiInsertByIndex (aggregate, index, sdaiINTEGER, &val);		STEPEngine.sdaiInsertByIndex (aggregate, index, STEPEngine.sdaiINTEGER, ref val);
 //
 //	sdaiREAL or sdaiNUMBER	double val = 123.456;											double val = 123.456;
-//							sdaiInsertByIndex (aggregate, index, sdaiREAL, &val);			stepengine.sdaiInsertByIndex (aggregate, index, stepengine.sdaiREAL, ref val);
+//							sdaiInsertByIndex (aggregate, index, sdaiREAL, &val);			STEPEngine.sdaiInsertByIndex (aggregate, index, STEPEngine.sdaiREAL, ref val);
 //
 //	sdaiBOOLEAN				SdaiBoolean val = sdaiTRUE;										bool val = true;
-//							sdaiInsertByIndex (aggregate, index, sdaiBOOLEAN, &val);		stepengine.sdaiInsertByIndex (aggregate, index, stepengine.sdaiBOOLEAN, ref val);
+//							sdaiInsertByIndex (aggregate, index, sdaiBOOLEAN, &val);		STEPEngine.sdaiInsertByIndex (aggregate, index, STEPEngine.sdaiBOOLEAN, ref val);
 //
 //	sdaiLOGICAL				const TCHAR* val = "U";											string val = "U";
-//							sdaiInsertByIndex (aggregate, index, sdaiLOGICAL, val);			stepengine.sdaiInsertByIndex (aggregate, index, stepengine.sdaiLOGICAL, val);
+//							sdaiInsertByIndex (aggregate, index, sdaiLOGICAL, val);			STEPEngine.sdaiInsertByIndex (aggregate, index, STEPEngine.sdaiLOGICAL, val);
 //
 //	sdaiENUM				const TCHAR* val = "NOTDEFINED";								string val = "NOTDEFINED";
-//							sdaiInsertByIndex (aggregate, index, sdaiENUM, val);			stepengine.sdaiInsertByIndex (aggregate, index, stepengine.sdaiENUM, val);
+//							sdaiInsertByIndex (aggregate, index, sdaiENUM, val);			STEPEngine.sdaiInsertByIndex (aggregate, index, STEPEngine.sdaiENUM, val);
 //
 //	sdaiBINARY				const TCHAR* val = "0123456ABC";								string val = "0123456ABC";
-//							sdaiInsertByIndex (aggregate, index, sdaiBINARY, val);			stepengine.sdaiInsertByIndex (aggregate, index, stepengine.sdaiBINARY, val);
+//							sdaiInsertByIndex (aggregate, index, sdaiBINARY, val);			STEPEngine.sdaiInsertByIndex (aggregate, index, STEPEngine.sdaiBINARY, val);
 //
 //	sdaiSTRING				const char* val = "My Simple String";							string val = "My Simple String";
-//							sdaiInsertByIndex (aggregate, index, sdaiSTRING, val);			stepengine.sdaiInsertByIndex (aggregate, index, stepengine.sdaiSTRING, val);
+//							sdaiInsertByIndex (aggregate, index, sdaiSTRING, val);			STEPEngine.sdaiInsertByIndex (aggregate, index, STEPEngine.sdaiSTRING, val);
 //
 //	sdaiUNICODE				const wchar_t* val = L"Any Unicode String";						string val = "Any Unicode String";
-//							sdaiInsertByIndex (aggregate, index, sdaiUNICODE, val);			stepengine.sdaiInsertByIndex (aggregate, index, stepengine.sdaiUNICODE, val);
+//							sdaiInsertByIndex (aggregate, index, sdaiUNICODE, val);			STEPEngine.sdaiInsertByIndex (aggregate, index, STEPEngine.sdaiUNICODE, val);
 //
 //	sdaiEXPRESSSTRING		const char* val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";		string val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";
-//							sdaiInsertByIndex (aggregate, index, sdaiEXPRESSSTRING, val);	stepengine.sdaiInsertByIndex (aggregate, index, stepengine.sdaiEXPRESSSTRING, val);
+//							sdaiInsertByIndex (aggregate, index, sdaiEXPRESSSTRING, val);	STEPEngine.sdaiInsertByIndex (aggregate, index, STEPEngine.sdaiEXPRESSSTRING, val);
 //
-//	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "PRODUCT");		int_t val = stepengine.sdaiCreateInstanceBN (model, "PRODUCT");
-//							sdaiInsertByIndex (aggregate, index, sdaiINSTANCE, val);		stepengine.sdaiInsertByIndex (aggregate, index, stepengine.sdaiINSTANCE, val);
+//	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "IFCSITE");		int_t val = STEPEngine.sdaiCreateInstanceBN (model, "IFCSITE");
+//							sdaiInsertByIndex (aggregate, index, sdaiINSTANCE, val);		STEPEngine.sdaiInsertByIndex (aggregate, index, STEPEngine.sdaiINSTANCE, val);
 //
 //	sdaiAGGR				SdaiAggr val = sdaiCreateAggr (inst, 0);						int_t val = sdaiCreateAggr (inst, 0);
-//							sdaiPutAttr (val, sdaiINSTANCE, inst);							stepengine.sdaiPutAttr (val, stepengine.sdaiINSTANCE, inst);
-//							sdaiInsertByIndex (aggregate, index, sdaiAGGR, val);			stepengine.sdaiInsertByIndex (aggregate, index, stepengine.sdaiAGGR, val);
+//							sdaiPutAttr (val, sdaiINSTANCE, inst);							STEPEngine.sdaiPutAttr (val, STEPEngine.sdaiINSTANCE, inst);
+//							sdaiInsertByIndex (aggregate, index, sdaiAGGR, val);			STEPEngine.sdaiInsertByIndex (aggregate, index, STEPEngine.sdaiAGGR, val);
 //
 //	sdaiADB					int_t integerValue = 123;										int_t integerValue = 123;	
-//							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);		int_t val = ifcengine.sdaiCreateADB (stepengine.sdaiINTEGER, ref integerValue);
-//							sdaiPutADBTypePath (val, 1, "INTEGER");							stepengine.sdaiPutADBTypePath (val, 1, "INTEGER");
-//							sdaiInsertByIndex (aggregate, index, sdaiADB, val);				stepengine.sdaiInsertByIndex (aggregate, index, stepengine.sdaiADB, val);	
-//							sdaiDeleteADB (val);											stepengine.sdaiDeleteADB (val);
+//							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);		int_t val = STEPEngine.sdaiCreateADB (STEPEngine.sdaiINTEGER, ref integerValue);
+//							sdaiPutADBTypePath (val, 1, "IFCINTEGER");						STEPEngine.sdaiPutADBTypePath (val, 1, "IFCINTEGER");
+//							sdaiInsertByIndex (aggregate, index, sdaiADB, val);				STEPEngine.sdaiInsertByIndex (aggregate, index, STEPEngine.sdaiADB, val);	
+//							...																...
+//							sdaiDeleteADB (val);	//	optional							STEPEngine.sdaiDeleteADB (val);	//	optional
 //
-//	TCHAR is “char” or “wchar_t” depending on setStringUnicode.
+//	TCHAR is ï¿½charï¿½ or ï¿½wchar_tï¿½ depending on setStringUnicode.
 //	(Non-standard behavior) sdaiLOGICAL behaves differently from ISO 10303-24-2001: it expects char* while standard declares int_t.
-//	(Non-standard extension) sdiADB in C++ has an option to work without sdaiCreateEmptyADB and sdaiDeleteADB as shown in the table.
+//	(Non-standard extension) sdiADB has an option to work without sdaiDeleteADB as shown in the table (all open ADB's will be deleted on model close).
 //
 //
 //	Table 2 - valueType can be requested depending on actual model data.
@@ -5083,7 +5301,7 @@ static	inline	void	sdaiInsertByIndex(
 #endif
 
 //
-//		sdaiInsertBefore                                        (https://rdf.bg/stepdoc/CP64/sdaiInsertBefore.html)
+//		sdaiInsertBefore                                        (https://rdf.bg/stepdoc/index.html?topic=sdaiInsertBefore&lang=CP64)
 //				const SdaiIterator		iterator							IN
 //				SdaiPrimitiveType		valueType							IN
 //				const void				* value								IN
@@ -5096,53 +5314,54 @@ static	inline	void	sdaiInsertByIndex(
 //		  requested valueType is matching with the value argument, a mismatch will lead to unpredictable results.
 //
 //
-//	Table 1 – Required value buffer depending on valueType (on the example of sdaiInsertBefore but valid for all put-functions)
+//	Table 1 ï¿½ Required value buffer depending on valueType (on the example of sdaiInsertBefore but valid for all put-functions)
 //
 //	valueType				C/C++														C#
 //
 //	sdaiINTEGER				int_t val = 123;											int_t val = 123;
-//							sdaiInsertBefore (iterator, sdaiINTEGER, &val);				stepengine.sdaiInsertBefore (iterator, stepengine.sdaiINTEGER, ref val);
+//							sdaiInsertBefore (iterator, sdaiINTEGER, &val);				STEPEngine.sdaiInsertBefore (iterator, STEPEngine.sdaiINTEGER, ref val);
 //
 //	sdaiREAL or sdaiNUMBER	double val = 123.456;										double val = 123.456;
-//							sdaiInsertBefore (iterator, sdaiREAL, &val);				stepengine.sdaiInsertBefore (iterator, stepengine.sdaiREAL, ref val);
+//							sdaiInsertBefore (iterator, sdaiREAL, &val);				STEPEngine.sdaiInsertBefore (iterator, STEPEngine.sdaiREAL, ref val);
 //
 //	sdaiBOOLEAN				SdaiBoolean val = sdaiTRUE;									bool val = true;
-//							sdaiInsertBefore (iterator, sdaiBOOLEAN, &val);				stepengine.sdaiInsertBefore (iterator, stepengine.sdaiBOOLEAN, ref val);
+//							sdaiInsertBefore (iterator, sdaiBOOLEAN, &val);				STEPEngine.sdaiInsertBefore (iterator, STEPEngine.sdaiBOOLEAN, ref val);
 //
 //	sdaiLOGICAL				const TCHAR* val = "U";										string val = "U";
-//							sdaiInsertBefore (iterator, sdaiLOGICAL, val);				stepengine.sdaiInsertBefore (iterator, stepengine.sdaiLOGICAL, val);
+//							sdaiInsertBefore (iterator, sdaiLOGICAL, val);				STEPEngine.sdaiInsertBefore (iterator, STEPEngine.sdaiLOGICAL, val);
 //
 //	sdaiENUM				const TCHAR* val = "NOTDEFINED";							string val = "NOTDEFINED";
-//							sdaiInsertBefore (iterator, sdaiENUM, val);					stepengine.sdaiInsertBefore (iterator, stepengine.sdaiENUM, val);
+//							sdaiInsertBefore (iterator, sdaiENUM, val);					STEPEngine.sdaiInsertBefore (iterator, STEPEngine.sdaiENUM, val);
 //
 //	sdaiBINARY				const TCHAR* val = "0123456ABC";							string val = "0123456ABC";
-//							sdaiInsertBefore (iterator, sdaiBINARY, val);				stepengine.sdaiInsertBefore (iterator, stepengine.sdaiBINARY, val);
+//							sdaiInsertBefore (iterator, sdaiBINARY, val);				STEPEngine.sdaiInsertBefore (iterator, STEPEngine.sdaiBINARY, val);
 //
 //	sdaiSTRING				const char* val = "My Simple String";						string val = "My Simple String";
-//							sdaiInsertBefore (iterator, sdaiSTRING, val);				stepengine.sdaiInsertBefore (iterator, stepengine.sdaiSTRING, val);
+//							sdaiInsertBefore (iterator, sdaiSTRING, val);				STEPEngine.sdaiInsertBefore (iterator, STEPEngine.sdaiSTRING, val);
 //
 //	sdaiUNICODE				const wchar_t* val = L"Any Unicode String";					string val = "Any Unicode String";
-//							sdaiInsertBefore (iterator, sdaiUNICODE, val);				stepengine.sdaiInsertBefore (iterator, stepengine.sdaiUNICODE, val);
+//							sdaiInsertBefore (iterator, sdaiUNICODE, val);				STEPEngine.sdaiInsertBefore (iterator, STEPEngine.sdaiUNICODE, val);
 //
 //	sdaiEXPRESSSTRING		const char* val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";	string val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";
-//							sdaiInsertBefore (iterator, sdaiEXPRESSSTRING, val);		stepengine.sdaiInsertBefore (iterator, stepengine.sdaiEXPRESSSTRING, val);
+//							sdaiInsertBefore (iterator, sdaiEXPRESSSTRING, val);		STEPEngine.sdaiInsertBefore (iterator, STEPEngine.sdaiEXPRESSSTRING, val);
 //
-//	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "PRODUCT");	int_t val = stepengine.sdaiCreateInstanceBN (model, "PRODUCT");
-//							sdaiInsertBefore (iterator, sdaiINSTANCE, val);				stepengine.sdaiInsertBefore (iterator, stepengine.sdaiINSTANCE, val);
+//	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "IFCSITE");	int_t val = STEPEngine.sdaiCreateInstanceBN (model, "IFCSITE");
+//							sdaiInsertBefore (iterator, sdaiINSTANCE, val);				STEPEngine.sdaiInsertBefore (iterator, STEPEngine.sdaiINSTANCE, val);
 //
 //	sdaiAGGR				SdaiAggr val = sdaiCreateAggr (inst, 0);					int_t val = sdaiCreateAggr (inst, 0);
-//							sdaiPutAttr (val, sdaiINSTANCE, inst);						stepengine.sdaiPutAttr (val, stepengine.sdaiINSTANCE, inst);
-//							sdaiInsertBefore (iterator, sdaiAGGR, val);					stepengine.sdaiInsertBefore (iterator, stepengine.sdaiAGGR, val);
+//							sdaiPutAttr (val, sdaiINSTANCE, inst);						STEPEngine.sdaiPutAttr (val, STEPEngine.sdaiINSTANCE, inst);
+//							sdaiInsertBefore (iterator, sdaiAGGR, val);					STEPEngine.sdaiInsertBefore (iterator, STEPEngine.sdaiAGGR, val);
 //
 //	sdaiADB					int_t integerValue = 123;									int_t integerValue = 123;	
-//							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);	int_t val = ifcengine.sdaiCreateADB (stepengine.sdaiINTEGER, ref integerValue);
-//							sdaiPutADBTypePath (val, 1, "INTEGER");						stepengine.sdaiPutADBTypePath (val, 1, "INTEGER");
-//							sdaiInsertBefore (iterator, sdaiADB, val);					stepengine.sdaiInsertBefore (iterator, stepengine.sdaiADB, val);	
-//							sdaiDeleteADB (val);										stepengine.sdaiDeleteADB (val);
+//							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);	int_t val = STEPEngine.sdaiCreateADB (STEPEngine.sdaiINTEGER, ref integerValue);
+//							sdaiPutADBTypePath (val, 1, "IFCINTEGER");					STEPEngine.sdaiPutADBTypePath (val, 1, "IFCINTEGER");
+//							sdaiInsertBefore (iterator, sdaiADB, val);					STEPEngine.sdaiInsertBefore (iterator, STEPEngine.sdaiADB, val);	
+//							...															...
+//							sdaiDeleteADB (val);	//	optional						STEPEngine.sdaiDeleteADB (val);	//	optional
 //
-//	TCHAR is “char” or “wchar_t” depending on setStringUnicode.
+//	TCHAR is ï¿½charï¿½ or ï¿½wchar_tï¿½ depending on setStringUnicode.
 //	(Non-standard behavior) sdaiLOGICAL behaves differently from ISO 10303-24-2001: it expects char* while standard declares int_t.
-//	(Non-standard extension) sdiADB in C++ has an option to work without sdaiCreateEmptyADB and sdaiDeleteADB as shown in the table.
+//	(Non-standard extension) sdiADB has an option to work without sdaiDeleteADB as shown in the table (all open ADB's will be deleted on model close).
 //
 //
 //	Table 2 - valueType can be requested depending on actual model data.
@@ -5208,7 +5427,7 @@ static	inline	void	sdaiInsertBefore(
 #endif
 
 //
-//		sdaiInsertAfter                                         (https://rdf.bg/stepdoc/CP64/sdaiInsertAfter.html)
+//		sdaiInsertAfter                                         (https://rdf.bg/stepdoc/index.html?topic=sdaiInsertAfter&lang=CP64)
 //				const SdaiIterator		iterator							IN
 //				SdaiPrimitiveType		valueType							IN
 //				const void				* value								IN
@@ -5221,53 +5440,54 @@ static	inline	void	sdaiInsertBefore(
 //		  requested valueType is matching with the value argument, a mismatch will lead to unpredictable results.
 //
 //
-//	Table 1 – Required value buffer depending on valueType (on the example of sdaiInsertAfter but valid for all put-functions)
+//	Table 1 ï¿½ Required value buffer depending on valueType (on the example of sdaiInsertAfter but valid for all put-functions)
 //
 //	valueType				C/C++														C#
 //
 //	sdaiINTEGER				int_t val = 123;											int_t val = 123;
-//							sdaiInsertAfter (iterator, sdaiINTEGER, &val);				stepengine.sdaiInsertAfter (iterator, stepengine.sdaiINTEGER, ref val);
+//							sdaiInsertAfter (iterator, sdaiINTEGER, &val);				STEPEngine.sdaiInsertAfter (iterator, STEPEngine.sdaiINTEGER, ref val);
 //
 //	sdaiREAL or sdaiNUMBER	double val = 123.456;										double val = 123.456;
-//							sdaiInsertAfter (iterator, sdaiREAL, &val);					stepengine.sdaiInsertAfter (iterator, stepengine.sdaiREAL, ref val);
+//							sdaiInsertAfter (iterator, sdaiREAL, &val);					STEPEngine.sdaiInsertAfter (iterator, STEPEngine.sdaiREAL, ref val);
 //
 //	sdaiBOOLEAN				SdaiBoolean val = sdaiTRUE;									bool val = true;
-//							sdaiInsertAfter (iterator, sdaiBOOLEAN, &val);				stepengine.sdaiInsertAfter (iterator, stepengine.sdaiBOOLEAN, ref val);
+//							sdaiInsertAfter (iterator, sdaiBOOLEAN, &val);				STEPEngine.sdaiInsertAfter (iterator, STEPEngine.sdaiBOOLEAN, ref val);
 //
 //	sdaiLOGICAL				const TCHAR* val = "U";										string val = "U";
-//							sdaiInsertAfter (iterator, sdaiLOGICAL, val);				stepengine.sdaiInsertAfter (iterator, stepengine.sdaiLOGICAL, val);
+//							sdaiInsertAfter (iterator, sdaiLOGICAL, val);				STEPEngine.sdaiInsertAfter (iterator, STEPEngine.sdaiLOGICAL, val);
 //
 //	sdaiENUM				const TCHAR* val = "NOTDEFINED";							string val = "NOTDEFINED";
-//							sdaiInsertAfter (iterator, sdaiENUM, val);					stepengine.sdaiInsertAfter (iterator, stepengine.sdaiENUM, val);
+//							sdaiInsertAfter (iterator, sdaiENUM, val);					STEPEngine.sdaiInsertAfter (iterator, STEPEngine.sdaiENUM, val);
 //
 //	sdaiBINARY				const TCHAR* val = "0123456ABC";							string val = "0123456ABC";
-//							sdaiInsertAfter (iterator, sdaiBINARY, val);				stepengine.sdaiInsertAfter (iterator, stepengine.sdaiBINARY, val);
+//							sdaiInsertAfter (iterator, sdaiBINARY, val);				STEPEngine.sdaiInsertAfter (iterator, STEPEngine.sdaiBINARY, val);
 //
 //	sdaiSTRING				const char* val = "My Simple String";						string val = "My Simple String";
-//							sdaiInsertAfter (iterator, sdaiSTRING, val);				stepengine.sdaiInsertAfter (iterator, stepengine.sdaiSTRING, val);
+//							sdaiInsertAfter (iterator, sdaiSTRING, val);				STEPEngine.sdaiInsertAfter (iterator, STEPEngine.sdaiSTRING, val);
 //
 //	sdaiUNICODE				const wchar_t* val = L"Any Unicode String";					string val = "Any Unicode String";
-//							sdaiInsertAfter (iterator, sdaiUNICODE, val);				stepengine.sdaiInsertAfter (iterator, stepengine.sdaiUNICODE, val);
+//							sdaiInsertAfter (iterator, sdaiUNICODE, val);				STEPEngine.sdaiInsertAfter (iterator, STEPEngine.sdaiUNICODE, val);
 //
 //	sdaiEXPRESSSTRING		const char* val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";	string val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";
-//							sdaiInsertAfter (iterator, sdaiEXPRESSSTRING, val);			stepengine.sdaiInsertAfter (iterator, stepengine.sdaiEXPRESSSTRING, val);
+//							sdaiInsertAfter (iterator, sdaiEXPRESSSTRING, val);			STEPEngine.sdaiInsertAfter (iterator, STEPEngine.sdaiEXPRESSSTRING, val);
 //
-//	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "PRODUCT");	int_t val = stepengine.sdaiCreateInstanceBN (model, "PRODUCT");
-//							sdaiInsertAfter (iterator, sdaiINSTANCE, val);				stepengine.sdaiInsertAfter (iterator, stepengine.sdaiINSTANCE, val);
+//	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "IFCSITE");	int_t val = STEPEngine.sdaiCreateInstanceBN (model, "IFCSITE");
+//							sdaiInsertAfter (iterator, sdaiINSTANCE, val);				STEPEngine.sdaiInsertAfter (iterator, STEPEngine.sdaiINSTANCE, val);
 //
 //	sdaiAGGR				SdaiAggr val = sdaiCreateAggr (inst, 0);					int_t val = sdaiCreateAggr (inst, 0);
-//							sdaiPutAttr (val, sdaiINSTANCE, inst);						stepengine.sdaiPutAttr (val, stepengine.sdaiINSTANCE, inst);
-//							sdaiInsertAfter (iterator, sdaiAGGR, val);					stepengine.sdaiInsertAfter (iterator, stepengine.sdaiAGGR, val);
+//							sdaiPutAttr (val, sdaiINSTANCE, inst);						STEPEngine.sdaiPutAttr (val, STEPEngine.sdaiINSTANCE, inst);
+//							sdaiInsertAfter (iterator, sdaiAGGR, val);					STEPEngine.sdaiInsertAfter (iterator, STEPEngine.sdaiAGGR, val);
 //
 //	sdaiADB					int_t integerValue = 123;									int_t integerValue = 123;	
-//							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);	int_t val = ifcengine.sdaiCreateADB (stepengine.sdaiINTEGER, ref integerValue);
-//							sdaiPutADBTypePath (val, 1, "INTEGER");						stepengine.sdaiPutADBTypePath (val, 1, "INTEGER");
-//							sdaiInsertAfter (iterator, sdaiADB, val);					stepengine.sdaiInsertAfter (iterator, stepengine.sdaiADB, val);	
-//							sdaiDeleteADB (val);										stepengine.sdaiDeleteADB (val);
+//							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);	int_t val = STEPEngine.sdaiCreateADB (STEPEngine.sdaiINTEGER, ref integerValue);
+//							sdaiPutADBTypePath (val, 1, "IFCINTEGER");					STEPEngine.sdaiPutADBTypePath (val, 1, "IFCINTEGER");
+//							sdaiInsertAfter (iterator, sdaiADB, val);					STEPEngine.sdaiInsertAfter (iterator, STEPEngine.sdaiADB, val);	
+//							...															...
+//							sdaiDeleteADB (val);	//	optional						STEPEngine.sdaiDeleteADB (val);	//	optional
 //
-//	TCHAR is “char” or “wchar_t” depending on setStringUnicode.
+//	TCHAR is ï¿½charï¿½ or ï¿½wchar_tï¿½ depending on setStringUnicode.
 //	(Non-standard behavior) sdaiLOGICAL behaves differently from ISO 10303-24-2001: it expects char* while standard declares int_t.
-//	(Non-standard extension) sdiADB in C++ has an option to work without sdaiCreateEmptyADB and sdaiDeleteADB as shown in the table.
+//	(Non-standard extension) sdiADB has an option to work without sdaiDeleteADB as shown in the table (all open ADB's will be deleted on model close).
 //
 //
 //	Table 2 - valueType can be requested depending on actual model data.
@@ -5333,7 +5553,7 @@ static	inline	void	sdaiInsertAfter(
 #endif
 
 //
-//		sdaiCreateADB                                           (https://rdf.bg/stepdoc/CP64/sdaiCreateADB.html)
+//		sdaiCreateADB                                           (https://rdf.bg/stepdoc/index.html?topic=sdaiCreateADB&lang=CP64)
 //				SdaiPrimitiveType		valueType							IN
 //				const void				* value								IN
 //
@@ -5345,47 +5565,47 @@ static	inline	void	sdaiInsertAfter(
 //		  requested valueType is matching with the value argument, a mismatch will lead to unpredictable results.
 //
 //
-//	Table 1 – Required value buffer depending on valueType (on the example of sdaiCreateADB but valid for all put-functions)
+//	Table 1 ï¿½ Required value buffer depending on valueType (on the example of sdaiCreateADB but valid for all put-functions)
 //
 //	valueType				C/C++														C#
 //
 //	sdaiINTEGER				int_t val = 123;											int_t val = 123;
-//							SdaiADB adb = sdaiCreateADB (sdaiINTEGER, &val);			int_t adb = stepengine.sdaiCreateADB (stepengine.sdaiINTEGER, ref val);
+//							SdaiADB adb = sdaiCreateADB (sdaiINTEGER, &val);			int_t adb = STEPEngine.sdaiCreateADB (STEPEngine.sdaiINTEGER, ref val);
 //
 //	sdaiREAL or sdaiNUMBER	double val = 123.456;										double val = 123.456;
-//							SdaiADB adb = sdaiCreateADB (sdaiREAL, &val);				int_t adb = stepengine.sdaiCreateADB (stepengine.sdaiREAL, ref val);
+//							SdaiADB adb = sdaiCreateADB (sdaiREAL, &val);				int_t adb = STEPEngine.sdaiCreateADB (STEPEngine.sdaiREAL, ref val);
 //
 //	sdaiBOOLEAN				SdaiBoolean val = sdaiTRUE;									bool val = true;
-//							SdaiADB adb = sdaiCreateADB (sdaiBOOLEAN, &val);			int_t adb = stepengine.sdaiCreateADB (stepengine.sdaiBOOLEAN, ref val);
+//							SdaiADB adb = sdaiCreateADB (sdaiBOOLEAN, &val);			int_t adb = STEPEngine.sdaiCreateADB (STEPEngine.sdaiBOOLEAN, ref val);
 //
 //	sdaiLOGICAL				const TCHAR* val = "U";										string val = "U";
-//							SdaiADB adb = sdaiCreateADB (sdaiLOGICAL, val);				int_t adb = stepengine.sdaiCreateADB (stepengine.sdaiLOGICAL, val);
+//							SdaiADB adb = sdaiCreateADB (sdaiLOGICAL, val);				int_t adb = STEPEngine.sdaiCreateADB (STEPEngine.sdaiLOGICAL, val);
 //
 //	sdaiENUM				const TCHAR* val = "NOTDEFINED";							string val = "NOTDEFINED";
-//							SdaiADB adb = sdaiCreateADB (sdaiENUM, val);				int_t adb = stepengine.sdaiCreateADB (stepengine.sdaiENUM, val);
+//							SdaiADB adb = sdaiCreateADB (sdaiENUM, val);				int_t adb = STEPEngine.sdaiCreateADB (STEPEngine.sdaiENUM, val);
 //
 //	sdaiBINARY				const TCHAR* val = "0123456ABC";							string val = "0123456ABC";
-//							SdaiADB adb = sdaiCreateADB (sdaiBINARY, val);				int_t adb = stepengine.sdaiCreateADB (stepengine.sdaiBINARY, val);
+//							SdaiADB adb = sdaiCreateADB (sdaiBINARY, val);				int_t adb = STEPEngine.sdaiCreateADB (STEPEngine.sdaiBINARY, val);
 //
 //	sdaiSTRING				const char* val = "My Simple String";						string val = "My Simple String";
-//							SdaiADB adb = sdaiCreateADB (sdaiSTRING, val);				int_t adb = stepengine.sdaiCreateADB (stepengine.sdaiSTRING, val);
+//							SdaiADB adb = sdaiCreateADB (sdaiSTRING, val);				int_t adb = STEPEngine.sdaiCreateADB (STEPEngine.sdaiSTRING, val);
 //
 //	sdaiUNICODE				const wchar_t* val = L"Any Unicode String";					string val = "Any Unicode String";
-//							SdaiADB adb = sdaiCreateADB (sdaiUNICODE, val);				int_t adb = stepengine.sdaiCreateADB (stepengine.sdaiUNICODE, val);
+//							SdaiADB adb = sdaiCreateADB (sdaiUNICODE, val);				int_t adb = STEPEngine.sdaiCreateADB (STEPEngine.sdaiUNICODE, val);
 //
 //	sdaiEXPRESSSTRING		const char* val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";	string val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";
-//							SdaiADB adb = sdaiCreateADB (sdaiEXPRESSSTRING, val);		int_t adb = stepengine.sdaiCreateADB (stepengine.sdaiEXPRESSSTRING, val);
+//							SdaiADB adb = sdaiCreateADB (sdaiEXPRESSSTRING, val);		int_t adb = STEPEngine.sdaiCreateADB (STEPEngine.sdaiEXPRESSSTRING, val);
 //
-//	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "PRODUCT");	int_t val = ifcengine.sdaiCreateInstanceBN (model, "PRODUCT");
-//							SdaiADB adb = sdaiCreateADB (sdaiINSTANCE, val);			int_t adb = stepengine.sdaiCreateADB (stepengine.sdaiINSTANCE, val);
+//	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "IFCSITE");	int_t val = STEPEngine.sdaiCreateInstanceBN (model, "IFCSITE");
+//							SdaiADB adb = sdaiCreateADB (sdaiINSTANCE, val);			int_t adb = STEPEngine.sdaiCreateADB (STEPEngine.sdaiINSTANCE, val);
 //
 //	sdaiAGGR				SdaiAggr val = sdaiCreateAggr (inst, 0);					int_t val = sdaiCreateAggr (inst, 0);
-//							sdaiPutAttr (val, sdaiINSTANCE, inst);						stepengine.sdaiPutAttr (val, stepengine.sdaiINSTANCE, inst);
-//							SdaiADB adb = sdaiCreateADB (sdaiAGGR, val);				int_t adb = stepengine.sdaiCreateADB (stepengine.sdaiAGGR, val);
+//							sdaiPutAttr (val, sdaiINSTANCE, inst);						STEPEngine.sdaiPutAttr (val, STEPEngine.sdaiINSTANCE, inst);
+//							SdaiADB adb = sdaiCreateADB (sdaiAGGR, val);				int_t adb = STEPEngine.sdaiCreateADB (STEPEngine.sdaiAGGR, val);
 //
 //	sdaiADB					not applicable
 //
-//	TCHAR is “char” or “wchar_t” depending on setStringUnicode.
+//	TCHAR is ï¿½charï¿½ or ï¿½wchar_tï¿½ depending on setStringUnicode.
 //	(Non-standard behavior) sdaiLOGICAL behaves differently from ISO 10303-24-2001: it expects char* while standard declares int_t.
 //
 //
@@ -5447,7 +5667,7 @@ static	inline	SdaiADB	sdaiCreateADB(
 #endif
 
 //
-//		sdaiCreateAggr                                          (https://rdf.bg/stepdoc/CP64/sdaiCreateAggr.html)
+//		sdaiCreateAggr                                          (https://rdf.bg/stepdoc/index.html?topic=sdaiCreateAggr&lang=CP64)
 //				SdaiInstance			instance							IN
 //				const SdaiAttr			attribute							IN
 //
@@ -5464,7 +5684,7 @@ SdaiAggr					DECL STDC	sdaiCreateAggr(
 											);
 
 //
-//		sdaiCreateAggrBN                                        (https://rdf.bg/stepdoc/CP64/sdaiCreateAggrBN.html)
+//		sdaiCreateAggrBN                                        (https://rdf.bg/stepdoc/index.html?topic=sdaiCreateAggrBN&lang=CP64)
 //				SdaiInstance			instance							IN
 //				SdaiString				attributeName						IN
 //
@@ -5518,7 +5738,7 @@ static	inline	SdaiAggr	sdaiCreateAggrBN(
 #endif
 
 //
-//		sdaiCreateNPL                                           (https://rdf.bg/stepdoc/CP64/sdaiCreateNPL.html)
+//		sdaiCreateNPL                                           (https://rdf.bg/stepdoc/index.html?topic=sdaiCreateNPL&lang=CP64)
 //				SdaiNPL					returns								OUT
 //
 //	...
@@ -5527,7 +5747,7 @@ SdaiNPL						DECL STDC	sdaiCreateNPL(
 											);
 
 //
-//		sdaiDeleteNPL                                           (https://rdf.bg/stepdoc/CP64/sdaiDeleteNPL.html)
+//		sdaiDeleteNPL                                           (https://rdf.bg/stepdoc/index.html?topic=sdaiDeleteNPL&lang=CP64)
 //				SdaiNPL					list								IN
 //
 //				void					returns
@@ -5539,7 +5759,7 @@ void						DECL STDC	sdaiDeleteNPL(
 											);
 
 //
-//		sdaiCreateNestedAggr                                    (https://rdf.bg/stepdoc/CP64/sdaiCreateNestedAggr.html)
+//		sdaiCreateNestedAggr                                    (https://rdf.bg/stepdoc/index.html?topic=sdaiCreateNestedAggr&lang=CP64)
 //				SdaiAggr				aggregate							IN
 //
 //				SdaiAggr				returns								OUT
@@ -5551,7 +5771,7 @@ SdaiAggr					DECL STDC	sdaiCreateNestedAggr(
 											);
 
 //
-//		sdaiCreateNestedAggrByIndex                             (https://rdf.bg/stepdoc/CP64/sdaiCreateNestedAggrByIndex.html)
+//		sdaiCreateNestedAggrByIndex                             (https://rdf.bg/stepdoc/index.html?topic=sdaiCreateNestedAggrByIndex&lang=CP64)
 //				SdaiAggr				aggregate							IN
 //				SdaiAggrIndex			index								IN
 //
@@ -5566,7 +5786,7 @@ SdaiAggr					DECL STDC	sdaiCreateNestedAggrByIndex(
 											);
 
 //
-//		sdaiInsertNestedAggrByIndex                             (https://rdf.bg/stepdoc/CP64/sdaiInsertNestedAggrByIndex.html)
+//		sdaiInsertNestedAggrByIndex                             (https://rdf.bg/stepdoc/index.html?topic=sdaiInsertNestedAggrByIndex&lang=CP64)
 //				SdaiAggr				aggregate							IN
 //				SdaiAggrIndex			index								IN
 //
@@ -5581,7 +5801,7 @@ SdaiAggr					DECL STDC	sdaiInsertNestedAggrByIndex(
 											);
 
 //
-//		sdaiCreateNestedAggrByItr                               (https://rdf.bg/stepdoc/CP64/sdaiCreateNestedAggrByItr.html)
+//		sdaiCreateNestedAggrByItr                               (https://rdf.bg/stepdoc/index.html?topic=sdaiCreateNestedAggrByItr&lang=CP64)
 //				SdaiIterator			iterator							IN
 //
 //				SdaiAggr				returns								OUT
@@ -5594,7 +5814,7 @@ SdaiAggr					DECL STDC	sdaiCreateNestedAggrByItr(
 											);
 
 //
-//		sdaiInsertNestedAggrBefore                              (https://rdf.bg/stepdoc/CP64/sdaiInsertNestedAggrBefore.html)
+//		sdaiInsertNestedAggrBefore                              (https://rdf.bg/stepdoc/index.html?topic=sdaiInsertNestedAggrBefore&lang=CP64)
 //				SdaiIterator			iterator							IN
 //
 //				SdaiAggr				returns								OUT
@@ -5607,7 +5827,7 @@ SdaiAggr					DECL STDC	sdaiInsertNestedAggrBefore(
 											);
 
 //
-//		sdaiInsertNestedAggrAfter                               (https://rdf.bg/stepdoc/CP64/sdaiInsertNestedAggrAfter.html)
+//		sdaiInsertNestedAggrAfter                               (https://rdf.bg/stepdoc/index.html?topic=sdaiInsertNestedAggrAfter&lang=CP64)
 //				SdaiIterator			iterator							IN
 //
 //				SdaiAggr				returns								OUT
@@ -5620,7 +5840,7 @@ SdaiAggr					DECL STDC	sdaiInsertNestedAggrAfter(
 											);
 
 //
-//		sdaiCreateNestedAggrADB                                 (https://rdf.bg/stepdoc/CP64/sdaiCreateNestedAggrADB.html)
+//		sdaiCreateNestedAggrADB                                 (https://rdf.bg/stepdoc/index.html?topic=sdaiCreateNestedAggrADB&lang=CP64)
 //				SdaiAggr				aggregate							IN
 //				SdaiADB					selaggrInstance						IN
 //
@@ -5638,7 +5858,7 @@ SdaiAggr					DECL STDC	sdaiCreateNestedAggrADB(
 											);
 
 //
-//		sdaiCreateNestedAggrByIndexADB                          (https://rdf.bg/stepdoc/CP64/sdaiCreateNestedAggrByIndexADB.html)
+//		sdaiCreateNestedAggrByIndexADB                          (https://rdf.bg/stepdoc/index.html?topic=sdaiCreateNestedAggrByIndexADB&lang=CP64)
 //				SdaiAggr				aggregate							IN
 //				SdaiAggrIndex			index								IN
 //				SdaiADB					selaggrInstance						IN
@@ -5657,7 +5877,7 @@ SdaiAggr					DECL STDC	sdaiCreateNestedAggrByIndexADB(
 											);
 
 //
-//		sdaiInsertNestedAggrByIndexADB                          (https://rdf.bg/stepdoc/CP64/sdaiInsertNestedAggrByIndexADB.html)
+//		sdaiInsertNestedAggrByIndexADB                          (https://rdf.bg/stepdoc/index.html?topic=sdaiInsertNestedAggrByIndexADB&lang=CP64)
 //				SdaiAggr				aggregate							IN
 //				SdaiAggrIndex			index								IN
 //				SdaiADB					selaggrInstance						IN
@@ -5676,7 +5896,7 @@ SdaiAggr					DECL STDC	sdaiInsertNestedAggrByIndexADB(
 											);
 
 //
-//		sdaiCreateNestedAggrByItrADB                            (https://rdf.bg/stepdoc/CP64/sdaiCreateNestedAggrByItrADB.html)
+//		sdaiCreateNestedAggrByItrADB                            (https://rdf.bg/stepdoc/index.html?topic=sdaiCreateNestedAggrByItrADB&lang=CP64)
 //				SdaiIterator			iterator							IN
 //				SdaiADB					selaggrInstance						IN
 //
@@ -5693,7 +5913,7 @@ SdaiAggr					DECL STDC	sdaiCreateNestedAggrByItrADB(
 											);
 
 //
-//		sdaiInsertNestedAggrBeforeADB                           (https://rdf.bg/stepdoc/CP64/sdaiInsertNestedAggrBeforeADB.html)
+//		sdaiInsertNestedAggrBeforeADB                           (https://rdf.bg/stepdoc/index.html?topic=sdaiInsertNestedAggrBeforeADB&lang=CP64)
 //				SdaiIterator			iterator							IN
 //				SdaiADB					selaggrInstance						IN
 //
@@ -5710,7 +5930,7 @@ SdaiAggr					DECL STDC	sdaiInsertNestedAggrBeforeADB(
 											);
 
 //
-//		sdaiInsertNestedAggrAfterADB                            (https://rdf.bg/stepdoc/CP64/sdaiInsertNestedAggrAfterADB.html)
+//		sdaiInsertNestedAggrAfterADB                            (https://rdf.bg/stepdoc/index.html?topic=sdaiInsertNestedAggrAfterADB&lang=CP64)
 //				SdaiIterator			iterator							IN
 //				SdaiADB					selaggrInstance						IN
 //
@@ -5727,7 +5947,7 @@ SdaiAggr					DECL STDC	sdaiInsertNestedAggrAfterADB(
 											);
 
 //
-//		sdaiRemoveByIndex                                       (https://rdf.bg/stepdoc/CP64/sdaiRemoveByIndex.html)
+//		sdaiRemoveByIndex                                       (https://rdf.bg/stepdoc/index.html?topic=sdaiRemoveByIndex&lang=CP64)
 //				SdaiAggr				aggregate							IN
 //				SdaiAggrIndex			index								IN
 //
@@ -5741,7 +5961,7 @@ void						DECL STDC	sdaiRemoveByIndex(
 											);
 
 //
-//		sdaiRemoveByIterator                                    (https://rdf.bg/stepdoc/CP64/sdaiRemoveByIterator.html)
+//		sdaiRemoveByIterator                                    (https://rdf.bg/stepdoc/index.html?topic=sdaiRemoveByIterator&lang=CP64)
 //				SdaiIterator			iterator							IN
 //
 //				void					returns
@@ -5754,7 +5974,7 @@ void						DECL STDC	sdaiRemoveByIterator(
 											);
 
 //
-//		sdaiRemove                                              (https://rdf.bg/stepdoc/CP64/sdaiRemove.html)
+//		sdaiRemove                                              (https://rdf.bg/stepdoc/index.html?topic=sdaiRemove&lang=CP64)
 //				SdaiAggr				aggregate							IN
 //				SdaiPrimitiveType		valueType							IN
 //				const void				* value								IN
@@ -5768,47 +5988,47 @@ void						DECL STDC	sdaiRemoveByIterator(
 //		  requested valueType is matching with the value argument, a mismatch will lead to unpredictable results.
 //
 //
-//	Table 1 – Required value buffer depending on valueType (on the example of sdaiRemove but valid for all put-functions)
+//	Table 1 ï¿½ Required value buffer depending on valueType (on the example of sdaiRemove but valid for all put-functions)
 //
 //	valueType				C/C++														C#
 //
 //	sdaiINTEGER				int_t val = 123;											int_t val = 123;
-//							sdaiRemove (aggregate, sdaiINTEGER, &val);					stepengine.sdaiRemove (aggregate, stepengine.sdaiINTEGER, ref val);
+//							sdaiRemove (aggregate, sdaiINTEGER, &val);					STEPEngine.sdaiRemove (aggregate, STEPEngine.sdaiINTEGER, ref val);
 //
 //	sdaiREAL or sdaiNUMBER	double val = 123.456;										double val = 123.456;
-//							sdaiRemove (aggregate, sdaiREAL, &val);						stepengine.sdaiRemove (aggregate, stepengine.sdaiREAL, ref val);
+//							sdaiRemove (aggregate, sdaiREAL, &val);						STEPEngine.sdaiRemove (aggregate, STEPEngine.sdaiREAL, ref val);
 //
 //	sdaiBOOLEAN				SdaiBoolean val = sdaiTRUE;									bool val = true;
-//							sdaiRemove (aggregate, sdaiBOOLEAN, &val);					stepengine.sdaiRemove (aggregate, stepengine.sdaiBOOLEAN, ref val);
+//							sdaiRemove (aggregate, sdaiBOOLEAN, &val);					STEPEngine.sdaiRemove (aggregate, STEPEngine.sdaiBOOLEAN, ref val);
 //
 //	sdaiLOGICAL				const TCHAR* val = "U";										string val = "U";
-//							sdaiRemove (aggregate, sdaiLOGICAL, val);					stepengine.sdaiRemove (aggregate, stepengine.sdaiLOGICAL, val);
+//							sdaiRemove (aggregate, sdaiLOGICAL, val);					STEPEngine.sdaiRemove (aggregate, STEPEngine.sdaiLOGICAL, val);
 //
 //	sdaiENUM				const TCHAR* val = "NOTDEFINED";							string val = "NOTDEFINED";
-//							sdaiRemove (aggregate, sdaiENUM, val);						stepengine.sdaiRemove (aggregate, stepengine.sdaiENUM, val);
+//							sdaiRemove (aggregate, sdaiENUM, val);						STEPEngine.sdaiRemove (aggregate, STEPEngine.sdaiENUM, val);
 //
 //	sdaiBINARY				const TCHAR* val = "0123456ABC";							string val = "0123456ABC";
-//							sdaiRemove (aggregate, sdaiBINARY, val);					stepengine.sdaiRemove (aggregate, stepengine.sdaiBINARY, val);
+//							sdaiRemove (aggregate, sdaiBINARY, val);					STEPEngine.sdaiRemove (aggregate, STEPEngine.sdaiBINARY, val);
 //
 //	sdaiSTRING				const char* val = "My Simple String";						string val = "My Simple String";
-//							sdaiRemove (aggregate, sdaiSTRING, val);					stepengine.sdaiRemove (aggregate, stepengine.sdaiSTRING, val);
+//							sdaiRemove (aggregate, sdaiSTRING, val);					STEPEngine.sdaiRemove (aggregate, STEPEngine.sdaiSTRING, val);
 //
 //	sdaiUNICODE				const wchar_t* val = L"Any Unicode String";					string val = "Any Unicode String";
-//							sdaiRemove (aggregate, sdaiUNICODE, val);					stepengine.sdaiRemove (aggregate, stepengine.sdaiUNICODE, val);
+//							sdaiRemove (aggregate, sdaiUNICODE, val);					STEPEngine.sdaiRemove (aggregate, STEPEngine.sdaiUNICODE, val);
 //
 //	sdaiEXPRESSSTRING		const char* val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";	string val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";
-//							sdaiRemove (aggregate, sdaiEXPRESSSTRING, val);				stepengine.sdaiRemove (aggregate, stepengine.sdaiEXPRESSSTRING, val);
+//							sdaiRemove (aggregate, sdaiEXPRESSSTRING, val);				STEPEngine.sdaiRemove (aggregate, STEPEngine.sdaiEXPRESSSTRING, val);
 //
 //	sdaiINSTANCE			SdaiInstance val = ...										int_t val = ...
-//							sdaiRemove (aggregate, sdaiINSTANCE, val);					stepengine.sdaiRemove (aggregate, stepengine.sdaiINSTANCE, val);
+//							sdaiRemove (aggregate, sdaiINSTANCE, val);					STEPEngine.sdaiRemove (aggregate, STEPEngine.sdaiINSTANCE, val);
 //
 //	sdaiAGGR				SdaiAggr val = ...											int_t val = ...
-//							sdaiRemove (aggregate, sdaiAGGR, val);						stepengine.sdaiRemove (aggregate, stepengine.sdaiAGGR, val);
+//							sdaiRemove (aggregate, sdaiAGGR, val);						STEPEngine.sdaiRemove (aggregate, STEPEngine.sdaiAGGR, val);
 //
 //	sdaiADB					SdaiADB val = ...											int_t val = ...
-//							sdaiRemove (aggregate, sdaiADB, val);						stepengine.sdaiRemove (aggregate, stepengine.sdaiADB, val);
+//							sdaiRemove (aggregate, sdaiADB, val);						STEPEngine.sdaiRemove (aggregate, STEPEngine.sdaiADB, val);
 //
-//	TCHAR is “char” or “wchar_t” depending on setStringUnicode.
+//	TCHAR is ï¿½charï¿½ or ï¿½wchar_tï¿½ depending on setStringUnicode.
 //	(Non-standard behavior) sdaiLOGICAL behaves differently from ISO 10303-24-2001: it expects char* while standard declares int_t.
 //
 //
@@ -5875,7 +6095,7 @@ static	inline	void	sdaiRemove(
 #endif
 
 //
-//		sdaiTestArrayByIndex                                    (https://rdf.bg/stepdoc/CP64/sdaiTestArrayByIndex.html)
+//		sdaiTestArrayByIndex                                    (https://rdf.bg/stepdoc/index.html?topic=sdaiTestArrayByIndex&lang=CP64)
 //				SdaiAggr				aggregate							IN
 //				SdaiAggrIndex			index								IN
 //
@@ -5889,7 +6109,7 @@ SdaiBoolean					DECL STDC	sdaiTestArrayByIndex(
 											);
 
 //
-//		sdaiTestArrayByItr                                      (https://rdf.bg/stepdoc/CP64/sdaiTestArrayByItr.html)
+//		sdaiTestArrayByItr                                      (https://rdf.bg/stepdoc/index.html?topic=sdaiTestArrayByItr&lang=CP64)
 //				SdaiIterator			iterator							IN
 //
 //				SdaiBoolean				returns								OUT
@@ -5901,7 +6121,7 @@ SdaiBoolean					DECL STDC	sdaiTestArrayByItr(
 											);
 
 //
-//		sdaiCreateInstance                                      (https://rdf.bg/stepdoc/CP64/sdaiCreateInstance.html)
+//		sdaiCreateInstance                                      (https://rdf.bg/stepdoc/index.html?topic=sdaiCreateInstance&lang=CP64)
 //				SdaiModel				model								IN
 //				SdaiEntity				entity								IN
 //
@@ -5915,7 +6135,7 @@ SdaiInstance				DECL STDC	sdaiCreateInstance(
 											);
 
 //
-//		sdaiCreateInstanceBN                                    (https://rdf.bg/stepdoc/CP64/sdaiCreateInstanceBN.html)
+//		sdaiCreateInstanceBN                                    (https://rdf.bg/stepdoc/index.html?topic=sdaiCreateInstanceBN&lang=CP64)
 //				SdaiModel				model								IN
 //				SdaiString				entityName							IN
 //
@@ -5959,7 +6179,7 @@ static	inline	SdaiInstance	sdaiCreateInstanceBN(
 #endif
 
 //
-//		sdaiCreateComplexInstance                               (https://rdf.bg/stepdoc/CP64/sdaiCreateComplexInstance.html)
+//		sdaiCreateComplexInstance                               (https://rdf.bg/stepdoc/index.html?topic=sdaiCreateComplexInstance&lang=CP64)
 //				SdaiModel				model								IN
 //				SdaiNPL					entityList							IN
 //
@@ -5974,7 +6194,7 @@ SdaiInstance				DECL STDC	sdaiCreateComplexInstance(
 											);
 
 //
-//		sdaiCreateComplexInstanceBN                             (https://rdf.bg/stepdoc/CP64/sdaiCreateComplexInstanceBN.html)
+//		sdaiCreateComplexInstanceBN                             (https://rdf.bg/stepdoc/index.html?topic=sdaiCreateComplexInstanceBN&lang=CP64)
 //				SdaiModel				model								IN
 //				SdaiInteger				nameNumber							IN
 //				SdaiString				* nameVector						IN
@@ -6014,7 +6234,7 @@ static	inline	SdaiInstance	sdaiCreateComplexInstanceBN(
 #endif
 
 //
-//		sdaiDeleteInstance                                      (https://rdf.bg/stepdoc/CP64/sdaiDeleteInstance.html)
+//		sdaiDeleteInstance                                      (https://rdf.bg/stepdoc/index.html?topic=sdaiDeleteInstance&lang=CP64)
 //				SdaiInstance			instance							IN
 //
 //				void					returns
@@ -6026,7 +6246,7 @@ void						DECL STDC	sdaiDeleteInstance(
 											);
 
 //
-//		sdaiPutADBTypePath                                      (https://rdf.bg/stepdoc/CP64/sdaiPutADBTypePath.html)
+//		sdaiPutADBTypePath                                      (https://rdf.bg/stepdoc/index.html?topic=sdaiPutADBTypePath&lang=CP64)
 //				const SdaiADB			ADB									IN
 //				int_t					pathCount							IN
 //				SdaiString				path								IN
@@ -6065,7 +6285,7 @@ static	inline	void	sdaiPutADBTypePath(
 #endif
 
 //
-//		sdaiPutAttr                                             (https://rdf.bg/stepdoc/CP64/sdaiPutAttr.html)
+//		sdaiPutAttr                                             (https://rdf.bg/stepdoc/index.html?topic=sdaiPutAttr&lang=CP64)
 //				SdaiInstance			instance							IN
 //				const SdaiAttr			attribute							IN
 //				SdaiPrimitiveType		valueType							IN
@@ -6079,53 +6299,54 @@ static	inline	void	sdaiPutADBTypePath(
 //		  requested valueType is matching with the value argument, a mismatch will lead to unpredictable results.
 //
 //
-//	Table 1 – Required value buffer depending on valueType (on the example of sdaiPutAttr but valid for all put-functions)
+//	Table 1 ï¿½ Required value buffer depending on valueType (on the example of sdaiPutAttr but valid for all put-functions)
 //
 //	valueType				C/C++														C#
 //
 //	sdaiINTEGER				int_t val = 123;											int_t val = 123;
-//							sdaiPutAttr (instance, attribute, sdaiINTEGER, &val);		stepengine.sdaiPutAttr (instance, attribute, stepengine.sdaiINTEGER, ref val);
+//							sdaiPutAttr (instance, attribute, sdaiINTEGER, &val);		STEPEngine.sdaiPutAttr (instance, attribute, STEPEngine.sdaiINTEGER, ref val);
 //
 //	sdaiREAL or sdaiNUMBER	double val = 123.456;										double val = 123.456;
-//							sdaiPutAttr (instance, attribute, sdaiREAL, &val);			stepengine.sdaiPutAttr (instance, attribute, stepengine.sdaiREAL, ref val);
+//							sdaiPutAttr (instance, attribute, sdaiREAL, &val);			STEPEngine.sdaiPutAttr (instance, attribute, STEPEngine.sdaiREAL, ref val);
 //
 //	sdaiBOOLEAN				SdaiBoolean val = sdaiTRUE;									bool val = true;
-//							sdaiPutAttr (instance, attribute, sdaiBOOLEAN, &val);		stepengine.sdaiPutAttr (instance, attribute, stepengine.sdaiBOOLEAN, ref val);
+//							sdaiPutAttr (instance, attribute, sdaiBOOLEAN, &val);		STEPEngine.sdaiPutAttr (instance, attribute, STEPEngine.sdaiBOOLEAN, ref val);
 //
 //	sdaiLOGICAL				const TCHAR* val = "U";										string val = "U";
-//							sdaiPutAttr (instance, attribute, sdaiLOGICAL, val);		stepengine.sdaiPutAttr (instance, attribute, stepengine.sdaiLOGICAL, val);
+//							sdaiPutAttr (instance, attribute, sdaiLOGICAL, val);		STEPEngine.sdaiPutAttr (instance, attribute, STEPEngine.sdaiLOGICAL, val);
 //
 //	sdaiENUM				const TCHAR* val = "NOTDEFINED";							string val = "NOTDEFINED";
-//							sdaiPutAttr (instance, attribute, sdaiENUM, val);			stepengine.sdaiPutAttr (instance, attribute, stepengine.sdaiENUM, val);
+//							sdaiPutAttr (instance, attribute, sdaiENUM, val);			STEPEngine.sdaiPutAttr (instance, attribute, STEPEngine.sdaiENUM, val);
 //
 //	sdaiBINARY				const TCHAR* val = "0123456ABC";							string val = "0123456ABC";
-//							sdaiPutAttr (instance, attribute, sdaiBINARY, val);			stepengine.sdaiPutAttr (instance, attribute, stepengine.sdaiBINARY, val);
+//							sdaiPutAttr (instance, attribute, sdaiBINARY, val);			STEPEngine.sdaiPutAttr (instance, attribute, STEPEngine.sdaiBINARY, val);
 //
 //	sdaiSTRING				const char* val = "My Simple String";						string val = "My Simple String";
-//							sdaiPutAttr (instance, attribute, sdaiSTRING, val);			stepengine.sdaiPutAttr (instance, attribute, stepengine.sdaiSTRING, val);
+//							sdaiPutAttr (instance, attribute, sdaiSTRING, val);			STEPEngine.sdaiPutAttr (instance, attribute, STEPEngine.sdaiSTRING, val);
 //
 //	sdaiUNICODE				const wchar_t* val = L"Any Unicode String";					string val = "Any Unicode String";
-//							sdaiPutAttr (instance, attribute, sdaiUNICODE, val);		stepengine.sdaiPutAttr (instance, attribute, stepengine.sdaiUNICODE, val);
+//							sdaiPutAttr (instance, attribute, sdaiUNICODE, val);		STEPEngine.sdaiPutAttr (instance, attribute, STEPEngine.sdaiUNICODE, val);
 //
 //	sdaiEXPRESSSTRING		const char* val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";	string val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";
-//							sdaiPutAttr (instance, attribute, sdaiEXPRESSSTRING, val);	stepengine.sdaiPutAttr (instance, attribute, stepengine.sdaiEXPRESSSTRING, val);
+//							sdaiPutAttr (instance, attribute, sdaiEXPRESSSTRING, val);	STEPEngine.sdaiPutAttr (instance, attribute, STEPEngine.sdaiEXPRESSSTRING, val);
 //
-//	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "PRODUCT");	int_t val = stepengine.sdaiCreateInstanceBN (model, "PRODUCT");
-//							sdaiPutAttr (instance, attribute, sdaiINSTANCE, val);		stepengine.sdaiPutAttr (instance, attribute, stepengine.sdaiINSTANCE, val);
+//	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "IFCSITE");	int_t val = STEPEngine.sdaiCreateInstanceBN (model, "IFCSITE");
+//							sdaiPutAttr (instance, attribute, sdaiINSTANCE, val);		STEPEngine.sdaiPutAttr (instance, attribute, STEPEngine.sdaiINSTANCE, val);
 //
 //	sdaiAGGR				SdaiAggr val = sdaiCreateAggr (inst, 0);					int_t val = sdaiCreateAggr (inst, 0);
-//							sdaiPutAttr (val, sdaiINSTANCE, inst);						stepengine.sdaiPutAttr (val, stepengine.sdaiINSTANCE, inst);
-//							sdaiPutAttr (instance, attribute, sdaiAGGR, val);			stepengine.sdaiPutAttr (instance, attribute, stepengine.sdaiAGGR, val);
+//							sdaiPutAttr (val, sdaiINSTANCE, inst);						STEPEngine.sdaiPutAttr (val, STEPEngine.sdaiINSTANCE, inst);
+//							sdaiPutAttr (instance, attribute, sdaiAGGR, val);			STEPEngine.sdaiPutAttr (instance, attribute, STEPEngine.sdaiAGGR, val);
 //
 //	sdaiADB					int_t integerValue = 123;									int_t integerValue = 123;	
-//							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);	int_t val = ifcengine.sdaiCreateADB (stepengine.sdaiINTEGER, ref integerValue);
-//							sdaiPutADBTypePath (val, 1, "INTEGER");						stepengine.sdaiPutADBTypePath (val, 1, "INTEGER");
-//							sdaiPutAttr (instance, attribute, sdaiADB, val);			stepengine.sdaiPutAttr (instance, attribute, stepengine.sdaiADB, val);	
-//							sdaiDeleteADB (val);										stepengine.sdaiDeleteADB (val);
+//							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);	int_t val = STEPEngine.sdaiCreateADB (STEPEngine.sdaiINTEGER, ref integerValue);
+//							sdaiPutADBTypePath (val, 1, "IFCINTEGER");					STEPEngine.sdaiPutADBTypePath (val, 1, "IFCINTEGER");
+//							sdaiPutAttr (instance, attribute, sdaiADB, val);			STEPEngine.sdaiPutAttr (instance, attribute, STEPEngine.sdaiADB, val);	
+//							...															...
+//							sdaiDeleteADB (val);	//	optional						STEPEngine.sdaiDeleteADB (val);	//	optional
 //
-//	TCHAR is “char” or “wchar_t” depending on setStringUnicode.
+//	TCHAR is ï¿½charï¿½ or ï¿½wchar_tï¿½ depending on setStringUnicode.
 //	(Non-standard behavior) sdaiLOGICAL behaves differently from ISO 10303-24-2001: it expects char* while standard declares int_t.
-//	(Non-standard extension) sdiADB in C++ has an option to work without sdaiCreateEmptyADB and sdaiDeleteADB as shown in the table.
+//	(Non-standard extension) sdiADB has an option to work without sdaiDeleteADB as shown in the table (all open ADB's will be deleted on model close).
 //
 //
 //	Table 2 - valueType can be requested depending on actual model data.
@@ -6196,7 +6417,7 @@ static	inline	void	sdaiPutAttr(
 #endif
 
 //
-//		sdaiPutAttrBN                                           (https://rdf.bg/stepdoc/CP64/sdaiPutAttrBN.html)
+//		sdaiPutAttrBN                                           (https://rdf.bg/stepdoc/index.html?topic=sdaiPutAttrBN&lang=CP64)
 //				SdaiInstance			instance							IN
 //				SdaiString				attributeName						IN
 //				SdaiPrimitiveType		valueType							IN
@@ -6210,53 +6431,54 @@ static	inline	void	sdaiPutAttr(
 //		  requested valueType is matching with the value argument, a mismatch will lead to unpredictable results.
 //
 //
-//	Table 1 – Required value buffer depending on valueType (on the example of sdaiPutAttrBN but valid for all put-functions)
+//	Table 1 ï¿½ Required value buffer depending on valueType (on the example of sdaiPutAttrBN but valid for all put-functions)
 //
 //	valueType				C/C++															C#
 //
 //	sdaiINTEGER				int_t val = 123;												int_t val = 123;
-//							sdaiPutAttrBN (instance, "attrName", sdaiINTEGER, &val);		stepengine.sdaiPutAttrBN (instance, "attrName", stepengine.sdaiINTEGER, ref val);
+//							sdaiPutAttrBN (instance, "attrName", sdaiINTEGER, &val);		STEPEngine.sdaiPutAttrBN (instance, "attrName", STEPEngine.sdaiINTEGER, ref val);
 //
 //	sdaiREAL or sdaiNUMBER	double val = 123.456;											double val = 123.456;
-//							sdaiPutAttrBN (instance, "attrName", sdaiREAL, &val);			stepengine.sdaiPutAttrBN (instance, "attrName", stepengine.sdaiREAL, ref val);
+//							sdaiPutAttrBN (instance, "attrName", sdaiREAL, &val);			STEPEngine.sdaiPutAttrBN (instance, "attrName", STEPEngine.sdaiREAL, ref val);
 //
 //	sdaiBOOLEAN				SdaiBoolean val = sdaiTRUE;										bool val = true;
-//							sdaiPutAttrBN (instance, "attrName", sdaiBOOLEAN, &val);		stepengine.sdaiPutAttrBN (instance, "attrName", stepengine.sdaiBOOLEAN, ref val);
+//							sdaiPutAttrBN (instance, "attrName", sdaiBOOLEAN, &val);		STEPEngine.sdaiPutAttrBN (instance, "attrName", STEPEngine.sdaiBOOLEAN, ref val);
 //
 //	sdaiLOGICAL				const TCHAR* val = "U";											string val = "U";
-//							sdaiPutAttrBN (instance, "attrName", sdaiLOGICAL, val);			stepengine.sdaiPutAttrBN (instance, "attrName", stepengine.sdaiLOGICAL, val);
+//							sdaiPutAttrBN (instance, "attrName", sdaiLOGICAL, val);			STEPEngine.sdaiPutAttrBN (instance, "attrName", STEPEngine.sdaiLOGICAL, val);
 //
 //	sdaiENUM				const TCHAR* val = "NOTDEFINED";								string val = "NOTDEFINED";
-//							sdaiPutAttrBN (instance, "attrName", sdaiENUM, val);			stepengine.sdaiPutAttrBN (instance, "attrName", stepengine.sdaiENUM, val);
+//							sdaiPutAttrBN (instance, "attrName", sdaiENUM, val);			STEPEngine.sdaiPutAttrBN (instance, "attrName", STEPEngine.sdaiENUM, val);
 //
 //	sdaiBINARY				const TCHAR* val = "0123456ABC";								string val = "0123456ABC";
-//							sdaiPutAttrBN (instance, "attrName", sdaiBINARY, val);			stepengine.sdaiPutAttrBN (instance, "attrName", stepengine.sdaiBINARY, val);
+//							sdaiPutAttrBN (instance, "attrName", sdaiBINARY, val);			STEPEngine.sdaiPutAttrBN (instance, "attrName", STEPEngine.sdaiBINARY, val);
 //
 //	sdaiSTRING				const char* val = "My Simple String";							string val = "My Simple String";
-//							sdaiPutAttrBN (instance, "attrName", sdaiSTRING, val);			stepengine.sdaiPutAttrBN (instance, "attrName", stepengine.sdaiSTRING, val);
+//							sdaiPutAttrBN (instance, "attrName", sdaiSTRING, val);			STEPEngine.sdaiPutAttrBN (instance, "attrName", STEPEngine.sdaiSTRING, val);
 //
 //	sdaiUNICODE				const wchar_t* val = L"Any Unicode String";						string val = "Any Unicode String";
-//							sdaiPutAttrBN (instance, "attrName", sdaiUNICODE, val);			stepengine.sdaiPutAttrBN (instance, "attrName", stepengine.sdaiUNICODE, val);
+//							sdaiPutAttrBN (instance, "attrName", sdaiUNICODE, val);			STEPEngine.sdaiPutAttrBN (instance, "attrName", STEPEngine.sdaiUNICODE, val);
 //
 //	sdaiEXPRESSSTRING		const char* val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";		string val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";
-//							sdaiPutAttrBN (instance, "attrName", sdaiEXPRESSSTRING, val);	stepengine.sdaiPutAttrBN (instance, "attrName", stepengine.sdaiEXPRESSSTRING, val);
+//							sdaiPutAttrBN (instance, "attrName", sdaiEXPRESSSTRING, val);	STEPEngine.sdaiPutAttrBN (instance, "attrName", STEPEngine.sdaiEXPRESSSTRING, val);
 //
-//	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "PRODUCT");		int_t val = stepengine.sdaiCreateInstanceBN (model, "PRODUCT");
-//							sdaiPutAttrBN (instance, "attrName", sdaiINSTANCE, val);		stepengine.sdaiPutAttrBN (instance, "attrName", stepengine.sdaiINSTANCE, val);
+//	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "IFCSITE");		int_t val = STEPEngine.sdaiCreateInstanceBN (model, "IFCSITE");
+//							sdaiPutAttrBN (instance, "attrName", sdaiINSTANCE, val);		STEPEngine.sdaiPutAttrBN (instance, "attrName", STEPEngine.sdaiINSTANCE, val);
 //
 //	sdaiAGGR				SdaiAggr val = sdaiCreateAggr (inst, 0);						int_t val = sdaiCreateAggr (inst, 0);
-//							sdaiPutAttr (val, sdaiINSTANCE, inst);							stepengine.sdaiPutAttr (val, stepengine.sdaiINSTANCE, inst);
-//							sdaiPutAttrBN (instance, "attrName", sdaiAGGR, val);			stepengine.sdaiPutAttrBN (instance, "attrName", stepengine.sdaiAGGR, val);
+//							sdaiPutAttr (val, sdaiINSTANCE, inst);							STEPEngine.sdaiPutAttr (val, STEPEngine.sdaiINSTANCE, inst);
+//							sdaiPutAttrBN (instance, "attrName", sdaiAGGR, val);			STEPEngine.sdaiPutAttrBN (instance, "attrName", STEPEngine.sdaiAGGR, val);
 //
 //	sdaiADB					int_t integerValue = 123;										int_t integerValue = 123;	
-//							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);		int_t val = ifcengine.sdaiCreateADB (stepengine.sdaiINTEGER, ref integerValue);
-//							sdaiPutADBTypePath (val, 1, "INTEGER");							stepengine.sdaiPutADBTypePath (val, 1, "INTEGER");
-//							sdaiPutAttrBN (instance, "attrName", sdaiADB, val);				stepengine.sdaiPutAttrBN (instance, "attrName", stepengine.sdaiADB, val);	
-//							sdaiDeleteADB (val);											stepengine.sdaiDeleteADB (val);
+//							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);		int_t val = STEPEngine.sdaiCreateADB (STEPEngine.sdaiINTEGER, ref integerValue);
+//							sdaiPutADBTypePath (val, 1, "IFCINTEGER");						STEPEngine.sdaiPutADBTypePath (val, 1, "IFCINTEGER");
+//							sdaiPutAttrBN (instance, "attrName", sdaiADB, val);				STEPEngine.sdaiPutAttrBN (instance, "attrName", STEPEngine.sdaiADB, val);	
+//							...																...
+//							sdaiDeleteADB (val);	//	optional							STEPEngine.sdaiDeleteADB (val);	//	optional
 //
-//	TCHAR is “char” or “wchar_t” depending on setStringUnicode.
+//	TCHAR is ï¿½charï¿½ or ï¿½wchar_tï¿½ depending on setStringUnicode.
 //	(Non-standard behavior) sdaiLOGICAL behaves differently from ISO 10303-24-2001: it expects char* while standard declares int_t.
-//	(Non-standard extension) sdiADB in C++ has an option to work without sdaiCreateEmptyADB and sdaiDeleteADB as shown in the table.
+//	(Non-standard extension) sdiADB has an option to work without sdaiDeleteADB as shown in the table (all open ADB's will be deleted on model close).
 //
 //
 //	Table 2 - valueType can be requested depending on actual model data.
@@ -6389,7 +6611,7 @@ static	inline	void	sdaiPutAttrBN(
 #endif
 
 //
-//		sdaiUnsetAttr                                           (https://rdf.bg/stepdoc/CP64/sdaiUnsetAttr.html)
+//		sdaiUnsetAttr                                           (https://rdf.bg/stepdoc/index.html?topic=sdaiUnsetAttr&lang=CP64)
 //				SdaiInstance			instance							IN
 //				const SdaiAttr			attribute							IN
 //
@@ -6403,7 +6625,7 @@ void						DECL STDC	sdaiUnsetAttr(
 											);
 
 //
-//		sdaiUnsetAttrBN                                         (https://rdf.bg/stepdoc/CP64/sdaiUnsetAttrBN.html)
+//		sdaiUnsetAttrBN                                         (https://rdf.bg/stepdoc/index.html?topic=sdaiUnsetAttrBN&lang=CP64)
 //				SdaiInstance			instance							IN
 //				SdaiString				attributeName						IN
 //
@@ -6449,7 +6671,7 @@ static	inline	void	sdaiUnsetAttrBN(
 #endif
 
 //
-//		engiSetComment                                          (https://rdf.bg/stepdoc/CP64/engiSetComment.html)
+//		engiSetComment                                          (https://rdf.bg/stepdoc/index.html?topic=engiSetComment&lang=CP64)
 //				SdaiInstance			instance							IN
 //				SdaiString				comment								IN
 //
@@ -6484,7 +6706,7 @@ static	inline	void	engiSetComment(
 #endif
 
 //
-//		engiGetInstanceLocalId                                  (https://rdf.bg/stepdoc/CP64/engiGetInstanceLocalId.html)
+//		engiGetInstanceLocalId                                  (https://rdf.bg/stepdoc/index.html?topic=engiGetInstanceLocalId&lang=CP64)
 //				SdaiInstance			instance							IN
 //
 //				ExpressID				returns								OUT
@@ -6496,7 +6718,7 @@ ExpressID					DECL STDC	engiGetInstanceLocalId(
 											);
 
 //
-//		sdaiTestAttr                                            (https://rdf.bg/stepdoc/CP64/sdaiTestAttr.html)
+//		sdaiTestAttr                                            (https://rdf.bg/stepdoc/index.html?topic=sdaiTestAttr&lang=CP64)
 //				SdaiInstance			instance							IN
 //				const SdaiAttr			attribute							IN
 //
@@ -6510,7 +6732,7 @@ int_t						DECL STDC	sdaiTestAttr(
 											);
 
 //
-//		sdaiTestAttrBN                                          (https://rdf.bg/stepdoc/CP64/sdaiTestAttrBN.html)
+//		sdaiTestAttrBN                                          (https://rdf.bg/stepdoc/index.html?topic=sdaiTestAttrBN&lang=CP64)
 //				SdaiInstance			instance							IN
 //				SdaiString				attributeName						IN
 //
@@ -6551,7 +6773,7 @@ static	inline	int_t	sdaiTestAttrBN(
 #endif
 
 //
-//		sdaiCreateInstanceEI                                    (https://rdf.bg/stepdoc/CP64/sdaiCreateInstanceEI.html)
+//		sdaiCreateInstanceEI                                    (https://rdf.bg/stepdoc/index.html?topic=sdaiCreateInstanceEI&lang=CP64)
 //				SdaiModel				model								IN
 //				SdaiEntity				entity								IN
 //				ExpressID				expressID							IN
@@ -6567,7 +6789,7 @@ SdaiInstance				DECL STDC	sdaiCreateInstanceEI(
 											);
 
 //
-//		sdaiCreateInstanceBNEI                                  (https://rdf.bg/stepdoc/CP64/sdaiCreateInstanceBNEI.html)
+//		sdaiCreateInstanceBNEI                                  (https://rdf.bg/stepdoc/index.html?topic=sdaiCreateInstanceBNEI&lang=CP64)
 //				SdaiModel				model								IN
 //				SdaiString				entityName							IN
 //				ExpressID				expressID							IN
@@ -6606,7 +6828,7 @@ static	inline	SdaiInstance	sdaiCreateInstanceBNEI(
 #endif
 
 //
-//		sdaiCreateIterator                                      (https://rdf.bg/stepdoc/CP64/sdaiCreateIterator.html)
+//		sdaiCreateIterator                                      (https://rdf.bg/stepdoc/index.html?topic=sdaiCreateIterator&lang=CP64)
 //				const SdaiAggr			aggregate							IN
 //
 //				SdaiIterator			returns								OUT
@@ -6620,7 +6842,7 @@ SdaiIterator				DECL STDC	sdaiCreateIterator(
 											);
 
 //
-//		sdaiDeleteIterator                                      (https://rdf.bg/stepdoc/CP64/sdaiDeleteIterator.html)
+//		sdaiDeleteIterator                                      (https://rdf.bg/stepdoc/index.html?topic=sdaiDeleteIterator&lang=CP64)
 //				SdaiIterator			iterator							IN
 //
 //				void					returns
@@ -6632,7 +6854,7 @@ void						DECL STDC	sdaiDeleteIterator(
 											);
 
 //
-//		sdaiBeginning                                           (https://rdf.bg/stepdoc/CP64/sdaiBeginning.html)
+//		sdaiBeginning                                           (https://rdf.bg/stepdoc/index.html?topic=sdaiBeginning&lang=CP64)
 //				SdaiIterator			iterator							IN
 //
 //				void					returns
@@ -6644,7 +6866,7 @@ void						DECL STDC	sdaiBeginning(
 											);
 
 //
-//		sdaiNext                                                (https://rdf.bg/stepdoc/CP64/sdaiNext.html)
+//		sdaiNext                                                (https://rdf.bg/stepdoc/index.html?topic=sdaiNext&lang=CP64)
 //				SdaiIterator			iterator							IN
 //
 //				SdaiBoolean				returns								OUT
@@ -6656,7 +6878,7 @@ SdaiBoolean					DECL STDC	sdaiNext(
 											);
 
 //
-//		sdaiPrevious                                            (https://rdf.bg/stepdoc/CP64/sdaiPrevious.html)
+//		sdaiPrevious                                            (https://rdf.bg/stepdoc/index.html?topic=sdaiPrevious&lang=CP64)
 //				SdaiIterator			iterator							IN
 //
 //				int_t					returns								OUT
@@ -6672,7 +6894,7 @@ int_t						DECL STDC	sdaiPrevious(
 											);
 
 //
-//		sdaiEnd                                                 (https://rdf.bg/stepdoc/CP64/sdaiEnd.html)
+//		sdaiEnd                                                 (https://rdf.bg/stepdoc/index.html?topic=sdaiEnd&lang=CP64)
 //				SdaiIterator			iterator							IN
 //
 //				void					returns
@@ -6684,7 +6906,7 @@ void						DECL STDC	sdaiEnd(
 											);
 
 //
-//		sdaiIsMember                                            (https://rdf.bg/stepdoc/CP64/sdaiIsMember.html)
+//		sdaiIsMember                                            (https://rdf.bg/stepdoc/index.html?topic=sdaiIsMember&lang=CP64)
 //				SdaiAggr				aggregate							IN
 //				SdaiPrimitiveType		valueType							IN
 //				const void				* value								IN
@@ -6700,47 +6922,47 @@ void						DECL STDC	sdaiEnd(
 //		  requested valueType is matching with the value argument, a mismatch will lead to unpredictable results.
 //
 //
-//	Table 1 – Required value buffer depending on valueType (on the example of sdaiIsMember but valid for all put-functions)
+//	Table 1 ï¿½ Required value buffer depending on valueType (on the example of sdaiIsMember but valid for all put-functions)
 //
 //	valueType				C/C++														C#
 //
 //	sdaiINTEGER				int_t val = 123;											int_t val = 123;
-//							sdaiIsMember (sdaiINTEGER, &val);							stepengine.sdaiIsMember (stepengine.sdaiINTEGER, ref val);
+//							sdaiIsMember (sdaiINTEGER, &val);							STEPEngine.sdaiIsMember (STEPEngine.sdaiINTEGER, ref val);
 //
 //	sdaiREAL or sdaiNUMBER	double val = 123.456;										double val = 123.456;
-//							sdaiIsMember (sdaiREAL, &val);								stepengine.sdaiIsMember (stepengine.sdaiREAL, ref val);
+//							sdaiIsMember (sdaiREAL, &val);								STEPEngine.sdaiIsMember (STEPEngine.sdaiREAL, ref val);
 //
 //	sdaiBOOLEAN				SdaiBoolean val = sdaiTRUE;									bool val = true;
-//							sdaiIsMember (sdaiBOOLEAN, &val);							stepengine.sdaiIsMember (stepengine.sdaiBOOLEAN, ref val);
+//							sdaiIsMember (sdaiBOOLEAN, &val);							STEPEngine.sdaiIsMember (STEPEngine.sdaiBOOLEAN, ref val);
 //
 //	sdaiLOGICAL				const TCHAR* val = "U";										string val = "U";
-//							sdaiIsMember (sdaiLOGICAL, val);							stepengine.sdaiIsMember (stepengine.sdaiLOGICAL, val);
+//							sdaiIsMember (sdaiLOGICAL, val);							STEPEngine.sdaiIsMember (STEPEngine.sdaiLOGICAL, val);
 //
 //	sdaiENUM				const TCHAR* val = "NOTDEFINED";							string val = "NOTDEFINED";
-//							sdaiIsMember (sdaiENUM, val);								stepengine.sdaiIsMember (stepengine.sdaiENUM, val);
+//							sdaiIsMember (sdaiENUM, val);								STEPEngine.sdaiIsMember (STEPEngine.sdaiENUM, val);
 //
 //	sdaiBINARY				const TCHAR* val = "0123456ABC";							string val = "0123456ABC";
-//							sdaiIsMember (sdaiBINARY, val);								stepengine.sdaiIsMember (stepengine.sdaiBINARY, val);
+//							sdaiIsMember (sdaiBINARY, val);								STEPEngine.sdaiIsMember (STEPEngine.sdaiBINARY, val);
 //
 //	sdaiSTRING				const char* val = "My Simple String";						string val = "My Simple String";
-//							sdaiIsMember (sdaiSTRING, val);								stepengine.sdaiIsMember (stepengine.sdaiSTRING, val);
+//							sdaiIsMember (sdaiSTRING, val);								STEPEngine.sdaiIsMember (STEPEngine.sdaiSTRING, val);
 //
 //	sdaiUNICODE				const wchar_t* val = L"Any Unicode String";					string val = "Any Unicode String";
-//							sdaiIsMember (sdaiUNICODE, val);							stepengine.sdaiIsMember (stepengine.sdaiUNICODE, val);
+//							sdaiIsMember (sdaiUNICODE, val);							STEPEngine.sdaiIsMember (STEPEngine.sdaiUNICODE, val);
 //
 //	sdaiEXPRESSSTRING		const char* val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";	string val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";
-//							sdaiIsMember (sdaiEXPRESSSTRING, val);						stepengine.sdaiIsMember (stepengine.sdaiEXPRESSSTRING, val);
+//							sdaiIsMember (sdaiEXPRESSSTRING, val);						STEPEngine.sdaiIsMember (STEPEngine.sdaiEXPRESSSTRING, val);
 //
 //	sdaiINSTANCE			SdaiInstance val = ...										int_t val = ...
-//							sdaiIsMember (sdaiINSTANCE, val);							stepengine.sdaiIsMember (stepengine.sdaiINSTANCE, val);
+//							sdaiIsMember (sdaiINSTANCE, val);							STEPEngine.sdaiIsMember (STEPEngine.sdaiINSTANCE, val);
 //
 //	sdaiAGGR				SdaiAggr val = ...											int_t val = ...
-//							sdaiIsMember (sdaiAGGR, val);								stepengine.sdaiIsMember (stepengine.sdaiAGGR, val);
+//							sdaiIsMember (sdaiAGGR, val);								STEPEngine.sdaiIsMember (STEPEngine.sdaiAGGR, val);
 //
 //	sdaiADB					SdaiADB val = ...											int_t val = ...
-//							sdaiIsMember (sdaiADB, val);								stepengine.sdaiIsMember (stepengine.sdaiADB, val);
+//							sdaiIsMember (sdaiADB, val);								STEPEngine.sdaiIsMember (STEPEngine.sdaiADB, val);
 //
-//	TCHAR is “char” or “wchar_t” depending on setStringUnicode.
+//	TCHAR is ï¿½charï¿½ or ï¿½wchar_tï¿½ depending on setStringUnicode.
 //	(Non-standard behavior) sdaiLOGICAL behaves differently from ISO 10303-24-2001: it expects char* while standard declares int_t.
 //
 //
@@ -6807,7 +7029,7 @@ static	inline	SdaiBoolean	sdaiIsMember(
 #endif
 
 //
-//		sdaiGetAggrElementBoundByItr                            (https://rdf.bg/stepdoc/CP64/sdaiGetAggrElementBoundByItr.html)
+//		sdaiGetAggrElementBoundByItr                            (https://rdf.bg/stepdoc/index.html?topic=sdaiGetAggrElementBoundByItr&lang=CP64)
 //				SdaiIterator			iterator							IN
 //
 //				SdaiInteger				returns								OUT
@@ -6820,7 +7042,7 @@ SdaiInteger					DECL STDC	sdaiGetAggrElementBoundByItr(
 											);
 
 //
-//		sdaiGetAggrElementBoundByIndex                          (https://rdf.bg/stepdoc/CP64/sdaiGetAggrElementBoundByIndex.html)
+//		sdaiGetAggrElementBoundByIndex                          (https://rdf.bg/stepdoc/index.html?topic=sdaiGetAggrElementBoundByIndex&lang=CP64)
 //				SdaiAggr				aggregate							IN
 //				SdaiAggrIndex			index								IN
 //
@@ -6835,7 +7057,7 @@ SdaiInteger					DECL STDC	sdaiGetAggrElementBoundByIndex(
 											);
 
 //
-//		sdaiGetLowerBound                                       (https://rdf.bg/stepdoc/CP64/sdaiGetLowerBound.html)
+//		sdaiGetLowerBound                                       (https://rdf.bg/stepdoc/index.html?topic=sdaiGetLowerBound&lang=CP64)
 //				SdaiAggr				aggregate							IN
 //
 //				SdaiInteger				returns								OUT
@@ -6847,7 +7069,7 @@ SdaiInteger					DECL STDC	sdaiGetLowerBound(
 											);
 
 //
-//		sdaiGetUpperBound                                       (https://rdf.bg/stepdoc/CP64/sdaiGetUpperBound.html)
+//		sdaiGetUpperBound                                       (https://rdf.bg/stepdoc/index.html?topic=sdaiGetUpperBound&lang=CP64)
 //				SdaiAggr				aggregate							IN
 //
 //				SdaiInteger				returns								OUT
@@ -6859,7 +7081,7 @@ SdaiInteger					DECL STDC	sdaiGetUpperBound(
 											);
 
 //
-//		sdaiGetLowerIndex                                       (https://rdf.bg/stepdoc/CP64/sdaiGetLowerIndex.html)
+//		sdaiGetLowerIndex                                       (https://rdf.bg/stepdoc/index.html?topic=sdaiGetLowerIndex&lang=CP64)
 //				SdaiAggr				aggregate							IN
 //
 //				SdaiInteger				returns								OUT
@@ -6871,7 +7093,7 @@ SdaiInteger					DECL STDC	sdaiGetLowerIndex(
 											);
 
 //
-//		sdaiGetUpperIndex                                       (https://rdf.bg/stepdoc/CP64/sdaiGetUpperIndex.html)
+//		sdaiGetUpperIndex                                       (https://rdf.bg/stepdoc/index.html?topic=sdaiGetUpperIndex&lang=CP64)
 //				SdaiAggr				aggregate							IN
 //
 //				SdaiInteger				returns								OUT
@@ -6883,7 +7105,7 @@ SdaiInteger					DECL STDC	sdaiGetUpperIndex(
 											);
 
 //
-//		sdaiUnsetArrayByIndex                                   (https://rdf.bg/stepdoc/CP64/sdaiUnsetArrayByIndex.html)
+//		sdaiUnsetArrayByIndex                                   (https://rdf.bg/stepdoc/index.html?topic=sdaiUnsetArrayByIndex&lang=CP64)
 //				SdaiArray				array								IN
 //				SdaiAggrIndex			index								IN
 //
@@ -6898,7 +7120,7 @@ void						DECL STDC	sdaiUnsetArrayByIndex(
 											);
 
 //
-//		sdaiUnsetArrayByItr                                     (https://rdf.bg/stepdoc/CP64/sdaiUnsetArrayByItr.html)
+//		sdaiUnsetArrayByItr                                     (https://rdf.bg/stepdoc/index.html?topic=sdaiUnsetArrayByItr&lang=CP64)
 //				SdaiIterator			iterator							IN
 //
 //				void					returns
@@ -6911,7 +7133,7 @@ void						DECL STDC	sdaiUnsetArrayByItr(
 											);
 
 //
-//		sdaiReindexArray                                        (https://rdf.bg/stepdoc/CP64/sdaiReindexArray.html)
+//		sdaiReindexArray                                        (https://rdf.bg/stepdoc/index.html?topic=sdaiReindexArray&lang=CP64)
 //				SdaiArray				array								IN
 //
 //				void					returns
@@ -6924,7 +7146,7 @@ void						DECL STDC	sdaiReindexArray(
 											);
 
 //
-//		sdaiResetArrayIndex                                     (https://rdf.bg/stepdoc/CP64/sdaiResetArrayIndex.html)
+//		sdaiResetArrayIndex                                     (https://rdf.bg/stepdoc/index.html?topic=sdaiResetArrayIndex&lang=CP64)
 //				SdaiArray				array								IN
 //				SdaiAggrIndex			lower								IN
 //				SdaiAggrIndex			upper								IN
@@ -6941,7 +7163,7 @@ void						DECL STDC	sdaiResetArrayIndex(
 											);
 
 //
-//		engiEnableDerivedAttributes                             (https://rdf.bg/stepdoc/CP64/engiEnableDerivedAttributes.html)
+//		engiEnableDerivedAttributes                             (https://rdf.bg/stepdoc/index.html?topic=engiEnableDerivedAttributes&lang=CP64)
 //				SdaiModel				model								IN
 //				SdaiBoolean				enable								IN
 //
@@ -6956,7 +7178,7 @@ SdaiBoolean					DECL STDC	engiEnableDerivedAttributes(
 											);
 
 //
-//		engiEvaluateAllDerivedAttributes                        (https://rdf.bg/stepdoc/CP64/engiEvaluateAllDerivedAttributes.html)
+//		engiEvaluateAllDerivedAttributes                        (https://rdf.bg/stepdoc/index.html?topic=engiEvaluateAllDerivedAttributes&lang=CP64)
 //				SdaiModel				model								IN
 //				SdaiBoolean				includeNullValues					IN
 //
@@ -6970,7 +7192,7 @@ void						DECL STDC	engiEvaluateAllDerivedAttributes(
 											);
 
 //
-//		engiIsComplexEntity                                     (https://rdf.bg/stepdoc/CP64/engiIsComplexEntity.html)
+//		engiIsComplexEntity                                     (https://rdf.bg/stepdoc/index.html?topic=engiIsComplexEntity&lang=CP64)
 //				SdaiEntity				entity								IN
 //
 //				bool					returns								OUT
@@ -6983,7 +7205,7 @@ bool						DECL STDC	engiIsComplexEntity(
 											);
 
 //
-//		setSegmentation                                         (https://rdf.bg/stepdoc/CP64/setSegmentation.html)
+//		setSegmentation                                         (https://rdf.bg/stepdoc/index.html?topic=setSegmentation&lang=CP64)
 //				SdaiModel				model								IN
 //				int_t					segmentationParts					IN
 //				double					segmentationLength					IN
@@ -7006,7 +7228,7 @@ void						DECL STDC	setSegmentation(
 											);
 
 //
-//		getSegmentation                                         (https://rdf.bg/stepdoc/CP64/getSegmentation.html)
+//		getSegmentation                                         (https://rdf.bg/stepdoc/index.html?topic=getSegmentation&lang=CP64)
 //				SdaiModel				model								IN
 //				int_t					* segmentationParts					IN / OUT
 //				double					* segmentationLength				IN / OUT
@@ -7026,7 +7248,7 @@ void						DECL STDC	getSegmentation(
 											);
 
 //
-//		setEpsilon                                              (https://rdf.bg/stepdoc/CP64/setEpsilon.html)
+//		setEpsilon                                              (https://rdf.bg/stepdoc/index.html?topic=setEpsilon&lang=CP64)
 //				SdaiModel				model								IN
 //				int_t					mask								IN
 //				double					absoluteEpsilon						IN
@@ -7044,7 +7266,7 @@ void						DECL STDC	setEpsilon(
 											);
 
 //
-//		getEpsilon                                              (https://rdf.bg/stepdoc/CP64/getEpsilon.html)
+//		getEpsilon                                              (https://rdf.bg/stepdoc/index.html?topic=getEpsilon&lang=CP64)
 //				SdaiModel				model								IN
 //				int_t					mask								IN
 //				double					* absoluteEpsilon					IN / OUT
@@ -7066,7 +7288,7 @@ int_t						DECL STDC	getEpsilon(
 //
 
 //
-//		circleSegments                                          (https://rdf.bg/stepdoc/CP64/circleSegments.html)
+//		circleSegments                                          (https://rdf.bg/stepdoc/index.html?topic=circleSegments&lang=CP64)
 //				int_t					circles								IN
 //				int_t					smallCircles						IN
 //
@@ -7085,7 +7307,7 @@ void						DECL STDC	circleSegments(
 											);
 
 //
-//		setMaximumSegmentationLength                            (https://rdf.bg/stepdoc/CP64/setMaximumSegmentationLength.html)
+//		setMaximumSegmentationLength                            (https://rdf.bg/stepdoc/index.html?topic=setMaximumSegmentationLength&lang=CP64)
 //				SdaiModel				model								IN
 //				double					length								IN
 //
@@ -7104,7 +7326,7 @@ void						DECL STDC	setMaximumSegmentationLength(
 											);
 
 //
-//		getProjectUnitConversionFactor                          (https://rdf.bg/stepdoc/CP64/getProjectUnitConversionFactor.html)
+//		getProjectUnitConversionFactor                          (https://rdf.bg/stepdoc/index.html?topic=getProjectUnitConversionFactor&lang=CP64)
 //				SdaiModel				model								IN
 //				SdaiString				unitType							IN
 //				SdaiString				* unitPrefix						IN / OUT
@@ -7113,7 +7335,13 @@ void						DECL STDC	setMaximumSegmentationLength(
 //
 //				double					returns								OUT
 //
-//	...
+//	This function will return the conversion factor compared to the base SI unit.
+//
+//	The possible unitType values are all enumeration values from enumeration type IfcUnitEnum.
+//
+//	For example getProjectUnitConversionFactor(model, "LENGTHUNIT") returns 0.001 in case of MilliMeters.
+//
+//	Optional arguments unitPrefix (for example "MILLI"), unitName (if defined) and SIUnitName (for example "METRE") can be requested.
 //
 double						DECL STDC	getProjectUnitConversionFactor(
 												SdaiModel				model,
@@ -7146,12 +7374,41 @@ static	inline	double	getProjectUnitConversionFactor(
 				);
 }
 
+//
+//
+static	inline	double	getProjectUnitConversionFactor(
+								SdaiModel				model,
+								SdaiString				unitType
+							)
+{
+	return	getProjectUnitConversionFactor(
+					model,
+					unitType,
+					(SdaiString*) nullptr,				//	unitPrefix
+					(SdaiString*) nullptr,				//	unitName
+					(SdaiString*) nullptr				//	SIUnitName
+				);
+}
+
+//
+//
+static	inline	double	getProjectUnitConversionFactor(
+								SdaiModel				model,
+								char					* unitType
+							)
+{
+	return	getProjectUnitConversionFactor(
+					model,
+					(SdaiString) unitType
+				);
+}
+
 //}} End C++ polymorphic versions
 	extern "C" {
 #endif
 
 //
-//		getProjectUnitConversionFactorW                         (https://rdf.bg/stepdoc/CP64/getProjectUnitConversionFactorW.html)
+//		getProjectUnitConversionFactorW                         (https://rdf.bg/stepdoc/index.html?topic=getProjectUnitConversionFactorW&lang=CP64)
 //				SdaiModel				model								IN
 //				const wchar_t			* unitType							IN
 //				const wchar_t			** unitPrefix						IN / OUT
@@ -7160,7 +7417,13 @@ static	inline	double	getProjectUnitConversionFactor(
 //
 //				double					returns								OUT
 //
-//	...
+//	This function will return the conversion factor compared to the base SI unit.
+//
+//	The possible unitType values are all enumeration values from enumeration type IfcUnitEnum.
+//
+//	For example getProjectUnitConversionFactorW(model, L"LENGTHUNIT") returns 0.001 in case of MilliMeters.
+//
+//	Optional arguments unitPrefix (for example L"MILLI"), unitName (if defined) and SIUnitName (for example L"METRE") can be requested.
 //
 double						DECL STDC	getProjectUnitConversionFactorW(
 												SdaiModel				model,
@@ -7193,12 +7456,41 @@ static	inline	double	getProjectUnitConversionFactorW(
 				);
 }
 
+//
+//
+static	inline	double	getProjectUnitConversionFactorW(
+								SdaiModel				model,
+								const wchar_t			* unitType
+							)
+{
+	return	getProjectUnitConversionFactorW(
+					model,
+					unitType,
+					(const wchar_t**) nullptr,			//	unitPrefix
+					(const wchar_t**) nullptr,			//	unitName
+					(const wchar_t**) nullptr			//	SIUnitName
+				);
+}
+
+//
+//
+static	inline	double	getProjectUnitConversionFactorW(
+								SdaiModel				model,
+								wchar_t					* unitType
+							)
+{
+	return	getProjectUnitConversionFactorW(
+					model,
+					(const wchar_t*) unitType
+				);
+}
+
 //}} End C++ polymorphic versions
 	extern "C" {
 #endif
 
 //
-//		getUnitInstanceConversionFactor                         (https://rdf.bg/stepdoc/CP64/getUnitInstanceConversionFactor.html)
+//		getUnitInstanceConversionFactor                         (https://rdf.bg/stepdoc/index.html?topic=getUnitInstanceConversionFactor&lang=CP64)
 //				SdaiInstance			unitInstance						IN
 //				SdaiString				* unitType							IN / OUT
 //				SdaiString				* unitPrefix						IN / OUT
@@ -7207,7 +7499,13 @@ static	inline	double	getProjectUnitConversionFactorW(
 //
 //				double					returns								OUT
 //
-//	...
+//	This function will return the conversion factor compared to the base SI unit.
+//
+//	The unitType is derived from the instance.
+//
+//	For example getUnitInstanceConversionFactor(myInstance) returns 0.001 in case of MilliMeters if the instance defines a length unit.
+//
+//	Optional arguments unitType (for example "LENGTHUNIT"), unitPrefix (for example "MILLI"), unitName (if defined) and SIUnitName (for example "METRE") can be requested.
 //
 double						DECL STDC	getUnitInstanceConversionFactor(
 												SdaiInstance			unitInstance,
@@ -7245,7 +7543,7 @@ static	inline	double	getUnitInstanceConversionFactor(
 #endif
 
 //
-//		getUnitInstanceConversionFactorW                        (https://rdf.bg/stepdoc/CP64/getUnitInstanceConversionFactorW.html)
+//		getUnitInstanceConversionFactorW                        (https://rdf.bg/stepdoc/index.html?topic=getUnitInstanceConversionFactorW&lang=CP64)
 //				SdaiInstance			unitInstance						IN
 //				const wchar_t			** unitType							IN / OUT
 //				const wchar_t			** unitPrefix						IN / OUT
@@ -7254,7 +7552,13 @@ static	inline	double	getUnitInstanceConversionFactor(
 //
 //				double					returns								OUT
 //
-//	...
+//	This function will return the conversion factor compared to the base SI unit.
+//
+//	The unitType is derived from the instance.
+//
+//	For example getUnitInstanceConversionFactorW(myInstance) returns 0.001 in case of MilliMeters if the instance defines a length unit.
+//
+//	Optional arguments unitType (for example L"LENGTHUNIT"), unitPrefix (for example L"MILLI"), unitName (if defined) and SIUnitName (for example L"METRE") can be requested.
 //
 double						DECL STDC	getUnitInstanceConversionFactorW(
 												SdaiInstance			unitInstance,
@@ -7292,7 +7596,7 @@ static	inline	double	getUnitInstanceConversionFactorW(
 #endif
 
 //
-//		setBRepProperties                                       (https://rdf.bg/stepdoc/CP64/setBRepProperties.html)
+//		setBRepProperties                                       (https://rdf.bg/stepdoc/index.html?topic=setBRepProperties&lang=CP64)
 //				SdaiModel				model								IN
 //				int64_t					consistencyCheck					IN
 //				double					fraction							IN
@@ -7301,7 +7605,13 @@ static	inline	double	getUnitInstanceConversionFactorW(
 //
 //				void					returns
 //
-//	This call can be used to optimize Boundary Representation geometries.
+//	This call can be used to optimize Boundary Representation or Mesh geometries.
+//
+//	In many cases geometry within an IFC file is not semantically rich similar to an extruded profile or polygon,
+//	bounded surfaces or results from boolean operations on top of basic parametric shapes. Depending on how such geometries are stored very often
+//	only vertices and triangles or polygons based on these vertices are available. Looking at the shape however, they meant to represent often 
+//	parametric surfaces. In case normal and surface boundary information is missing in the IFC file this call allows automatic recalculation of such
+//	information.
 //
 //		consistencyCheck
 //			bit0  (1)		merge elements in the vertex array are duplicated (epsilon used as distance)
@@ -7325,8 +7635,8 @@ static	inline	double	getUnitInstanceConversionFactorW(
 //			then it will be defined as equal
 //
 //		maxVerticesSize
-//			if 0 this setting is applied to BoundaryRepresentation based geometries
-//			if larger than 0 it is applied to all BoundaryRepresentation based geometries with vertices size smaller or equal to the given number
+//			if 0 this setting is applied to all BoundaryRepresentation/Mesh based geometries
+//			if larger than 0 it is applied to BoundaryRepresentation/Mesh based geometries with vertices size smaller or equal to the given number
 //
 void						DECL STDC	setBRepProperties(
 												SdaiModel				model,
@@ -7337,7 +7647,7 @@ void						DECL STDC	setBRepProperties(
 											);
 
 //
-//		cleanMemory                                             (https://rdf.bg/stepdoc/CP64/cleanMemory.html)
+//		cleanMemory                                             (https://rdf.bg/stepdoc/index.html?topic=cleanMemory&lang=CP64)
 //				SdaiModel				model								IN
 //				int_t					mode								IN
 //
@@ -7356,7 +7666,7 @@ void						DECL STDC	cleanMemory(
 											);
 
 //
-//		internalGetP21Line                                      (https://rdf.bg/stepdoc/CP64/internalGetP21Line.html)
+//		internalGetP21Line                                      (https://rdf.bg/stepdoc/index.html?topic=internalGetP21Line&lang=CP64)
 //				SdaiInstance			instance							IN
 //
 //				ExpressID				returns								OUT
@@ -7368,7 +7678,7 @@ ExpressID					DECL STDC	internalGetP21Line(
 											);
 
 //
-//		internalForceInstanceFromP21Line                        (https://rdf.bg/stepdoc/CP64/internalForceInstanceFromP21Line.html)
+//		internalForceInstanceFromP21Line                        (https://rdf.bg/stepdoc/index.html?topic=internalForceInstanceFromP21Line&lang=CP64)
 //				SdaiModel				model								IN
 //				ExpressID				P21Line								IN
 //
@@ -7382,7 +7692,7 @@ SdaiInstance				DECL STDC	internalForceInstanceFromP21Line(
 											);
 
 //
-//		internalGetInstanceFromP21Line                          (https://rdf.bg/stepdoc/CP64/internalGetInstanceFromP21Line.html)
+//		internalGetInstanceFromP21Line                          (https://rdf.bg/stepdoc/index.html?topic=internalGetInstanceFromP21Line&lang=CP64)
 //				SdaiModel				model								IN
 //				ExpressID				P21Line								IN
 //
@@ -7396,7 +7706,7 @@ SdaiInstance				DECL STDC	internalGetInstanceFromP21Line(
 											);
 
 //
-//		internalGetXMLID                                        (https://rdf.bg/stepdoc/CP64/internalGetXMLID.html)
+//		internalGetXMLID                                        (https://rdf.bg/stepdoc/index.html?topic=internalGetXMLID&lang=CP64)
 //				SdaiInstance			instance							IN
 //				SdaiString				* XMLID								IN / OUT
 //
@@ -7443,7 +7753,7 @@ static	inline	SdaiString	internalGetXMLID(
 #endif
 
 //
-//		setStringUnicode                                        (https://rdf.bg/stepdoc/CP64/setStringUnicode.html)
+//		setStringUnicode                                        (https://rdf.bg/stepdoc/index.html?topic=setStringUnicode&lang=CP64)
 //				int_t					unicode								IN
 //
 //				int_t					returns								OUT
@@ -7459,7 +7769,7 @@ int_t						DECL STDC	setStringUnicode(
 											);
 
 //
-//		getStringUnicode                                        (https://rdf.bg/stepdoc/CP64/getStringUnicode.html)
+//		getStringUnicode                                        (https://rdf.bg/stepdoc/index.html?topic=getStringUnicode&lang=CP64)
 //				int_t					returns								OUT
 //
 //	...
@@ -7468,7 +7778,7 @@ int_t						DECL STDC	getStringUnicode(
 											);
 
 //
-//		engiSetStringEncoding                                   (https://rdf.bg/stepdoc/CP64/engiSetStringEncoding.html)
+//		engiSetStringEncoding                                   (https://rdf.bg/stepdoc/index.html?topic=engiSetStringEncoding&lang=CP64)
 //				SdaiModel				model								IN
 //				enum_string_encoding	encoding							IN
 //
@@ -7484,7 +7794,7 @@ int_t						DECL STDC	engiSetStringEncoding(
 											);
 
 //
-//		setFilter                                               (https://rdf.bg/stepdoc/CP64/setFilter.html)
+//		setFilter                                               (https://rdf.bg/stepdoc/index.html?topic=setFilter&lang=CP64)
 //				SdaiModel				model								IN
 //				int_t					setting								IN
 //				int_t					mask								IN
@@ -7500,7 +7810,7 @@ void						DECL STDC	setFilter(
 											);
 
 //
-//		getFilter                                               (https://rdf.bg/stepdoc/CP64/getFilter.html)
+//		getFilter                                               (https://rdf.bg/stepdoc/index.html?topic=getFilter&lang=CP64)
 //				SdaiModel				model								IN
 //				int_t					mask								IN
 //
@@ -7514,7 +7824,7 @@ int_t						DECL STDC	getFilter(
 											);
 
 //
-//		setSerialization                                        (https://rdf.bg/stepdoc/CP64/setSerialization.html)
+//		setSerialization                                        (https://rdf.bg/stepdoc/index.html?topic=setSerialization&lang=CP64)
 //				SdaiModel				model								IN
 //				int_t					setting								IN
 //				int_t					mask								IN
@@ -7530,7 +7840,7 @@ void						DECL STDC	setSerialization(
 											);
 
 //
-//		getSerialization                                        (https://rdf.bg/stepdoc/CP64/getSerialization.html)
+//		getSerialization                                        (https://rdf.bg/stepdoc/index.html?topic=getSerialization&lang=CP64)
 //				SdaiModel				model								IN
 //				int_t					mask								IN
 //
@@ -7548,7 +7858,7 @@ int_t						DECL STDC	getSerialization(
 //
 
 //
-//		xxxxGetEntityAndSubTypesExtent                          (https://rdf.bg/stepdoc/CP64/xxxxGetEntityAndSubTypesExtent.html)
+//		xxxxGetEntityAndSubTypesExtent                          (https://rdf.bg/stepdoc/index.html?topic=xxxxGetEntityAndSubTypesExtent&lang=CP64)
 //				SdaiModel				model								IN
 //				SdaiEntity				entity								IN
 //
@@ -7562,7 +7872,7 @@ SdaiAggr					DECL STDC	xxxxGetEntityAndSubTypesExtent(
 											);
 
 //
-//		xxxxGetEntityAndSubTypesExtentBN                        (https://rdf.bg/stepdoc/CP64/xxxxGetEntityAndSubTypesExtentBN.html)
+//		xxxxGetEntityAndSubTypesExtentBN                        (https://rdf.bg/stepdoc/index.html?topic=xxxxGetEntityAndSubTypesExtentBN&lang=CP64)
 //				SdaiModel				model								IN
 //				SdaiString				entityName							IN
 //
@@ -7604,7 +7914,7 @@ static	inline	SdaiAggr	xxxxGetEntityAndSubTypesExtentBN(
 #endif
 
 //
-//		xxxxGetAllInstances                                     (https://rdf.bg/stepdoc/CP64/xxxxGetAllInstances.html)
+//		xxxxGetAllInstances                                     (https://rdf.bg/stepdoc/index.html?topic=xxxxGetAllInstances&lang=CP64)
 //				SdaiModel				model								IN
 //
 //				SdaiAggr				returns								OUT
@@ -7616,7 +7926,7 @@ SdaiAggr					DECL STDC	xxxxGetAllInstances(
 											);
 
 //
-//		xxxxGetInstancesUsing                                   (https://rdf.bg/stepdoc/CP64/xxxxGetInstancesUsing.html)
+//		xxxxGetInstancesUsing                                   (https://rdf.bg/stepdoc/index.html?topic=xxxxGetInstancesUsing&lang=CP64)
 //				SdaiInstance			instance							IN
 //
 //				SdaiAggr				returns								OUT
@@ -7630,7 +7940,7 @@ SdaiAggr					DECL STDC	xxxxGetInstancesUsing(
 											);
 
 //
-//		xxxxDeleteFromAggregation                               (https://rdf.bg/stepdoc/CP64/xxxxDeleteFromAggregation.html)
+//		xxxxDeleteFromAggregation                               (https://rdf.bg/stepdoc/index.html?topic=xxxxDeleteFromAggregation&lang=CP64)
 //				SdaiInstance			instance							IN
 //				const SdaiAggr			aggregate							IN
 //				int_t					elementIndex						IN
@@ -7646,7 +7956,7 @@ int_t						DECL STDC	xxxxDeleteFromAggregation(
 											);
 
 //
-//		xxxxGetAttrDefinitionByValue                            (https://rdf.bg/stepdoc/CP64/xxxxGetAttrDefinitionByValue.html)
+//		xxxxGetAttrDefinitionByValue                            (https://rdf.bg/stepdoc/index.html?topic=xxxxGetAttrDefinitionByValue&lang=CP64)
 //				SdaiInstance			instance							IN
 //				const void				* value								IN
 //
@@ -7660,7 +7970,7 @@ SdaiAttr					DECL STDC	xxxxGetAttrDefinitionByValue(
 											);
 
 //
-//		iterateOverInstances                                    (https://rdf.bg/stepdoc/CP64/iterateOverInstances.html)
+//		iterateOverInstances                                    (https://rdf.bg/stepdoc/index.html?topic=iterateOverInstances&lang=CP64)
 //				SdaiModel				model								IN
 //				SdaiInstance			instance							IN
 //				SdaiEntity				* entity							IN / OUT
@@ -7704,7 +8014,7 @@ static	inline	SdaiInstance	iterateOverInstances(
 #endif
 
 //
-//		sdaiGetAggrByIterator                                   (https://rdf.bg/stepdoc/CP64/sdaiGetAggrByIterator.html)
+//		sdaiGetAggrByIterator                                   (https://rdf.bg/stepdoc/index.html?topic=sdaiGetAggrByIterator&lang=CP64)
 //				SdaiIterator			iterator							IN
 //				SdaiPrimitiveType		valueType							IN
 //				void					* value								IN / OUT
@@ -7719,80 +8029,88 @@ static	inline	SdaiInstance	iterateOverInstances(
 //		  requested valueType is matching with the value argument, a mismatch will lead to unpredictable results.
 //
 //	The Table 2 shows what valueType can be fulfilled depending on actual model data.
-//	If a get-function cannot get a value it will return 0, it may happen when model item is unset ($) or incompatible with requested valueType.
-//	To separate these cases you can use engiGetInstanceAttrType(BN), sdaiGetADBType and engiGetAggrType.
 //	On success get-function will return non-zero. More precisely, according to ISO 10303-24-2001 on success they return content of
 //	value argument (*value) for sdaiADB, sdaiAGGR, or sdaiINSTANCE or value argument itself for other types (it has no useful meaning for C#).
+//	All get-functions return NULL and set value to 0 if model data are incompatible with requested valueType.
+//	Furthermore:
+//	- for unset ($) data all get-functions return NULL and set value to 0, except when valueType = sdaiEXPRESSSTRING
+//	- for derived (*), depending on engiEnableDerivedAttributes, and except valueType = sdaiEXPRESSSTRING:
+//	   -- either calculate and follow these rues for calculated value
+//	   -- or handles it as unset ($)
+//	- if valueType = sdaiEXPRESSSTRING and data is unset ($) or derived (*), get-function will return NULL but set value to "$" or "*" respectively for any engiEnableDerivedAttributes state
 //
 //
-//	Table 1 – Required value buffer depending on valueType (on the example of sdaiGetAggrByIterator but valid for all get-functions)
+//	Table 1 ï¿½ Required value buffer depending on valueType (on the example of sdaiGetAggrByIterator but valid for all get-functions)
 //
 //	valueType				C/C++															C#
 //
 //	sdaiINTEGER				int_t val;														int_t val;
-//							sdaiGetAggrByIterator (iterator, sdaiINTEGER, &val);			stepengine.sdaiGetAggrByIterator (iterator, stepengine.sdaiINTEGER, out val);
+//							sdaiGetAggrByIterator (iterator, sdaiINTEGER, &val);			STEPEngine.sdaiGetAggrByIterator (iterator, STEPEngine.sdaiINTEGER, out val);
 //
 //	sdaiREAL or sdaiNUMBER	double val;														double val;
-//							sdaiGetAggrByIterator (iterator, sdaiREAL, &val);				stepengine.sdaiGetAggrByIterator (iterator, stepengine.sdaiREAL, out val);
+//							sdaiGetAggrByIterator (iterator, sdaiREAL, &val);				STEPEngine.sdaiGetAggrByIterator (iterator, STEPEngine.sdaiREAL, out val);
 //
 //	sdaiBOOLEAN				SdaiBoolean val;												bool val;
-//							sdaiGetAggrByIterator (iterator, sdaiBOOLEAN, &val);			stepengine.sdaiGetAggrByIterator (iterator, stepengine.sdaiBOOLEAN, out val);
+//							sdaiGetAggrByIterator (iterator, sdaiBOOLEAN, &val);			STEPEngine.sdaiGetAggrByIterator (iterator, STEPEngine.sdaiBOOLEAN, out val);
 //
 //	sdaiLOGICAL				const TCHAR* val;												string val;
-//							sdaiGetAggrByIterator (iterator, sdaiLOGICAL, &val);			stepengine.sdaiGetAggrByIterator (iterator, stepengine.sdaiLOGICAL, out val);
+//							sdaiGetAggrByIterator (iterator, sdaiLOGICAL, &val);			STEPEngine.sdaiGetAggrByIterator (iterator, STEPEngine.sdaiLOGICAL, out val);
 //
 //	sdaiENUM				const TCHAR* val;												string val;
-//							sdaiGetAggrByIterator (iterator, sdaiENUM, &val);				stepengine.sdaiGetAggrByIterator (iterator, stepengine.sdaiENUM, out val);
+//							sdaiGetAggrByIterator (iterator, sdaiENUM, &val);				STEPEngine.sdaiGetAggrByIterator (iterator, STEPEngine.sdaiENUM, out val);
 //
 //	sdaiBINARY				const TCHAR* val;												string val;
-//							sdaiGetAggrByIterator (iterator, sdaiBINARY, &val);				stepengine.sdaiGetAggrByIterator (iterator, stepengine.sdaiBINARY, out val);
+//							sdaiGetAggrByIterator (iterator, sdaiBINARY, &val);				STEPEngine.sdaiGetAggrByIterator (iterator, STEPEngine.sdaiBINARY, out val);
 //
 //	sdaiSTRING				const char* val;												string val;
-//							sdaiGetAggrByIterator (iterator, sdaiSTRING, &val);				stepengine.sdaiGetAggrByIterator (iterator, stepengine.sdaiSTRING, out val);
+//							sdaiGetAggrByIterator (iterator, sdaiSTRING, &val);				STEPEngine.sdaiGetAggrByIterator (iterator, STEPEngine.sdaiSTRING, out val);
 //
 //	sdaiUNICODE				const wchar_t* val;												string val;
-//							sdaiGetAggrByIterator (iterator, sdaiUNICODE, &val);			stepengine.sdaiGetAggrByIterator (iterator, stepengine.sdaiUNICODE, out val);
+//							sdaiGetAggrByIterator (iterator, sdaiUNICODE, &val);			STEPEngine.sdaiGetAggrByIterator (iterator, STEPEngine.sdaiUNICODE, out val);
 //
 //	sdaiEXPRESSSTRING		const char* val;												string val;
-//							sdaiGetAggrByIterator (iterator, sdaiEXPRESSSTRING, &val);		stepengine.sdaiGetAggrByIterator (iterator, stepengine.sdaiEXPRESSSTRING, out val);
+//							sdaiGetAggrByIterator (iterator, sdaiEXPRESSSTRING, &val);		STEPEngine.sdaiGetAggrByIterator (iterator, STEPEngine.sdaiEXPRESSSTRING, out val);
 //
 //	sdaiINSTANCE			SdaiInstance val;												int_t val;
-//							sdaiGetAggrByIterator (iterator, sdaiINSTANCE, &val);			stepengine.sdaiGetAggrByIterator (iterator, stepengine.sdaiINSTANCE, out val);
+//							sdaiGetAggrByIterator (iterator, sdaiINSTANCE, &val);			STEPEngine.sdaiGetAggrByIterator (iterator, STEPEngine.sdaiINSTANCE, out val);
 //
 //	sdaiAGGR				SdaiAggr aggr;													int_t aggr;
-//							sdaiGetAggrByIterator (iterator, sdaiAGGR, &aggr);				stepengine.sdaiGetAggrByIterator (iterator, stepengine.sdaiAGGR, out aggr);
+//							sdaiGetAggrByIterator (iterator, sdaiAGGR, &aggr);				STEPEngine.sdaiGetAggrByIterator (iterator, STEPEngine.sdaiAGGR, out aggr);
 //
-//	sdaiADB					SdaiADB adb = sdaiCreateEmptyADB();								int_t adb = 0;	//	it is important to initialize
-//							sdaiGetAggrByIterator (iterator, sdaiADB, adb);					stepengine.sdaiGetAggrByIterator (iterator, stepengine.sdaiADB, out adb);		
-//							sdaiDeleteADB (adb);
+//	sdaiADB					SdaiADB adb = sdaiCreateEmptyADB();								int_t adb = STEPEngine.sdaiCreateEmptyADB();
+//							sdaiGetAggrByIterator (iterator, sdaiADB, adb);					STEPEngine.sdaiGetAggrByIterator (iterator, STEPEngine.sdaiADB, adb);
+//							...																...
+//							sdaiDeleteADB (adb);	//	optional							STEPEngine.sdaiDeleteADB (adb);	//	optional
 //
-//							SdaiADB adb = nullptr;	//	it is important to initialize
-//							sdaiGetAggrByIterator (iterator, sdaiADB, &adb);
+//							SdaiADB adb = nullptr;											int_t adb = 0;	//	it is important to initialize
+//							sdaiGetAggrByIterator (iterator, sdaiADB, &adb);				STEPEngine.sdaiGetAggrByIterator (iterator, STEPEngine.sdaiADB, out adb);
+//							...																...
+//							sdaiDeleteADB (adb);	//	optional							STEPEngine.sdaiDeleteADB (adb);	//	optional
 //
-//	TCHAR is “char” or “wchar_t” depending on setStringUnicode.
+//	TCHAR is ï¿½charï¿½ or ï¿½wchar_tï¿½ depending on setStringUnicode.
 //	(Non-standard behavior) sdaiLOGICAL behaves differently from ISO 10303-24-2001: it expects char* while standard declares int_t.
-//	(Non-standard extension) sdiADB in C++ has an option to work without sdaiCreateEmptyADB and sdaiDeleteADB as shown in the table.
+//	(Non-standard extension) sdiADB has an option to work without sdaiCreateEmptyADB and sdaiDeleteADB as shown in the table (all open ADB's will be deleted on model close).
 //
 //
 //	Table 2 - valueType can be requested depending on actual model data.
 //
 //	valueType		Works for following values in the model
-//				 	  integer	   real		.T. or .F.	   .U.		other enum	  binary	  string	 instance	   list		 $ (empty)
-//	sdaiINTEGER			Yes			Yes *		 .			 .			 .			 .			 .			 .			 .			 .
-//	sdaiREAL			Yes			Yes			 .			 .			 .			 .			 .			 .			 .			 .
-//	sdaiNUMBER			Yes			Yes			 .			 .			 .			 .			 .			 .			 .			 .
-//	sdaiBOOLEAN			 .			 .			Yes			 .			 .			 .			 .			 .			 .			 .
-//	sdaiLOGICAL			 .			 .			Yes			Yes			 .			 .			 .			 .			 .			 .
-//	sdaiENUM			 .			 .			Yes			Yes			Yes			 .			 .			 .			 .			 .
-//	sdaiBINARY			 .			 .			 .			 .			 .			Yes			 .			 .			 .			 .
-//	sdaiSTRING			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .			 .			 .
-//	sdaiUNICODE			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .			 .			 .
-//	sdaiEXPRESSSTRING	Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .			 .			 .
-//	sdaiINSTANCE		 .			 .			 .			 .			 .			 .			 .			Yes			 .			 .
-//	sdaiAGGR			 .			 .			 .			 .			 .			 .			 .			 .			Yes			 .
-//	sdaiADB				Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .
-//	Note: sdaiGetAttr, stdaiGetAttrBN, engiGetElement will success with any model data, except non-set($)
-//		  (Non-standard extensions) sdaiGetADBValue: sdaiADB is allowed and will success when sdaiGetADBTypePath is not NULL, returning ABD value has type path element removed.
+//				 	  integer	   real		.T. or .F.	   .U.		other enum	  binary	  string	 instance	   list
+//	sdaiINTEGER			Yes			Yes *		 .			 .			 .			 .			 .			 .			 .
+//	sdaiREAL			Yes			Yes			 .			 .			 .			 .			 .			 .			 .
+//	sdaiNUMBER			Yes			Yes			 .			 .			 .			 .			 .			 .			 .
+//	sdaiBOOLEAN			 .			 .			Yes			 .			 .			 .			 .			 .			 .
+//	sdaiLOGICAL			 .			 .			Yes			Yes			 .			 .			 .			 .			 .
+//	sdaiENUM			 .			 .			Yes			Yes			Yes			 .			 .			 .			 .
+//	sdaiBINARY			 .			 .			 .			 .			 .			Yes			 .			 .			 .
+//	sdaiSTRING			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .			 .
+//	sdaiUNICODE			Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .			 .
+//	sdaiEXPRESSSTRING	Yes			Yes			Yes			Yes			Yes			Yes			Yes			 .			 .
+//	sdaiINSTANCE		 .			 .			 .			 .			 .			 .			 .			Yes			 .
+//	sdaiAGGR			 .			 .			 .			 .			 .			 .			 .			 .			Yes
+//	sdaiADB				Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes			Yes
+//
+//	(Non-standard extensions) sdaiGetADBValue: sdaiADB is allowed and will success when sdaiGetADBTypePath is not NULL, returning ABD value has type path element removed.
 //
 void						DECL * STDC	sdaiGetAggrByIterator(
 												SdaiIterator			iterator,
@@ -7836,7 +8154,7 @@ static	inline	SdaiInstance	sdaiGetAggrByIterator(
 #endif
 
 //
-//		sdaiPutAggrByIterator                                   (https://rdf.bg/stepdoc/CP64/sdaiPutAggrByIterator.html)
+//		sdaiPutAggrByIterator                                   (https://rdf.bg/stepdoc/index.html?topic=sdaiPutAggrByIterator&lang=CP64)
 //				SdaiIterator			iterator							IN
 //				SdaiPrimitiveType		valueType							IN
 //				const void				* value								IN
@@ -7849,53 +8167,54 @@ static	inline	SdaiInstance	sdaiGetAggrByIterator(
 //		  requested valueType is matching with the value argument, a mismatch will lead to unpredictable results.
 //
 //
-//	Table 1 – Required value buffer depending on valueType (on the example of sdaiPutAggrByIterator but valid for all put-functions)
+//	Table 1 ï¿½ Required value buffer depending on valueType (on the example of sdaiPutAggrByIterator but valid for all put-functions)
 //
 //	valueType				C/C++														C#
 //
 //	sdaiINTEGER				int_t val = 123;											int_t val = 123;
-//							sdaiPutAggrByIterator (iterator, sdaiINTEGER, &val);		stepengine.sdaiPutAggrByIterator (iterator, stepengine.sdaiINTEGER, ref val);
+//							sdaiPutAggrByIterator (iterator, sdaiINTEGER, &val);		STEPEngine.sdaiPutAggrByIterator (iterator, STEPEngine.sdaiINTEGER, ref val);
 //
 //	sdaiREAL or sdaiNUMBER	double val = 123.456;										double val = 123.456;
-//							sdaiPutAggrByIterator (iterator, sdaiREAL, &val);			stepengine.sdaiPutAggrByIterator (iterator, stepengine.sdaiREAL, ref val);
+//							sdaiPutAggrByIterator (iterator, sdaiREAL, &val);			STEPEngine.sdaiPutAggrByIterator (iterator, STEPEngine.sdaiREAL, ref val);
 //
 //	sdaiBOOLEAN				SdaiBoolean val = sdaiTRUE;									bool val = true;
-//							sdaiPutAggrByIterator (iterator, sdaiBOOLEAN, &val);		stepengine.sdaiPutAggrByIterator (iterator, stepengine.sdaiBOOLEAN, ref val);
+//							sdaiPutAggrByIterator (iterator, sdaiBOOLEAN, &val);		STEPEngine.sdaiPutAggrByIterator (iterator, STEPEngine.sdaiBOOLEAN, ref val);
 //
 //	sdaiLOGICAL				const TCHAR* val = "U";										string val = "U";
-//							sdaiPutAggrByIterator (iterator, sdaiLOGICAL, val);			stepengine.sdaiPutAggrByIterator (iterator, stepengine.sdaiLOGICAL, val);
+//							sdaiPutAggrByIterator (iterator, sdaiLOGICAL, val);			STEPEngine.sdaiPutAggrByIterator (iterator, STEPEngine.sdaiLOGICAL, val);
 //
 //	sdaiENUM				const TCHAR* val = "NOTDEFINED";							string val = "NOTDEFINED";
-//							sdaiPutAggrByIterator (iterator, sdaiENUM, val);			stepengine.sdaiPutAggrByIterator (iterator, stepengine.sdaiENUM, val);
+//							sdaiPutAggrByIterator (iterator, sdaiENUM, val);			STEPEngine.sdaiPutAggrByIterator (iterator, STEPEngine.sdaiENUM, val);
 //
 //	sdaiBINARY				const TCHAR* val = "0123456ABC";							string val = "0123456ABC";
-//							sdaiPutAggrByIterator (iterator, sdaiBINARY, val);			stepengine.sdaiPutAggrByIterator (iterator, stepengine.sdaiBINARY, val);
+//							sdaiPutAggrByIterator (iterator, sdaiBINARY, val);			STEPEngine.sdaiPutAggrByIterator (iterator, STEPEngine.sdaiBINARY, val);
 //
 //	sdaiSTRING				const char* val = "My Simple String";						string val = "My Simple String";
-//							sdaiPutAggrByIterator (iterator, sdaiSTRING, val);			stepengine.sdaiPutAggrByIterator (iterator, stepengine.sdaiSTRING, val);
+//							sdaiPutAggrByIterator (iterator, sdaiSTRING, val);			STEPEngine.sdaiPutAggrByIterator (iterator, STEPEngine.sdaiSTRING, val);
 //
 //	sdaiUNICODE				const wchar_t* val = L"Any Unicode String";					string val = "Any Unicode String";
-//							sdaiPutAggrByIterator (iterator, sdaiUNICODE, val);			stepengine.sdaiPutAggrByIterator (iterator, stepengine.sdaiUNICODE, val);
+//							sdaiPutAggrByIterator (iterator, sdaiUNICODE, val);			STEPEngine.sdaiPutAggrByIterator (iterator, STEPEngine.sdaiUNICODE, val);
 //
 //	sdaiEXPRESSSTRING		const char* val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";	string val = "EXPRESS format, i.e. \\X2\\00FC\\X0\\";
-//							sdaiPutAggrByIterator (iterator, sdaiEXPRESSSTRING, val);	stepengine.sdaiPutAggrByIterator (iterator, stepengine.sdaiEXPRESSSTRING, val);
+//							sdaiPutAggrByIterator (iterator, sdaiEXPRESSSTRING, val);	STEPEngine.sdaiPutAggrByIterator (iterator, STEPEngine.sdaiEXPRESSSTRING, val);
 //
-//	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "PRODUCT");	int_t val = stepengine.sdaiCreateInstanceBN (model, "PRODUCT");
-//							sdaiPutAggrByIterator (iterator, sdaiINSTANCE, val);		stepengine.sdaiPutAggrByIterator (iterator, stepengine.sdaiINSTANCE, val);
+//	sdaiINSTANCE			SdaiInstance val = sdaiCreateInstanceBN (model, "IFCSITE");	int_t val = STEPEngine.sdaiCreateInstanceBN (model, "IFCSITE");
+//							sdaiPutAggrByIterator (iterator, sdaiINSTANCE, val);		STEPEngine.sdaiPutAggrByIterator (iterator, STEPEngine.sdaiINSTANCE, val);
 //
 //	sdaiAGGR				SdaiAggr val = sdaiCreateAggr (inst, 0);					int_t val = sdaiCreateAggr (inst, 0);
-//							sdaiPutAttr (val, sdaiINSTANCE, inst);						stepengine.sdaiPutAttr (val, stepengine.sdaiINSTANCE, inst);
-//							sdaiPutAggrByIterator (iterator, sdaiAGGR, val);			stepengine.sdaiPutAggrByIterator (iterator, stepengine.sdaiAGGR, val);
+//							sdaiPutAttr (val, sdaiINSTANCE, inst);						STEPEngine.sdaiPutAttr (val, STEPEngine.sdaiINSTANCE, inst);
+//							sdaiPutAggrByIterator (iterator, sdaiAGGR, val);			STEPEngine.sdaiPutAggrByIterator (iterator, STEPEngine.sdaiAGGR, val);
 //
 //	sdaiADB					int_t integerValue = 123;									int_t integerValue = 123;	
-//							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);	int_t val = ifcengine.sdaiCreateADB (stepengine.sdaiINTEGER, ref integerValue);
-//							sdaiPutADBTypePath (val, 1, "INTEGER");						stepengine.sdaiPutADBTypePath (val, 1, "INTEGER");
-//							sdaiPutAggrByIterator (iterator, sdaiADB, val);				stepengine.sdaiPutAggrByIterator (iterator, stepengine.sdaiADB, val);	
-//							sdaiDeleteADB (val);										stepengine.sdaiDeleteADB (val);
+//							SdaiADB val = sdaiCreateADB (sdaiINTEGER, &integerValue);	int_t val = STEPEngine.sdaiCreateADB (STEPEngine.sdaiINTEGER, ref integerValue);
+//							sdaiPutADBTypePath (val, 1, "IFCINTEGER");					STEPEngine.sdaiPutADBTypePath (val, 1, "IFCINTEGER");
+//							sdaiPutAggrByIterator (iterator, sdaiADB, val);				STEPEngine.sdaiPutAggrByIterator (iterator, STEPEngine.sdaiADB, val);	
+//							...															...
+//							sdaiDeleteADB (val);	//	optional						STEPEngine.sdaiDeleteADB (val);	//	optional
 //
-//	TCHAR is “char” or “wchar_t” depending on setStringUnicode.
+//	TCHAR is ï¿½charï¿½ or ï¿½wchar_tï¿½ depending on setStringUnicode.
 //	(Non-standard behavior) sdaiLOGICAL behaves differently from ISO 10303-24-2001: it expects char* while standard declares int_t.
-//	(Non-standard extension) sdiADB in C++ has an option to work without sdaiCreateEmptyADB and sdaiDeleteADB as shown in the table.
+//	(Non-standard extension) sdiADB has an option to work without sdaiDeleteADB as shown in the table (all open ADB's will be deleted on model close).
 //
 //
 //	Table 2 - valueType can be requested depending on actual model data.
@@ -7961,7 +8280,7 @@ static	inline	void	sdaiPutAggrByIterator(
 #endif
 
 //
-//		internalSetLink                                         (https://rdf.bg/stepdoc/CP64/internalSetLink.html)
+//		internalSetLink                                         (https://rdf.bg/stepdoc/index.html?topic=internalSetLink&lang=CP64)
 //				SdaiInstance			instance							IN
 //				SdaiString				attributeName						IN
 //				int_t					linked_id							IN
@@ -8000,7 +8319,7 @@ static	inline	void	internalSetLink(
 #endif
 
 //
-//		internalAddAggrLink                                     (https://rdf.bg/stepdoc/CP64/internalAddAggrLink.html)
+//		internalAddAggrLink                                     (https://rdf.bg/stepdoc/index.html?topic=internalAddAggrLink&lang=CP64)
 //				const SdaiAggr			aggregate							IN
 //				int_t					linked_id							IN
 //
@@ -8014,7 +8333,7 @@ void						DECL STDC	internalAddAggrLink(
 											);
 
 //
-//		engiGetNotReferedAggr                                   (https://rdf.bg/stepdoc/CP64/engiGetNotReferedAggr.html)
+//		engiGetNotReferedAggr                                   (https://rdf.bg/stepdoc/index.html?topic=engiGetNotReferedAggr&lang=CP64)
 //				SdaiModel				model								IN
 //				int_t					* value								IN / OUT
 //
@@ -8028,7 +8347,7 @@ void						DECL STDC	engiGetNotReferedAggr(
 											);
 
 //
-//		engiGetAttributeAggr                                    (https://rdf.bg/stepdoc/CP64/engiGetAttributeAggr.html)
+//		engiGetAttributeAggr                                    (https://rdf.bg/stepdoc/index.html?topic=engiGetAttributeAggr&lang=CP64)
 //				SdaiInstance			instance							IN
 //				int_t					* value								IN / OUT
 //
@@ -8042,7 +8361,7 @@ void						DECL STDC	engiGetAttributeAggr(
 											);
 
 //
-//		sdaiErrorQuery                                          (https://rdf.bg/stepdoc/CP64/sdaiErrorQuery.html)
+//		sdaiErrorQuery                                          (https://rdf.bg/stepdoc/index.html?topic=sdaiErrorQuery&lang=CP64)
 //				int_t					returns								OUT
 //
 //	...
@@ -8055,7 +8374,7 @@ int_t						DECL STDC	sdaiErrorQuery(
 //
 
 //
-//		InitializeMultiThreading                                (https://rdf.bg/stepdoc/CP64/InitializeMultiThreading.html)
+//		InitializeMultiThreading                                (https://rdf.bg/stepdoc/index.html?topic=InitializeMultiThreading&lang=CP64)
 //				SdaiModel				model								IN
 //				int_t					threadCount							IN
 //
@@ -8068,8 +8387,27 @@ int_t						DECL STDC	InitializeMultiThreading(
 												int_t					threadCount
 											);
 
+#ifdef __cplusplus
+	}
+//{{ Begin C++ polymorphic versions
+
 //
-//		CreateOwlModelMultiThreadingWrapper                     (https://rdf.bg/stepdoc/CP64/CreateOwlModelMultiThreadingWrapper.html)
+//
+static	inline	int_t	InitializeMultiThreading(
+							)
+{
+	return	InitializeMultiThreading(
+					0,									//	model
+					0									//	threadCount
+				);
+}
+
+//}} End C++ polymorphic versions
+	extern "C" {
+#endif
+
+//
+//		CreateOwlModelMultiThreadingWrapper                     (https://rdf.bg/stepdoc/index.html?topic=CreateOwlModelMultiThreadingWrapper&lang=CP64)
 //				SdaiModel				model								IN
 //				OwlModel				owlModel							IN
 //				int_t					threadIndex							IN
@@ -8107,7 +8445,7 @@ static	inline	MultiThreadOwlModelWrapper	CreateOwlModelMultiThreadingWrapper(
 #endif
 
 //
-//		owlGetModel                                             (https://rdf.bg/stepdoc/CP64/owlGetModel.html)
+//		owlGetModel                                             (https://rdf.bg/stepdoc/index.html?topic=owlGetModel&lang=CP64)
 //				SdaiModel				model								IN
 //				OwlModel				* owlModel							IN / OUT
 //
@@ -8149,7 +8487,7 @@ static	inline	OwlModel	owlGetModel(
 #endif
 
 //
-//		owlConnectModel                                         (https://rdf.bg/stepdoc/CP64/owlConnectModel.html)
+//		owlConnectModel                                         (https://rdf.bg/stepdoc/index.html?topic=owlConnectModel&lang=CP64)
 //				SdaiModel				model								IN
 //				OwlModel				owlModel							IN
 //
@@ -8166,7 +8504,7 @@ bool						DECL STDC	owlConnectModel(
 											);
 
 //
-//		owlGetInstance                                          (https://rdf.bg/stepdoc/CP64/owlGetInstance.html)
+//		owlGetInstance                                          (https://rdf.bg/stepdoc/index.html?topic=owlGetInstance&lang=CP64)
 //				SdaiModel				model								IN
 //				SdaiInstance			instance							IN
 //				OwlInstance				* owlInstance						IN / OUT
@@ -8186,7 +8524,7 @@ void						DECL STDC	owlGetInstance(
 											);
 
 //
-//		owlMaterialInstance                                     (https://rdf.bg/stepdoc/CP64/owlMaterialInstance.html)
+//		owlMaterialInstance                                     (https://rdf.bg/stepdoc/index.html?topic=owlMaterialInstance&lang=CP64)
 //				SdaiInstance			instanceBase						IN
 //				SdaiInstance			instanceContext						IN
 //				OwlInstance				* owlInstance						IN / OUT
@@ -8202,7 +8540,7 @@ void						DECL STDC	owlMaterialInstance(
 											);
 
 //
-//		owlBuildInstance                                        (https://rdf.bg/stepdoc/CP64/owlBuildInstance.html)
+//		owlBuildInstance                                        (https://rdf.bg/stepdoc/index.html?topic=owlBuildInstance&lang=CP64)
 //				SdaiModel				model								IN
 //				SdaiInstance			instance							IN
 //				OwlInstance				* owlInstance						IN / OUT
@@ -8223,7 +8561,7 @@ void						DECL STDC	owlBuildInstance(
 											);
 
 //
-//		owlBuildInstanceMT                                      (https://rdf.bg/stepdoc/CP64/owlBuildInstanceMT.html)
+//		owlBuildInstanceMT                                      (https://rdf.bg/stepdoc/index.html?topic=owlBuildInstanceMT&lang=CP64)
 //				SdaiInstance			instance							IN
 //				SdaiModel				model								IN
 //
@@ -8262,7 +8600,7 @@ static	inline	OwlInstance	owlBuildInstanceMT(
 #endif
 
 //
-//		owlBuildInstanceInContext                               (https://rdf.bg/stepdoc/CP64/owlBuildInstanceInContext.html)
+//		owlBuildInstanceInContext                               (https://rdf.bg/stepdoc/index.html?topic=owlBuildInstanceInContext&lang=CP64)
 //				SdaiInstance			instanceBase						IN
 //				SdaiInstance			instanceContext						IN
 //				OwlInstance				* owlInstance						IN / OUT
@@ -8283,7 +8621,7 @@ void						DECL STDC	owlBuildInstanceInContext(
 											);
 
 //
-//		owlBuildInstanceInContextMT                             (https://rdf.bg/stepdoc/CP64/owlBuildInstanceInContextMT.html)
+//		owlBuildInstanceInContextMT                             (https://rdf.bg/stepdoc/index.html?topic=owlBuildInstanceInContextMT&lang=CP64)
 //				SdaiInstance			instanceBase						IN
 //				SdaiInstance			instanceContext						IN
 //				SdaiModel				model								IN
@@ -8326,7 +8664,7 @@ static	inline	OwlInstance	owlBuildInstanceInContextMT(
 #endif
 
 //
-//		engiInstanceUsesSegmentation                            (https://rdf.bg/stepdoc/CP64/engiInstanceUsesSegmentation.html)
+//		engiInstanceUsesSegmentation                            (https://rdf.bg/stepdoc/index.html?topic=engiInstanceUsesSegmentation&lang=CP64)
 //				SdaiInstance			instance							IN
 //
 //				bool					returns								OUT
@@ -8338,7 +8676,7 @@ bool						DECL STDC	engiInstanceUsesSegmentation(
 											);
 
 //
-//		owlBuildInstances                                       (https://rdf.bg/stepdoc/CP64/owlBuildInstances.html)
+//		owlBuildInstances                                       (https://rdf.bg/stepdoc/index.html?topic=owlBuildInstances&lang=CP64)
 //				SdaiModel				model								IN
 //				SdaiInstance			instance							IN
 //				OwlInstance				* owlInstanceComplete				IN / OUT
@@ -8358,7 +8696,7 @@ void						DECL STDC	owlBuildInstances(
 											);
 
 //
-//		owlGetMappedItem                                        (https://rdf.bg/stepdoc/CP64/owlGetMappedItem.html)
+//		owlGetMappedItem                                        (https://rdf.bg/stepdoc/index.html?topic=owlGetMappedItem&lang=CP64)
 //				SdaiModel				model								IN
 //				SdaiInstance			instance							IN
 //				OwlInstance				* owlInstance						IN / OUT
@@ -8376,7 +8714,7 @@ void						DECL STDC	owlGetMappedItem(
 											);
 
 //
-//		getInstanceDerivedPropertiesInModelling                 (https://rdf.bg/stepdoc/CP64/getInstanceDerivedPropertiesInModelling.html)
+//		getInstanceDerivedPropertiesInModelling                 (https://rdf.bg/stepdoc/index.html?topic=getInstanceDerivedPropertiesInModelling&lang=CP64)
 //				SdaiModel				model								IN
 //				SdaiInstance			instance							IN
 //				double					* height							IN / OUT
@@ -8396,7 +8734,7 @@ int_t						DECL STDC	getInstanceDerivedPropertiesInModelling(
 											);
 
 //
-//		getInstanceDerivedBoundingBox                           (https://rdf.bg/stepdoc/CP64/getInstanceDerivedBoundingBox.html)
+//		getInstanceDerivedBoundingBox                           (https://rdf.bg/stepdoc/index.html?topic=getInstanceDerivedBoundingBox&lang=CP64)
 //				SdaiModel				model								IN
 //				SdaiInstance			instance							IN
 //				double					* Ox								IN / OUT
@@ -8422,7 +8760,7 @@ int_t						DECL STDC	getInstanceDerivedBoundingBox(
 											);
 
 //
-//		getInstanceTransformationMatrix                         (https://rdf.bg/stepdoc/CP64/getInstanceTransformationMatrix.html)
+//		getInstanceTransformationMatrix                         (https://rdf.bg/stepdoc/index.html?topic=getInstanceTransformationMatrix&lang=CP64)
 //				SdaiModel				model								IN
 //				SdaiInstance			instance							IN
 //				double					* _11								IN / OUT
@@ -8468,7 +8806,7 @@ int_t						DECL STDC	getInstanceTransformationMatrix(
 											);
 
 //
-//		getInstanceDerivedTransformationMatrix                  (https://rdf.bg/stepdoc/CP64/getInstanceDerivedTransformationMatrix.html)
+//		getInstanceDerivedTransformationMatrix                  (https://rdf.bg/stepdoc/index.html?topic=getInstanceDerivedTransformationMatrix&lang=CP64)
 //				SdaiModel				model								IN
 //				SdaiInstance			instance							IN
 //				double					* _11								IN / OUT
@@ -8514,7 +8852,7 @@ int_t						DECL STDC	getInstanceDerivedTransformationMatrix(
 											);
 
 //
-//		internalGetBoundingBox                                  (https://rdf.bg/stepdoc/CP64/internalGetBoundingBox.html)
+//		internalGetBoundingBox                                  (https://rdf.bg/stepdoc/index.html?topic=internalGetBoundingBox&lang=CP64)
 //				SdaiModel				model								IN
 //				SdaiInstance			instance							IN
 //
@@ -8528,7 +8866,7 @@ void						DECL * STDC	internalGetBoundingBox(
 											);
 
 //
-//		internalGetCenter                                       (https://rdf.bg/stepdoc/CP64/internalGetCenter.html)
+//		internalGetCenter                                       (https://rdf.bg/stepdoc/index.html?topic=internalGetCenter&lang=CP64)
 //				SdaiModel				model								IN
 //				SdaiInstance			instance							IN
 //
@@ -8542,7 +8880,7 @@ void						DECL * STDC	internalGetCenter(
 											);
 
 //
-//		getRootAxis2Placement                                   (https://rdf.bg/stepdoc/CP64/getRootAxis2Placement.html)
+//		getRootAxis2Placement                                   (https://rdf.bg/stepdoc/index.html?topic=getRootAxis2Placement&lang=CP64)
 //				SdaiModel				model								IN
 //				bool					exclusiveIfHasGeometry				IN
 //
@@ -8556,7 +8894,7 @@ int_t						DECL STDC	getRootAxis2Placement(
 											);
 
 //
-//		getGlobalPlacement                                      (https://rdf.bg/stepdoc/CP64/getGlobalPlacement.html)
+//		getGlobalPlacement                                      (https://rdf.bg/stepdoc/index.html?topic=getGlobalPlacement&lang=CP64)
 //				SdaiModel				model								IN
 //				double					* origin							IN / OUT
 //
@@ -8572,7 +8910,7 @@ SdaiInstance				DECL STDC	getGlobalPlacement(
 											);
 
 //
-//		setGlobalPlacement                                      (https://rdf.bg/stepdoc/CP64/setGlobalPlacement.html)
+//		setGlobalPlacement                                      (https://rdf.bg/stepdoc/index.html?topic=setGlobalPlacement&lang=CP64)
 //				SdaiModel				model								IN
 //				const double			* origin							IN
 //				bool					includeRotation						IN
@@ -8589,7 +8927,7 @@ SdaiInstance				DECL STDC	setGlobalPlacement(
 											);
 
 //
-//		getTimeStamp                                            (https://rdf.bg/stepdoc/CP64/getTimeStamp.html)
+//		getTimeStamp                                            (https://rdf.bg/stepdoc/index.html?topic=getTimeStamp&lang=CP64)
 //				SdaiModel				model								IN
 //
 //				int_t					returns								OUT
@@ -8601,7 +8939,7 @@ int_t						DECL STDC	getTimeStamp(
 											);
 
 //
-//		setInstanceReference                                    (https://rdf.bg/stepdoc/CP64/setInstanceReference.html)
+//		setInstanceReference                                    (https://rdf.bg/stepdoc/index.html?topic=setInstanceReference&lang=CP64)
 //				SdaiInstance			instance							IN
 //				int_t					value								IN
 //
@@ -8615,7 +8953,7 @@ int_t						DECL STDC	setInstanceReference(
 											);
 
 //
-//		getInstanceReference                                    (https://rdf.bg/stepdoc/CP64/getInstanceReference.html)
+//		getInstanceReference                                    (https://rdf.bg/stepdoc/index.html?topic=getInstanceReference&lang=CP64)
 //				SdaiInstance			instance							IN
 //
 //				int_t					returns								OUT
@@ -8627,7 +8965,7 @@ int_t						DECL STDC	getInstanceReference(
 											);
 
 //
-//		inferenceInstance                                       (https://rdf.bg/stepdoc/CP64/inferenceInstance.html)
+//		inferenceInstance                                       (https://rdf.bg/stepdoc/index.html?topic=inferenceInstance&lang=CP64)
 //				SdaiInstance			instance							IN
 //
 //				SdaiInstance			returns								OUT
@@ -8647,7 +8985,7 @@ SdaiInstance				DECL STDC	inferenceInstance(
 											);
 
 //
-//		sdaiValidateSchemaInstance                              (https://rdf.bg/stepdoc/CP64/sdaiValidateSchemaInstance.html)
+//		sdaiValidateSchemaInstance                              (https://rdf.bg/stepdoc/index.html?topic=sdaiValidateSchemaInstance&lang=CP64)
 //				SdaiInstance			instance							IN
 //
 //				int_t					returns								OUT
@@ -8663,17 +9001,17 @@ int_t						DECL STDC	sdaiValidateSchemaInstance(
 //
 
 //
-//		engiGetAggrUnknownElement                               (https://rdf.bg/stepdoc/CP64/engiGetAggrUnknownElement.html)
+//		engiGetAggrUnknownElement                               (https://rdf.bg/stepdoc/index.html?topic=engiGetAggrUnknownElement&lang=CP64)
 //				const SdaiAggr			aggregate							IN
 //				int_t					elementIndex						IN
 //				SdaiPrimitiveType		* valueType							IN / OUT
 //				void					* value								IN / OUT
 //
-//				void					returns
+//				void					* returns							OUT
 //
 //	This call is deprecated, please use engiGetAggrType, the index is irrelevant.
 //
-void						DECL STDC	engiGetAggrUnknownElement(
+void						DECL * STDC	engiGetAggrUnknownElement(
 												const SdaiAggr			aggregate,
 												int_t					elementIndex,
 												SdaiPrimitiveType		* valueType,
@@ -8681,7 +9019,7 @@ void						DECL STDC	engiGetAggrUnknownElement(
 											);
 
 //
-//		engiGetEntityAttributeByIndex                           (https://rdf.bg/stepdoc/CP64/engiGetEntityAttributeByIndex.html)
+//		engiGetEntityAttributeByIndex                           (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityAttributeByIndex&lang=CP64)
 //				SdaiEntity				entity								IN
 //				SdaiAggrIndex			index								IN
 //				bool					countedWithParents					IN
@@ -8701,7 +9039,7 @@ SdaiAttr					DECL STDC	engiGetEntityAttributeByIndex(
 											);
 
 //
-//		iterateOverProperties                                   (https://rdf.bg/stepdoc/CP64/iterateOverProperties.html)
+//		iterateOverProperties                                   (https://rdf.bg/stepdoc/index.html?topic=iterateOverProperties&lang=CP64)
 //				SdaiEntity				entity								IN
 //				SdaiInteger				index								IN
 //
@@ -8718,7 +9056,7 @@ int_t						DECL STDC	iterateOverProperties(
 											);
 
 //
-//		engiGetEntityAttributeIndex                             (https://rdf.bg/stepdoc/CP64/engiGetEntityAttributeIndex.html)
+//		engiGetEntityAttributeIndex                             (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityAttributeIndex&lang=CP64)
 //				SdaiEntity				entity								IN
 //				SdaiString				attributeName						IN
 //
@@ -8753,7 +9091,7 @@ static	inline	int_t	engiGetEntityAttributeIndex(
 #endif
 
 //
-//		engiGetEntityAttributeIndexEx                           (https://rdf.bg/stepdoc/CP64/engiGetEntityAttributeIndexEx.html)
+//		engiGetEntityAttributeIndexEx                           (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityAttributeIndexEx&lang=CP64)
 //				SdaiEntity				entity								IN
 //				SdaiString				attributeName						IN
 //				bool					countedWithParents					IN
@@ -8796,7 +9134,7 @@ static	inline	int_t	engiGetEntityAttributeIndexEx(
 #endif
 
 //
-//		engiGetEntityArgumentName                               (https://rdf.bg/stepdoc/CP64/engiGetEntityArgumentName.html)
+//		engiGetEntityArgumentName                               (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityArgumentName&lang=CP64)
 //				SdaiEntity				entity								IN
 //				SdaiInteger				index								IN
 //				SdaiPrimitiveType		valueType							IN
@@ -8850,12 +9188,26 @@ static	inline	SdaiString	engiGetEntityArgumentName(
 				);
 }
 
+//
+//
+static	inline	SdaiString	engiGetEntityArgumentName(
+									SdaiEntity				entity,
+									SdaiInteger				index
+								)
+{
+	return	engiGetEntityArgumentName(
+					entity,
+					index,
+					sdaiSTRING							//	valueType
+				);
+}
+
 //}} End C++ polymorphic versions
 	extern "C" {
 #endif
 
 //
-//		engiGetEntityArgumentType                               (https://rdf.bg/stepdoc/CP64/engiGetEntityArgumentType.html)
+//		engiGetEntityArgumentType                               (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityArgumentType&lang=CP64)
 //				SdaiEntity				entity								IN
 //				SdaiInteger				index								IN
 //				SdaiPrimitiveType		* attributeType						IN / OUT
@@ -8871,7 +9223,7 @@ void						DECL STDC	engiGetEntityArgumentType(
 											);
 
 //
-//		engiGetAttrOptional                                     (https://rdf.bg/stepdoc/CP64/engiGetAttrOptional.html)
+//		engiGetAttrOptional                                     (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrOptional&lang=CP64)
 //				const SdaiAttr			attribute							IN
 //
 //				int_t					returns								OUT
@@ -8883,7 +9235,7 @@ int_t						DECL STDC	engiGetAttrOptional(
 											);
 
 //
-//		engiGetAttrOptionalBN                                   (https://rdf.bg/stepdoc/CP64/engiGetAttrOptionalBN.html)
+//		engiGetAttrOptionalBN                                   (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrOptionalBN&lang=CP64)
 //				SdaiEntity				entity								IN
 //				SdaiString				attributeName						IN
 //
@@ -8926,7 +9278,7 @@ static	inline	int_t	engiGetAttrOptionalBN(
 #endif
 
 //
-//		engiGetAttrInverse                                      (https://rdf.bg/stepdoc/CP64/engiGetAttrInverse.html)
+//		engiGetAttrInverse                                      (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrInverse&lang=CP64)
 //				const SdaiAttr			attribute							IN
 //
 //				int_t					returns								OUT
@@ -8938,7 +9290,7 @@ int_t						DECL STDC	engiGetAttrInverse(
 											);
 
 //
-//		engiGetAttrInverseBN                                    (https://rdf.bg/stepdoc/CP64/engiGetAttrInverseBN.html)
+//		engiGetAttrInverseBN                                    (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrInverseBN&lang=CP64)
 //				SdaiEntity				entity								IN
 //				SdaiString				attributeName						IN
 //
@@ -8981,7 +9333,7 @@ static	inline	int_t	engiGetAttrInverseBN(
 #endif
 
 //
-//		engiAttrIsInverse                                       (https://rdf.bg/stepdoc/CP64/engiAttrIsInverse.html)
+//		engiAttrIsInverse                                       (https://rdf.bg/stepdoc/index.html?topic=engiAttrIsInverse&lang=CP64)
 //				const SdaiAttr			attribute							IN
 //
 //				int_t					returns								OUT
@@ -8993,7 +9345,7 @@ int_t						DECL STDC	engiAttrIsInverse(
 											);
 
 //
-//		engiGetAttrDomain                                       (https://rdf.bg/stepdoc/CP64/engiGetAttrDomain.html)
+//		engiGetAttrDomain                                       (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrDomain&lang=CP64)
 //				const SdaiAttr			attribute							IN
 //				SdaiString				* domainName						IN / OUT
 //
@@ -9040,7 +9392,7 @@ static	inline	SdaiString	engiGetAttrDomain(
 #endif
 
 //
-//		engiGetAttrDomainBN                                     (https://rdf.bg/stepdoc/CP64/engiGetAttrDomainBN.html)
+//		engiGetAttrDomainBN                                     (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrDomainBN&lang=CP64)
 //				SdaiEntity				entity								IN
 //				SdaiString				attributeName						IN
 //				SdaiString				* domainName						IN / OUT
@@ -9115,7 +9467,7 @@ static	inline	SdaiString	engiGetAttrDomainBN(
 #endif
 
 //
-//		engiGetEntityIsAbstract                                 (https://rdf.bg/stepdoc/CP64/engiGetEntityIsAbstract.html)
+//		engiGetEntityIsAbstract                                 (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityIsAbstract&lang=CP64)
 //				SdaiEntity				entity								IN
 //
 //				int_t					returns								OUT
@@ -9127,7 +9479,7 @@ int_t						DECL STDC	engiGetEntityIsAbstract(
 											);
 
 //
-//		engiGetEntityIsAbstractBN                               (https://rdf.bg/stepdoc/CP64/engiGetEntityIsAbstractBN.html)
+//		engiGetEntityIsAbstractBN                               (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityIsAbstractBN&lang=CP64)
 //				SdaiModel				model								IN
 //				SdaiString				entityName							IN
 //
@@ -9170,7 +9522,7 @@ static	inline	int_t	engiGetEntityIsAbstractBN(
 #endif
 
 //
-//		engiGetAttributeTraits                                  (https://rdf.bg/stepdoc/CP64/engiGetAttributeTraits.html)
+//		engiGetAttributeTraits                                  (https://rdf.bg/stepdoc/index.html?topic=engiGetAttributeTraits&lang=CP64)
 //				const SdaiAttr			attribute							IN
 //				const char				** name								IN / OUT
 //				SdaiEntity				* definingEntity					IN / OUT
@@ -9233,7 +9585,7 @@ static	inline	void	engiGetAttributeTraits(
 #endif
 
 //
-//		engiGetEntityNoArguments                                (https://rdf.bg/stepdoc/CP64/engiGetEntityNoArguments.html)
+//		engiGetEntityNoArguments                                (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityNoArguments&lang=CP64)
 //				SdaiEntity				entity								IN
 //
 //				int_t					returns								OUT
@@ -9245,7 +9597,7 @@ int_t						DECL STDC	engiGetEntityNoArguments(
 											);
 
 //
-//		engiGetArgumentType                                     (https://rdf.bg/stepdoc/CP64/engiGetArgumentType.html)
+//		engiGetArgumentType                                     (https://rdf.bg/stepdoc/index.html?topic=engiGetArgumentType&lang=CP64)
 //				const SdaiAttr			attribute							IN
 //
 //				SdaiPrimitiveType		returns								OUT
@@ -9257,7 +9609,7 @@ SdaiPrimitiveType			DECL STDC	engiGetArgumentType(
 											);
 
 //
-//		engiGetAttributeType                                    (https://rdf.bg/stepdoc/CP64/engiGetAttributeType.html)
+//		engiGetAttributeType                                    (https://rdf.bg/stepdoc/index.html?topic=engiGetAttributeType&lang=CP64)
 //				const SdaiAttr			attribute							IN
 //
 //				SdaiPrimitiveType		returns								OUT
@@ -9269,7 +9621,7 @@ SdaiPrimitiveType			DECL STDC	engiGetAttributeType(
 											);
 
 //
-//		engiGetEntityArgumentIndex                              (https://rdf.bg/stepdoc/CP64/engiGetEntityArgumentIndex.html)
+//		engiGetEntityArgumentIndex                              (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityArgumentIndex&lang=CP64)
 //				SdaiEntity				entity								IN
 //				SdaiString				argumentName						IN
 //
@@ -9304,7 +9656,7 @@ static	inline	int_t	engiGetEntityArgumentIndex(
 #endif
 
 //
-//		engiGetAggrElement                                      (https://rdf.bg/stepdoc/CP64/engiGetAggrElement.html)
+//		engiGetAggrElement                                      (https://rdf.bg/stepdoc/index.html?topic=engiGetAggrElement&lang=CP64)
 //				const SdaiAggr			aggregate							IN
 //				SdaiInteger				index								IN
 //				SdaiPrimitiveType		valueType							IN
@@ -9322,7 +9674,7 @@ void						DECL * STDC	engiGetAggrElement(
 											);
 
 //
-//		engiGetEntityArgument                                   (https://rdf.bg/stepdoc/CP64/engiGetEntityArgument.html)
+//		engiGetEntityArgument                                   (https://rdf.bg/stepdoc/index.html?topic=engiGetEntityArgument&lang=CP64)
 //				SdaiEntity				entity								IN
 //				SdaiString				argumentName						IN
 //
@@ -9357,7 +9709,7 @@ static	inline	SdaiAttr	engiGetEntityArgument(
 #endif
 
 //
-//		sdaiGetADBTypePathx                                     (https://rdf.bg/stepdoc/CP64/sdaiGetADBTypePathx.html)
+//		sdaiGetADBTypePathx                                     (https://rdf.bg/stepdoc/index.html?topic=sdaiGetADBTypePathx&lang=CP64)
 //				const SdaiADB			ADB									IN
 //				int_t					typeNameNumber						IN
 //				SdaiString				* path								IN / OUT
@@ -9410,7 +9762,7 @@ static	inline	SdaiString	sdaiGetADBTypePathx(
 #endif
 
 //
-//		xxxxOpenModelByStream                                   (https://rdf.bg/stepdoc/CP64/xxxxOpenModelByStream.html)
+//		xxxxOpenModelByStream                                   (https://rdf.bg/stepdoc/index.html?topic=xxxxOpenModelByStream&lang=CP64)
 //				int_t					repository							IN
 //				const void				* callback							IN
 //				SdaiString				schemaName							IN
@@ -9449,7 +9801,7 @@ static	inline	int_t	xxxxOpenModelByStream(
 #endif
 
 //
-//		sdaiplusGetAggregationType                              (https://rdf.bg/stepdoc/CP64/sdaiplusGetAggregationType.html)
+//		sdaiplusGetAggregationType                              (https://rdf.bg/stepdoc/index.html?topic=sdaiplusGetAggregationType&lang=CP64)
 //				SdaiInstance			instance							IN
 //				const SdaiAggr			aggregate							IN
 //
@@ -9463,7 +9815,7 @@ int_t						DECL STDC	sdaiplusGetAggregationType(
 											);
 
 //
-//		xxxxGetAttrType                                         (https://rdf.bg/stepdoc/CP64/xxxxGetAttrType.html)
+//		xxxxGetAttrType                                         (https://rdf.bg/stepdoc/index.html?topic=xxxxGetAttrType&lang=CP64)
 //				SdaiInstance			instance							IN
 //				const SdaiAttr			attribute							IN
 //				SdaiString				* attributeType						IN / OUT
@@ -9502,7 +9854,7 @@ static	inline	int_t	xxxxGetAttrType(
 #endif
 
 //
-//		xxxxGetAttrTypeBN                                       (https://rdf.bg/stepdoc/CP64/xxxxGetAttrTypeBN.html)
+//		xxxxGetAttrTypeBN                                       (https://rdf.bg/stepdoc/index.html?topic=xxxxGetAttrTypeBN&lang=CP64)
 //				SdaiInstance			instance							IN
 //				SdaiString				attributeName						IN
 //				SdaiString				* attributeType						IN / OUT
@@ -9553,7 +9905,7 @@ static	inline	int_t	xxxxGetAttrTypeBN(
 #endif
 
 //
-//		GetSPFFHeaderItemUnicode                                (https://rdf.bg/stepdoc/CP64/GetSPFFHeaderItemUnicode.html)
+//		GetSPFFHeaderItemUnicode                                (https://rdf.bg/stepdoc/index.html?topic=GetSPFFHeaderItemUnicode&lang=CP64)
 //				SdaiModel				model								IN
 //				int_t					itemIndex							IN
 //				int_t					itemSubIndex						IN
@@ -9573,7 +9925,7 @@ int_t						DECL STDC	GetSPFFHeaderItemUnicode(
 											);
 
 //
-//		engiGetAttrIndex                                        (https://rdf.bg/stepdoc/CP64/engiGetAttrIndex.html)
+//		engiGetAttrIndex                                        (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrIndex&lang=CP64)
 //				SdaiAttr				attribute							IN
 //
 //				int_t					returns								OUT
@@ -9588,7 +9940,7 @@ int_t						DECL STDC	engiGetAttrIndex(
 											);
 
 //
-//		engiGetAttrIndexBN                                      (https://rdf.bg/stepdoc/CP64/engiGetAttrIndexBN.html)
+//		engiGetAttrIndexBN                                      (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrIndexBN&lang=CP64)
 //				SdaiEntity				entity								IN
 //				SdaiString				attributeName						IN
 //
@@ -9634,7 +9986,7 @@ static	inline	int_t	engiGetAttrIndexBN(
 #endif
 
 //
-//		engiGetAttrIndexEx                                      (https://rdf.bg/stepdoc/CP64/engiGetAttrIndexEx.html)
+//		engiGetAttrIndexEx                                      (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrIndexEx&lang=CP64)
 //				SdaiAttr				attribute							IN
 //				bool					countedWithParents					IN
 //				bool					countedWithInverse					IN
@@ -9653,7 +10005,7 @@ int_t						DECL STDC	engiGetAttrIndexEx(
 											);
 
 //
-//		engiGetAttrIndexExBN                                    (https://rdf.bg/stepdoc/CP64/engiGetAttrIndexExBN.html)
+//		engiGetAttrIndexExBN                                    (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrIndexExBN&lang=CP64)
 //				SdaiEntity				entity								IN
 //				SdaiString				attributeName						IN
 //				bool					countedWithParents					IN
@@ -9709,7 +10061,7 @@ static	inline	int_t	engiGetAttrIndexExBN(
 #endif
 
 //
-//		engiGetAttrNameByIndex                                  (https://rdf.bg/stepdoc/CP64/engiGetAttrNameByIndex.html)
+//		engiGetAttrNameByIndex                                  (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrNameByIndex&lang=CP64)
 //				SdaiEntity				entity								IN
 //				SdaiInteger				index								IN
 //				SdaiPrimitiveType		valueType							IN
@@ -9765,12 +10117,26 @@ static	inline	SdaiString	engiGetAttrNameByIndex(
 				);
 }
 
+//
+//
+static	inline	SdaiString	engiGetAttrNameByIndex(
+									SdaiEntity				entity,
+									SdaiInteger				index
+								)
+{
+	return	engiGetAttrNameByIndex(
+					entity,
+					index,
+					sdaiSTRING							//	valueType
+				);
+}
+
 //}} End C++ polymorphic versions
 	extern "C" {
 #endif
 
 //
-//		engiGetAttrTypeByIndex                                  (https://rdf.bg/stepdoc/CP64/engiGetAttrTypeByIndex.html)
+//		engiGetAttrTypeByIndex                                  (https://rdf.bg/stepdoc/index.html?topic=engiGetAttrTypeByIndex&lang=CP64)
 //				SdaiEntity				entity								IN
 //				SdaiInteger				index								IN
 //				SdaiPrimitiveType		* attributeType						IN / OUT
@@ -9789,7 +10155,7 @@ void						DECL STDC	engiGetAttrTypeByIndex(
 											);
 
 //
-//		xxxxGetAttrNameByIndex                                  (https://rdf.bg/stepdoc/CP64/xxxxGetAttrNameByIndex.html)
+//		xxxxGetAttrNameByIndex                                  (https://rdf.bg/stepdoc/index.html?topic=xxxxGetAttrNameByIndex&lang=CP64)
 //				SdaiInstance			instance							IN
 //				SdaiInteger				index								IN
 //				SdaiString				* name								IN / OUT
@@ -9846,7 +10212,7 @@ static	inline	SdaiString	xxxxGetAttrNameByIndex(
 #endif
 
 //
-//		validateSetOptions                                      (https://rdf.bg/stepdoc/CP64/validateSetOptions.html)
+//		validateSetOptions                                      (https://rdf.bg/stepdoc/index.html?topic=validateSetOptions&lang=CP64)
 //				int_t					timeLimitSeconds					IN
 //				int_t					issueCntLimit						IN
 //				bool					showEachIssueOnce					IN
@@ -9886,7 +10252,7 @@ void						DECL STDC	validateSetOptions(
 											);
 
 //
-//		validateGetOptions                                      (https://rdf.bg/stepdoc/CP64/validateGetOptions.html)
+//		validateGetOptions                                      (https://rdf.bg/stepdoc/index.html?topic=validateGetOptions&lang=CP64)
 //				int_t					* timeLimitSeconds					IN / OUT
 //				int_t					* issueCntLimit						IN / OUT
 //				bool					* showEachIssueOnce					IN / OUT
@@ -9925,7 +10291,7 @@ uint64_t					DECL STDC	validateGetOptions(
 											);
 
 //
-//		validateModel                                           (https://rdf.bg/stepdoc/CP64/validateModel.html)
+//		validateModel                                           (https://rdf.bg/stepdoc/index.html?topic=validateModel&lang=CP64)
 //				SdaiModel				model								IN
 //
 //				ValidationResults		returns								OUT
@@ -9937,7 +10303,7 @@ ValidationResults			DECL STDC	validateModel(
 											);
 
 //
-//		validateInstance                                        (https://rdf.bg/stepdoc/CP64/validateInstance.html)
+//		validateInstance                                        (https://rdf.bg/stepdoc/index.html?topic=validateInstance&lang=CP64)
 //				SdaiInstance			instance							IN
 //
 //				ValidationResults		returns								OUT
@@ -9949,7 +10315,7 @@ ValidationResults			DECL STDC	validateInstance(
 											);
 
 //
-//		validateFreeResults                                     (https://rdf.bg/stepdoc/CP64/validateFreeResults.html)
+//		validateFreeResults                                     (https://rdf.bg/stepdoc/index.html?topic=validateFreeResults&lang=CP64)
 //				ValidationResults		results								IN
 //
 //				void					returns
@@ -9961,7 +10327,7 @@ void						DECL STDC	validateFreeResults(
 											);
 
 //
-//		validateGetFirstIssue                                   (https://rdf.bg/stepdoc/CP64/validateGetFirstIssue.html)
+//		validateGetFirstIssue                                   (https://rdf.bg/stepdoc/index.html?topic=validateGetFirstIssue&lang=CP64)
 //				ValidationResults		results								IN
 //
 //				ValidationIssue			returns								OUT
@@ -9974,7 +10340,7 @@ ValidationIssue				DECL STDC	validateGetFirstIssue(
 											);
 
 //
-//		validateGetNextIssue                                    (https://rdf.bg/stepdoc/CP64/validateGetNextIssue.html)
+//		validateGetNextIssue                                    (https://rdf.bg/stepdoc/index.html?topic=validateGetNextIssue&lang=CP64)
 //				ValidationIssue			issue								IN
 //
 //				ValidationIssue			returns								OUT
@@ -9987,7 +10353,7 @@ ValidationIssue				DECL STDC	validateGetNextIssue(
 											);
 
 //
-//		validateGetStatus                                       (https://rdf.bg/stepdoc/CP64/validateGetStatus.html)
+//		validateGetStatus                                       (https://rdf.bg/stepdoc/index.html?topic=validateGetStatus&lang=CP64)
 //				ValidationResults		results								IN
 //
 //				enum_validation_status	returns								OUT
@@ -10005,7 +10371,7 @@ enum_validation_status		DECL STDC	validateGetStatus(
 											);
 
 //
-//		validateGetIssueType                                    (https://rdf.bg/stepdoc/CP64/validateGetIssueType.html)
+//		validateGetIssueType                                    (https://rdf.bg/stepdoc/index.html?topic=validateGetIssueType&lang=CP64)
 //				ValidationIssue			issue								IN
 //
 //				enum_validation_type	returns								OUT
@@ -10035,7 +10401,7 @@ enum_validation_type		DECL STDC	validateGetIssueType(
 											);
 
 //
-//		validateGetInstance                                     (https://rdf.bg/stepdoc/CP64/validateGetInstance.html)
+//		validateGetInstance                                     (https://rdf.bg/stepdoc/index.html?topic=validateGetInstance&lang=CP64)
 //				ValidationIssue			issue								IN
 //
 //				SdaiInstance			returns								OUT
@@ -10047,7 +10413,7 @@ SdaiInstance				DECL STDC	validateGetInstance(
 											);
 
 //
-//		validateGetInstanceRelated                              (https://rdf.bg/stepdoc/CP64/validateGetInstanceRelated.html)
+//		validateGetInstanceRelated                              (https://rdf.bg/stepdoc/index.html?topic=validateGetInstanceRelated&lang=CP64)
 //				ValidationIssue			issue								IN
 //
 //				SdaiInstance			returns								OUT
@@ -10059,7 +10425,7 @@ SdaiInstance				DECL STDC	validateGetInstanceRelated(
 											);
 
 //
-//		validateGetEntity                                       (https://rdf.bg/stepdoc/CP64/validateGetEntity.html)
+//		validateGetEntity                                       (https://rdf.bg/stepdoc/index.html?topic=validateGetEntity&lang=CP64)
 //				ValidationIssue			issue								IN
 //
 //				SdaiEntity				returns								OUT
@@ -10071,7 +10437,7 @@ SdaiEntity					DECL STDC	validateGetEntity(
 											);
 
 //
-//		validateGetAttr                                         (https://rdf.bg/stepdoc/CP64/validateGetAttr.html)
+//		validateGetAttr                                         (https://rdf.bg/stepdoc/index.html?topic=validateGetAttr&lang=CP64)
 //				ValidationIssue			issue								IN
 //
 //				SdaiAttr				returns								OUT
@@ -10083,7 +10449,7 @@ SdaiAttr					DECL STDC	validateGetAttr(
 											);
 
 //
-//		validateGetAggrLevel                                    (https://rdf.bg/stepdoc/CP64/validateGetAggrLevel.html)
+//		validateGetAggrLevel                                    (https://rdf.bg/stepdoc/index.html?topic=validateGetAggrLevel&lang=CP64)
 //				ValidationIssue			issue								IN
 //
 //				ValidationIssueLevel	returns								OUT
@@ -10095,7 +10461,7 @@ ValidationIssueLevel		DECL STDC	validateGetAggrLevel(
 											);
 
 //
-//		validateGetAggrIndArray                                 (https://rdf.bg/stepdoc/CP64/validateGetAggrIndArray.html)
+//		validateGetAggrIndArray                                 (https://rdf.bg/stepdoc/index.html?topic=validateGetAggrIndArray&lang=CP64)
 //				ValidationIssue			issue								IN
 //
 //				const int_t				* returns							OUT
@@ -10107,7 +10473,7 @@ const int_t					DECL * STDC	validateGetAggrIndArray(
 											);
 
 //
-//		validateGetIssueLevel                                   (https://rdf.bg/stepdoc/CP64/validateGetIssueLevel.html)
+//		validateGetIssueLevel                                   (https://rdf.bg/stepdoc/index.html?topic=validateGetIssueLevel&lang=CP64)
 //				ValidationIssue			issue								IN
 //
 //				int_t					returns								OUT
@@ -10119,7 +10485,7 @@ int_t						DECL STDC	validateGetIssueLevel(
 											);
 
 //
-//		validateGetDescription                                  (https://rdf.bg/stepdoc/CP64/validateGetDescription.html)
+//		validateGetDescription                                  (https://rdf.bg/stepdoc/index.html?topic=validateGetDescription&lang=CP64)
 //				ValidationIssue			issue								IN
 //
 //				SdaiString				returns								OUT
@@ -10135,7 +10501,7 @@ SdaiString					DECL STDC	validateGetDescription(
 //
 
 //
-//		initializeModellingInstance                             (https://rdf.bg/stepdoc/CP64/initializeModellingInstance.html)
+//		initializeModellingInstance                             (https://rdf.bg/stepdoc/index.html?topic=initializeModellingInstance&lang=CP64)
 //				SdaiModel				model								IN
 //				int_t					* noVertices						IN / OUT
 //				int_t					* noIndices							IN / OUT
@@ -10155,7 +10521,7 @@ int_t						DECL STDC	initializeModellingInstance(
 											);
 
 //
-//		finalizeModelling                                       (https://rdf.bg/stepdoc/CP64/finalizeModelling.html)
+//		finalizeModelling                                       (https://rdf.bg/stepdoc/index.html?topic=finalizeModelling&lang=CP64)
 //				SdaiModel				model								IN
 //				float					* vertices							IN / OUT
 //				int_t					* indices							IN / OUT
@@ -10173,7 +10539,7 @@ int_t						DECL STDC	finalizeModelling(
 											);
 
 //
-//		getInstanceInModelling                                  (https://rdf.bg/stepdoc/CP64/getInstanceInModelling.html)
+//		getInstanceInModelling                                  (https://rdf.bg/stepdoc/index.html?topic=getInstanceInModelling&lang=CP64)
 //				SdaiModel				model								IN
 //				SdaiInstance			instance							IN
 //				int_t					mode								IN
@@ -10195,7 +10561,7 @@ int_t						DECL STDC	getInstanceInModelling(
 											);
 
 //
-//		setVertexOffset                                         (https://rdf.bg/stepdoc/CP64/setVertexOffset.html)
+//		setVertexOffset                                         (https://rdf.bg/stepdoc/index.html?topic=setVertexOffset&lang=CP64)
 //				SdaiModel				model								IN
 //				double					x									IN
 //				double					y									IN
@@ -10213,7 +10579,7 @@ void						DECL STDC	setVertexOffset(
 											);
 
 //
-//		setFormat                                               (https://rdf.bg/stepdoc/CP64/setFormat.html)
+//		setFormat                                               (https://rdf.bg/stepdoc/index.html?topic=setFormat&lang=CP64)
 //				SdaiModel				model								IN
 //				int_t					setting								IN
 //				int_t					mask								IN
@@ -10229,7 +10595,7 @@ void						DECL STDC	setFormat(
 											);
 
 //
-//		getConceptualFaceCnt                                    (https://rdf.bg/stepdoc/CP64/getConceptualFaceCnt.html)
+//		getConceptualFaceCnt                                    (https://rdf.bg/stepdoc/index.html?topic=getConceptualFaceCnt&lang=CP64)
 //				SdaiInstance			instance							IN
 //
 //				int_t					returns								OUT
@@ -10241,7 +10607,7 @@ int_t						DECL STDC	getConceptualFaceCnt(
 											);
 
 //
-//		getConceptualFaceEx                                     (https://rdf.bg/stepdoc/CP64/getConceptualFaceEx.html)
+//		getConceptualFaceEx                                     (https://rdf.bg/stepdoc/index.html?topic=getConceptualFaceEx&lang=CP64)
 //				SdaiInstance			instance							IN
 //				int_t					index								IN
 //				int_t					* startIndexTriangles				IN / OUT
@@ -10275,7 +10641,7 @@ int_t						DECL STDC	getConceptualFaceEx(
 											);
 
 //
-//		createGeometryConversion                                (https://rdf.bg/stepdoc/CP64/createGeometryConversion.html)
+//		createGeometryConversion                                (https://rdf.bg/stepdoc/index.html?topic=createGeometryConversion&lang=CP64)
 //				SdaiInstance			instance							IN
 //				int64_t					* owlInstance						IN / OUT
 //
@@ -10289,7 +10655,7 @@ void						DECL STDC	createGeometryConversion(
 											);
 
 //
-//		convertInstance                                         (https://rdf.bg/stepdoc/CP64/convertInstance.html)
+//		convertInstance                                         (https://rdf.bg/stepdoc/index.html?topic=convertInstance&lang=CP64)
 //				SdaiInstance			instance							IN
 //
 //				void					returns
@@ -10301,7 +10667,7 @@ void						DECL STDC	convertInstance(
 											);
 
 //
-//		initializeModellingInstanceEx                           (https://rdf.bg/stepdoc/CP64/initializeModellingInstanceEx.html)
+//		initializeModellingInstanceEx                           (https://rdf.bg/stepdoc/index.html?topic=initializeModellingInstanceEx&lang=CP64)
 //				SdaiModel				model								IN
 //				int_t					* noVertices						IN / OUT
 //				int_t					* noIndices							IN / OUT
@@ -10323,7 +10689,7 @@ int_t						DECL STDC	initializeModellingInstanceEx(
 											);
 
 //
-//		exportModellingAsOWL                                    (https://rdf.bg/stepdoc/CP64/exportModellingAsOWL.html)
+//		exportModellingAsOWL                                    (https://rdf.bg/stepdoc/index.html?topic=exportModellingAsOWL&lang=CP64)
 //				SdaiModel				model								IN
 //				SdaiString				fileName							IN
 //
