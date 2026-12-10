@@ -23,6 +23,8 @@
 #include "_ap2glb.h"
 #endif
 
+#include "../decorations/ChestnutOakTree.h"
+
 #ifdef _DEBUG
 #define new DEBUG_NEW
 #endif
@@ -328,6 +330,7 @@ BEGIN_MESSAGE_MAP(CMySTEPViewerDoc, CDocument)
 	ON_UPDATE_COMMAND_UI(ID_VIEW_IDS_CHECKER, &CMySTEPViewerDoc::OnUpdateViewIdsChecker)
 	ON_COMMAND(ID_EXPORT_AS_GLTF_BINARY, &CMySTEPViewerDoc::OnExportAsGltfBinary)
 	ON_UPDATE_COMMAND_UI(ID_EXPORT_AS_GLTF_BINARY, &CMySTEPViewerDoc::OnUpdateExportAsGltfBinary)
+	ON_COMMAND(ID_ADD_DECORATION_TREE, &CMySTEPViewerDoc::OnAdddecorationTree)
 END_MESSAGE_MAP()
 
 
@@ -821,4 +824,11 @@ bool CMySTEPViewerDoc::ReadyToOpenOrNewDoc()
 		return bcfView->AskAndSaveModified();
 	}
     return true;
+}
+
+void CMySTEPViewerDoc::OnAdddecorationTree()
+{
+	OwlModel owlTreeModel = CreateTree(5.0, 15.0, 5.0, 0.0, 0.0, 0.0);
+	SaveModelW(owlTreeModel, L"D:/Temp/ChestnutOakTree.bin");
+	CloseModel(owlTreeModel);
 }

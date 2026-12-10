@@ -101,4 +101,5 @@ public:
 	afx_msg void OnUpdateViewIdsChecker(CCmdUI* pCmdUI);
 	afx_msg void OnExportAsGltfBinary();
 	afx_msg void OnUpdateExportAsGltfBinary(CCmdUI* pCmdUI);
+	afx_msg void OnAdddecorationTree();
 };

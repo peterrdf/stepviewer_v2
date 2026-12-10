@@ -676,6 +676,11 @@ BEGIN
         MENUITEM "Cu&t\tCtrl+X",                ID_EDIT_CUT
         MENUITEM "&Copy\tCtrl+C",               ID_EDIT_COPY
         MENUITEM "&Paste\tCtrl+V",              ID_EDIT_PASTE
+        MENUITEM SEPARATOR
+        POPUP "Add decoration"
+        BEGIN
+            MENUITEM "Tree",                    ID_ADD_DECORATION_TREE
+        END
     END
     POPUP "&View"
     BEGIN
