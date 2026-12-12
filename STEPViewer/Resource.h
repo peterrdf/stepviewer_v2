@@ -211,6 +211,16 @@
 #define IDC_BCF_LOADED_MODELS           1076
 #define IDC_BCF_LOADED_MODELS_EXTERNAL  1077
 #define IDC_BCF_LOADED_MODELS_EMBEDDED  1078
+#define IDD_MCPSERVER                   381
+#define IDC_MCP_FIXED                   1079
+#define IDC_MCP_PORT                    1080
+#define IDC_MCP_STATUS                  1081
+#define IDC_MCP_TOKEN                   1082
+#define IDC_MCP_COPY_TOKEN              1083
+#define IDC_MCP_URL                     1084
+#define IDC_MCP_COPY_URL                1085
+#define IDC_MCP_STARTSTOP               1086
+#define ID_VIEW_MCPSERVER               32862
 #define ID_INSTANCES_ZOOM_TO            32772
 #define ID_INSTANCES                    32773
 #define ID_INSTANCES_METAINFORMATION    32778
@@ -267,9 +277,9 @@
 // 
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
-#define _APS_NEXT_RESOURCE_VALUE        381
-#define _APS_NEXT_COMMAND_VALUE         32862
-#define _APS_NEXT_CONTROL_VALUE         1079
+#define _APS_NEXT_RESOURCE_VALUE        382
+#define _APS_NEXT_COMMAND_VALUE         32863
+#define _APS_NEXT_CONTROL_VALUE         1087
 #define _APS_NEXT_SYMED_VALUE           323
 #endif
 #endif

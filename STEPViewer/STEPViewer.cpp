@@ -9,6 +9,7 @@
 #include "MainFrm.h"
 #include "STEPViewerDoc.h"
 #include "STEPViewerView.h"
+#include "McpServerDlg.h"
 
 #include "version.h"
 
@@ -23,6 +24,7 @@
 
 BEGIN_MESSAGE_MAP(CMySTEPViewerApp, CWinAppEx)
 	ON_COMMAND(ID_APP_ABOUT, &CMySTEPViewerApp::OnAppAbout)
+	ON_COMMAND(ID_VIEW_MCPSERVER, &CMySTEPViewerApp::OnViewMcpServer)
 	// Standard file based document commands
 	ON_COMMAND(ID_FILE_NEW, &CWinAppEx::OnFileNew)
 	ON_COMMAND(ID_FILE_OPEN, &CWinAppEx::OnFileOpen)
@@ -102,6 +104,8 @@ BOOL CMySTEPViewerApp::InitInstance()
 	SetRegistryKey(_T("STEPViewr, RDF LTD"));
 	LoadStdProfileSettings(10);  // Load standard INI file options (including MRU)
 
+	m_mcpServer.OnAppInit();
+
 	InitContextMenuManager();
 	InitKeyboardManager();
 
@@ -140,6 +144,8 @@ BOOL CMySTEPViewerApp::InitInstance()
 
 int CMySTEPViewerApp::ExitInstance()
 {
+	m_mcpServer.OnAppExit();
+
 	//TODO: handle additional resources you may have added
 	AfxOleTerm(FALSE);
 
@@ -278,6 +284,12 @@ void CMySTEPViewerApp::OnAppAbout()
 {
 	CAboutDlg aboutDlg;
 	aboutDlg.DoModal();
+}
+
+void CMySTEPViewerApp::OnViewMcpServer()
+{
+	CMcpServerDlg dlg(m_pMainWnd);
+	dlg.DoModal();
 }
 
 // CMySTEPViewerApp customization load/save methods

@@ -8,6 +8,7 @@
 #endif
 
 #include "resource.h"       // main symbols
+#include "McpServer.h"
 
 
 // CMySTEPViewerApp:
@@ -37,8 +38,14 @@ public:
 	virtual CDocument* OpenDocumentFile(LPCTSTR lpszFileName, BOOL bAddToMRU) override;
 
 
+	CMcpServer& GetMcpServer() { return m_mcpServer; }
+
 	afx_msg void OnAppAbout();
+	afx_msg void OnViewMcpServer();
 	DECLARE_MESSAGE_MAP()
+
+private:
+	CMcpServer m_mcpServer;
 };
 
 extern CMySTEPViewerApp theApp;

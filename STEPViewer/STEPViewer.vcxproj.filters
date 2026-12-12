@@ -318,6 +318,12 @@
     <ClInclude Include="IDS\pch.h">
       <Filter>IDS</Filter>
     </ClInclude>
+    <ClInclude Include="McpServer.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="McpServerDlg.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="IDSCheckerDialog.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -589,6 +595,12 @@
     </ClCompile>
     <ClCompile Include="IDS\pch.cpp">
       <Filter>IDS</Filter>
+    </ClCompile>
+    <ClCompile Include="McpServer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="McpServerDlg.cpp">
+      <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="IDSCheckerDialog.cpp">
       <Filter>Source Files</Filter>

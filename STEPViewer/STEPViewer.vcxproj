@@ -25,6 +25,12 @@
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="RdfMcp">
+    <RdfMcpSolutionDir>$(SolutionDir)</RdfMcpSolutionDir>
+    <RdfMcpSolutionDir Condition="'$(RdfMcpSolutionDir)' == ''">$(MSBuildProjectDirectory)\</RdfMcpSolutionDir>
+    <RdfMcpDir Condition="'$(RDF_ROOT)' != ''">$([MSBuild]::EnsureTrailingSlash('$(RDF_ROOT)'))RDF.MCP\</RdfMcpDir>
+    <RdfMcpDir Condition="'$(RDF_ROOT)' == ''">$(RdfMcpSolutionDir)RDF.MCP\</RdfMcpDir>
+  </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
@@ -214,6 +220,18 @@
       <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
   </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Platform)'=='x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(RdfMcpDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <AdditionalLibraryDirectories>$(RdfMcpDir)bin\$(Platform)\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>RDF.MCP.lib;ifcengine.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <Target Name="CopyIfcEngineForMcp" AfterTargets="Build" Condition="'$(Platform)'=='x64' And Exists('$(RdfMcpDir)bin\$(Platform)\$(Configuration)\ifcengine.dll')">
+    <Copy SourceFiles="$(RdfMcpDir)bin\$(Platform)\$(Configuration)\ifcengine.dll" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+  </Target>
   <ItemGroup>
     <Text Include="ReadMe.txt" />
     <Text Include="res\fragment_shader2.txt" />
@@ -297,6 +315,8 @@
     <ClInclude Include="CIS2\CIS2OpenGLView.h" />
     <ClInclude Include="DesignTreeView.h" />
     <ClInclude Include="IDSCheckerDialog.h" />
+    <ClInclude Include="McpServer.h" />
+    <ClInclude Include="McpServerDlg.h" />
     <ClInclude Include="IDS\IDS.h" />
     <ClInclude Include="IDS\parser\_errors.h" />
     <ClInclude Include="IDS\parser\_io.h" />
@@ -580,6 +600,8 @@
     <ClCompile Include="CustomStatusBar.cpp" />
     <ClCompile Include="DesignTreeView.cpp" />
     <ClCompile Include="IDSCheckerDialog.cpp" />
+    <ClCompile Include="McpServer.cpp" />
+    <ClCompile Include="McpServerDlg.cpp" />
     <ClCompile Include="IDS\IDS.cpp">
       <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">pch.h</PrecompiledHeaderFile>
       <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">pch.h</PrecompiledHeaderFile>
