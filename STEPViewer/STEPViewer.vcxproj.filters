@@ -393,7 +393,7 @@
     <ClInclude Include="version.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\decorations\ChestnutOakTree.h">
+    <ClInclude Include="..\decorations\chestnut_oak_tree.h">
       <Filter>decorations</Filter>
     </ClInclude>
   </ItemGroup>
@@ -652,6 +652,9 @@
     </ClCompile>
     <ClCompile Include="ProgressDialog.cpp">
       <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\decorations\chestnut_oak_tree.cpp">
+      <Filter>decorations</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
