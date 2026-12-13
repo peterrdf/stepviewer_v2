@@ -1,22 +1,53 @@
+/**
+ * Chestnut Oak Tree Generator - Header File
+ *
+ * This header defines the interface for generating 3D Chestnut Oak tree models
+ * using the RDF Geometry Kernel SDK C++ API.
+ */
+
 #ifndef CHESTNUT_OAK_TREE_H
 #define CHESTNUT_OAK_TREE_H
 
-#include "engine.h"
+#include <string>
+#include <cmath>
+
+// C++ API includes
+#include "geom.h"
 
 /**
- * @brief Creates a Chestnut Oak tree 3D model using RDF Geometry Kernel SDK
- *
- * This function generates a realistic 3D representation of a Chestnut Oak tree
- * with specified dimensions and location.
- *
- * @param model The RDF Geometry Kernel model to add the tree to
- * @param w Width of the tree (arbitrary units)
- * @param h Height of the tree (arbitrary units)
- * @param d Depth of the tree (arbitrary units)
- * @param x X coordinate for tree placement
- * @param y Y coordinate for tree placement
- * @param z Z coordinate for tree placement
+ * Structure to hold tree generation parameters
  */
-void createChestnutOakTree(OwlModel model, double w, double h, double d, double x, double y, double z);
+struct TreeParameters {
+    double width;      // Width of tree base (meters)
+    double height;     // Height of tree (meters)
+    double depth;      // Depth/length of tree (meters)
+    double positionX;  // X coordinate (meters)
+    double positionY;  // Y coordinate (meters)
+    double positionZ;  // Z coordinate (meters, ground level)
+    int branchCount;   // Number of main branches
+    int foliageCount;  // Number of foliage clusters
+};
+
+/**
+ * Generates a Chestnut Oak tree model using C++ API
+ *
+ * The algorithm creates:
+ * - A main trunk (cylinder)
+ * - Multiple branches (smaller cylinders)
+ * - Foliage canopy (cones representing foliage clusters)
+ *
+ * @param params Tree generation parameters
+ * @return OwlModel handle to the created model, or 0 on failure
+ */
+OwlModel GenerateChestnutOakTree(const TreeParameters& params);
+
+/**
+ * Saves the model to an RDF file
+ *
+ * @param model Model handle returned by GenerateChestnutOakTree()
+ * @param filePath Output file path (e.g., "tree.rdf")
+ * @return 0 on success, -1 on failure
+ */
+int SaveModel(OwlModel model, const char* filePath);
 
 #endif // CHESTNUT_OAK_TREE_H
