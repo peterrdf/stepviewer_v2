@@ -220,7 +220,7 @@
     <Text Include="res\vertex_shader2.txt" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\decorations\chestnut_oak_tree.h" />
+    <ClInclude Include="..\decorations\platform_config.h" />
     <ClInclude Include="..\gltf\include\_ap2glb.h" />
     <ClInclude Include="..\gltf\include\_ap2gltf.h" />
     <ClInclude Include="..\gltf\include\_node.h" />
@@ -334,7 +334,7 @@
     <ClInclude Include="version.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="..\decorations\chestnut_oak_tree.cpp">
+    <ClCompile Include="..\decorations\tree_generator.cpp">
       <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">_host.h</PrecompiledHeaderFile>
       <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">_host.h</PrecompiledHeaderFile>
       <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">_host.h</PrecompiledHeaderFile>
