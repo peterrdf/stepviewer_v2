@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+	"RDF STEPviewer": {
+      "type": "http",
+      "url": "http://127.0.0.1:61082/mcp",
+      "headers": { "Authorization": "Bearer f3f87daa47ef35247c65278fe284e098a4f3cb19f5c037e05799c59e27169ac1" }
+    }
+  }
+}

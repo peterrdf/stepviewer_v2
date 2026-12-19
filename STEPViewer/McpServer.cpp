@@ -228,9 +228,9 @@ public:
 			auto frame = dynamic_cast<CMainFrame*>(AfxGetMainWnd());
 			if (!doc || !frame)
 				return Fail(RDF_MCP_UNAVAILABLE, error, capacity, "No viewer document is available.");
-			if (!doc->getModels().empty() || frame->GetBCFView().GetProject())
-				return RefuseOpen(error, capacity, "Viewer document is busy; close its models and BCF project first.",
-					L"The MCP request cannot open a model while models or a BCF project are open. Close them and retry.");
+			if (frame->GetBCFView().GetProject())
+				return RefuseOpen(error, capacity, "A BCF project is open in the viewer.",
+					L"The MCP request cannot open a model while a BCF project is open. Close the BCF project and retry.");
 			const int length = MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, path, -1, nullptr, 0);
 			if (!length) return Fail(RDF_MCP_INVALID_ARGUMENT, error, capacity, "Invalid UTF-8 path.");
 			CString wide;
@@ -241,6 +241,20 @@ public:
 			if (ext != L".ifc" && ext != L".step" && ext != L".stp")
 				return RefuseOpen(error, capacity, "Viewer bridge supports uncompressed IFC and STEP files only.",
 					L"The MCP request cannot open this file through the viewer. Open BCF projects and compressed models using the viewer's File menu.");
+			if (!doc->getModels().empty()) {
+				auto currentModel = doc->getModels().front();
+				CString currentName = currentModel
+					? fs::path(currentModel->getPath()).filename().c_str()
+					: L"An unnamed model";
+				CString requestedName = fs::path(wide.GetString()).filename().c_str();
+				CString prompt;
+				prompt.Format(
+					L"%s is open now.\n\nThe AI agent is requesting to open %s. Do you agree to continue?\n\n"
+					L"Continuing will replace the currently open model(s); unsaved changes may be lost.",
+					currentName.GetString(), requestedName.GetString());
+				if (AfxMessageBox(prompt, MB_OKCANCEL | MB_ICONQUESTION | MB_SETFOREGROUND | MB_TOPMOST) != IDOK)
+					return Fail(RDF_MCP_UNAVAILABLE, error, capacity, "The user cancelled opening the model.");
+			}
 			doc->OpenModels({ wide });
 			if (doc->getModels().size() != 1)
 				return Fail(RDF_MCP_UNAVAILABLE, error, capacity, "Viewer did not open the model.");
