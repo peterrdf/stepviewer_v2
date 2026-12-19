@@ -764,6 +764,9 @@ void CMySTEPViewerView::SetBCFView(
 
 						double dLengthConversionFactor = getProjectUnitConversionFactor(
 							sdaiModel, "LENGTHUNIT", nullptr, nullptr, nullptr);
+						if (dLengthConversionFactor < FLT_MIN) {
+							dLengthConversionFactor = 1.0;
+						}
 
 						pRenderer->_setCameraSettings(
 							camera == BCFCamera::BCFCameraPerspective,

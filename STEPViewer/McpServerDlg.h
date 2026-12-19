@@ -29,7 +29,7 @@ protected:
 
 private:
 	void UpdateControls();
-	bool ReadFixedSettings(CMcpServerSettings& settings);
+	bool ReadFixedSettings(CMcpServer::Settings& settings);
 	void CopyToClipboard(const CString& text);
 
 private:

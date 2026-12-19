@@ -93,7 +93,7 @@ void CMcpServerDlg::UpdateControls()
 	UpdateData(FALSE);
 }
 
-bool CMcpServerDlg::ReadFixedSettings(CMcpServerSettings& settings)
+bool CMcpServerDlg::ReadFixedSettings(CMcpServer::Settings& settings)
 {
 	UpdateData(TRUE);
 
@@ -111,7 +111,7 @@ bool CMcpServerDlg::ReadFixedSettings(CMcpServerSettings& settings)
 		settings.port = (UINT)_wtoi(m_strPort);
 	}
 
-	if (!settings.Validate(error)) {
+	if (!CMcpServer::ValidateSettings(settings, error)) {
 		AfxMessageBox(error, MB_ICONSTOP);
 		return false;
 	}
@@ -129,7 +129,7 @@ void CMcpServerDlg::OnClickedStartStop()
 	}
 	else {
 		if (m_fixed.GetCheck()) {
-			CMcpServerSettings settings;
+			CMcpServer::Settings settings;
 			if (!ReadFixedSettings(settings)) {
 				return;
 			}

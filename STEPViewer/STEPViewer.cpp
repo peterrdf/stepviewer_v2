@@ -104,8 +104,6 @@ BOOL CMySTEPViewerApp::InitInstance()
 	SetRegistryKey(_T("STEPViewr, RDF LTD"));
 	LoadStdProfileSettings(10);  // Load standard INI file options (including MRU)
 
-	m_mcpServer.OnAppInit();
-
 	InitContextMenuManager();
 	InitKeyboardManager();
 
@@ -135,6 +133,8 @@ BOOL CMySTEPViewerApp::InitInstance()
 	// app was launched with /RegServer, /Register, /Unregserver or /Unregister.
 	if (!ProcessShellCommand(cmdInfo))
 		return FALSE;
+
+	m_mcpServer.OnAppInit();
 
 	// The one and only window has been initialized, so show and update it
 	m_pMainWnd->ShowWindow(SW_SHOW);
