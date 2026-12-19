@@ -6,12 +6,6 @@
 
 #ifdef _WIN64
 #include "RDF.MCP.h"
-#include <atomic>
-#include <chrono>
-#include <condition_variable>
-#include <map>
-#include <memory>
-#include <mutex>
 #endif
 
 UINT CMcpServer::WM_CALL_HOST = ::RegisterWindowMessage(L"STEPViewer.RDF.MCP.Execute.2");

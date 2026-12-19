@@ -37,6 +37,12 @@
 #include <afxcontrolbars.h>     // MFC support for ribbons and control bars
 
 #include <list>
+#include <atomic>
+#include <chrono>
+#include <condition_variable>
+#include <map>
+#include <memory>
+#include <mutex>
 
 #ifdef _UNICODE
 #if defined _M_IX86
