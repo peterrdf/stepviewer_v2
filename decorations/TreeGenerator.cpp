@@ -3,6 +3,7 @@
 
 #include "_host.h"
 #include "TreeGenerator.h"
+#include "_3DUtils.h"
 
 TreeGenerator::TreeGenerator()
     : rng_(std::random_device{}()),
@@ -113,26 +114,30 @@ int64_t TreeGenerator::createTransformation(const double* matrix12) {
 void TreeGenerator::computeMatrix(double yaw, double pitch,
                                  double tx, double ty, double tz,
                                  double* outMatrix12) {
-    // Rotation around Y (yaw).
-    double cy = std::cos(yaw);
-    double sy = std::sin(yaw);
-    // Rotation around X (pitch).
-    double cp = std::cos(pitch);
-    double sp = std::sin(pitch);
-
-    // Combined rotation R = R_y * R_x.
-    // Row‑major 3×3 part.
-    outMatrix12[0] = cy;            // r11
-    outMatrix12[1] = 0;             // r12
-    outMatrix12[2] = sy;            // r13
-    outMatrix12[3] = sp * -sy;      // r21
-    outMatrix12[4] = cp;            // r22
-    outMatrix12[5] = sp * cy;       // r23
-    outMatrix12[6] = cp * -sy;      // r31
-    outMatrix12[7] = -sp;           // r32
-    outMatrix12[8] = cp * cy;       // r33
-    // Translation.
-    outMatrix12[9] = tx;
-    outMatrix12[10] = ty;
-    outMatrix12[11] = tz;
+    // Build a _matrix (row‑major 4×3) using the SDK helpers.
+    // The SDK expects the matrix fields _11, _12, ... _43.
+    // We first set it to identity, then apply yaw/pitch rotations, and finally set translation.
+    _matrix mat;
+    // Identity (zero rotation, unit scale).
+    _matrix4x3Identity((_matrix4x3*)&mat);
+    // Apply yaw (around Y) and pitch (around X). The SDK function takes roll, pitch, yaw.
+    // We use roll = 0.
+    _matrixRotateByEulerAngles(&mat, 0.0, pitch, yaw);
+    // Set translation components.
+    mat._41 = tx;
+    mat._42 = ty;
+    mat._43 = tz;
+    // Export to the double array expected by SetDatatypeProperty (row‑major order).
+    outMatrix12[0] = mat._11;
+    outMatrix12[1] = mat._12;
+    outMatrix12[2] = mat._13;
+    outMatrix12[3] = mat._21;
+    outMatrix12[4] = mat._22;
+    outMatrix12[5] = mat._23;
+    outMatrix12[6] = mat._31;
+    outMatrix12[7] = mat._32;
+    outMatrix12[8] = mat._33;
+    outMatrix12[9] = mat._41;
+    outMatrix12[10] = mat._42;
+    outMatrix12[11] = mat._43;
 }
