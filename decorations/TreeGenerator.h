@@ -49,9 +49,10 @@ private:
     int64_t classCylinder_ = 0;
     int64_t classTransformation_ = 0;
     int64_t classCollection_ = 0;
+    int64_t classMatrix_ = 0;
     int64_t propertyLength_ = 0;
     int64_t propertyRadius_ = 0;
-    int64_t propertySegmentation_ = 0;
+    int64_t propertySegmentation_ = 0;    
     int64_t propertyMatrix_ = 0;
     int64_t propertyObject_ = 0;
     int64_t propertyObjects_ = 0;

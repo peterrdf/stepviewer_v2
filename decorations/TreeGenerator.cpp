@@ -17,6 +17,7 @@ TreeGenerator::TreeGenerator()
     classCylinder_ = GetClassByName(model_, "Cylinder");
     classTransformation_ = GetClassByName(model_, "Transformation");
     classCollection_ = GetClassByName(model_, "Collection");
+    classMatrix_ = GetClassByName(model_, "Matrix");
 
     // Cache properties.
     propertyLength_ = GetPropertyByName(model_, "length");
@@ -106,8 +107,18 @@ int64_t TreeGenerator::createCylinder(double length, double radius, int segmenta
 }
 
 int64_t TreeGenerator::createTransformation(const double* matrix12) {
+    // Create a transformation instance.
     int64_t trans = CreateInstance(classTransformation_, (const char*)nullptr);
-    SetDatatypeProperty(trans, propertyMatrix_, matrix12, 12);
+    // Create a Matrix instance.
+    int64_t matrixInst = CreateInstance(classMatrix_, (const char*)nullptr);
+    // Property names for matrix components.
+    static const char* compNames[12] = {"_11","_12","_13","_21","_22","_23","_31","_32","_33","_41","_42","_43"};
+    // Set each component as a datatype property.
+    for (int i = 0; i < 12; ++i) {
+        SetDatatypeProperty(matrixInst, GetPropertyByName(model_, compNames[i]), &matrix12[i], 1);
+    }
+    // Link the matrix instance to the transformation.
+    SetObjectProperty(trans, propertyMatrix_, &matrixInst, 1);
     return trans;
 }
 
