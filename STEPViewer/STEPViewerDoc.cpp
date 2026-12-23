@@ -24,6 +24,7 @@
 #endif
 
 #include "../decorations/tree_generator.cpp"
+#include "../decorations/TreeGenerator.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -828,12 +829,14 @@ bool CMySTEPViewerDoc::ReadyToOpenOrNewDoc()
 
 void CMySTEPViewerDoc::OnAdddecorationTree()
 {
+	TreeGenerator treeGenerator;
+	treeGenerator.generate(5.0, 12.0, 4.0, 0.0, 0.0, 0.0, "D:/Temp/FractalsTree.bin"); // w=5.0, h=12.0, d=4.0, X=0, Y=0, Z=0
 	// Example 1: Default pine tree
 	// tree_generator 5.0 12.0 4.0
 
-	Tree3DGenerator treeGenerator(5.0, 12.0, 4.0, 0.0, 0.0, 0.0); // w=5.0, h=12.0, d=4.0, X=0, Y=0, Z=0	
-	treeGenerator.generateTree();
-	treeGenerator.saveModel("D:/Temp/pine.bin");
+	//Tree3DGenerator treeGenerator(5.0, 12.0, 4.0, 0.0, 0.0, 0.0); // w=5.0, h=12.0, d=4.0, X=0, Y=0, Z=0	
+	//treeGenerator.generateTree();
+	//treeGenerator.saveModel("D:/Temp/pine.bin");
 
 	/*OwlModel owlTreeModel = CreateTree(5.0, 15.0, 5.0, 0.0, 0.0, 0.0);
 	SaveModelW(owlTreeModel, L"D:/Temp/ChestnutOakTree.bin");
